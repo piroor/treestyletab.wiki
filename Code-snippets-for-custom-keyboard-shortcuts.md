@@ -7,3 +7,14 @@ See also:
  * [Feature Request: Close Group Shortcut · Issue #274](https://github.com/piroor/treestyletab/issues/274 "Feature Request: Close Group Shortcut · Issue #274 · piroor/treestyletab")
  * [Keyboard Shortcuts for modifying tree · Issue #772](https://github.com/piroor/treestyletab/issues/772 "Keyboard Shortcuts for modifying tree · Issue #772 · piroor/treestyletab")
  * [Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836](https://github.com/piroor/treestyletab/issues/836 "Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836 · piroor/treestyletab")
+
+
+## Toggle show/hide the tab bar
+
+```javascript
+if (gBrowser.treeStyleTab.tabbarShown) {
+  gBrowser.treeStyleTab.hideTabbar();
+} else {
+  gBrowser.treeStyleTab.showTabbar();
+}
+```
