@@ -18,3 +18,9 @@ if (gBrowser.treeStyleTab.tabbarShown) {
   gBrowser.treeStyleTab.showTabbar();
 }
 ```
+
+## Close the current and all descendant tabs
+
+```javascript
+gBrowser.treeStyleTab.removeTabSubtree(gBrowser.selectedTab);
+```
