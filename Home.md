@@ -1,3 +1,4 @@
 Welcome to the treestyletab wiki!
 
-About [[French translation]]
+ * About [[French translation]]
+ * [[Code snippets for custom keyboard shortcuts]]
