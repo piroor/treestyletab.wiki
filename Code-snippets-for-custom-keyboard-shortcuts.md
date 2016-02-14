@@ -9,6 +9,18 @@ See also:
  * [Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836](https://github.com/piroor/treestyletab/issues/836 "Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836 · piroor/treestyletab")
 
 
+## Move focus of tabs
+
+Firefox has its own keyboard shortcuts to move focus between tabs, but they are deactivated by default. You need to activate it by userChrome.css like:
+
+```css
+.tabbrowser-tab {
+  -moz-user-focus: normal !important;
+}
+```
+
+By the way, `Ctrl-PageUp` and `Ctrl-PageDown` are available to focus previous/next tab by default.
+
 ## Toggle show/hide the tab bar
 
 ```javascript
