@@ -36,3 +36,11 @@ if (gBrowser.treeStyleTab.tabbarShown) {
 ```javascript
 gBrowser.treeStyleTab.removeTabSubtree(gBrowser.selectedTab);
 ```
+
+## Reload ancestor tabs
+
+```javascript
+TreeStyleTabService.getAncestorTabs(gBrowser.selectedTab).forEach(function(aTab) {
+  gBrowser.reloadTab(aTab);
+});
+```
