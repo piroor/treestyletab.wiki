@@ -44,3 +44,21 @@ TreeStyleTabService.getAncestorTabs(gBrowser.selectedTab).forEach(function(aTab)
   gBrowser.reloadTab(aTab);
 });
 ```
+
+### Jump to the previous tree
+
+```javascript
+var root = TreeStyleTabService.getRootTab(gBrowser.selectedTab);
+var prev = TreeStyleTabService.getPreviousSiblingTab(root);
+if (prev)
+  gBrowser.selectedTab = prev;
+```
+
+### Jump to the next tree
+
+```javascript
+var root = TreeStyleTabService.getRootTab(gBrowser.selectedTab);
+var next = TreeStyleTabService.getNextSiblingTab(root);
+if (next)
+  gBrowser.selectedTab = next;
+```
