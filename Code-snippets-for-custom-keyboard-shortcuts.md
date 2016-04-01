@@ -62,3 +62,33 @@ var next = TreeStyleTabService.getNextSiblingTab(root);
 if (next)
   gBrowser.selectedTab = next;
 ```
+
+### Move Tab
+
+#### Right
+
+```javascript
+gBrowser.treeStyleTab.demoteCurrentTab();
+```
+
+#### Left
+
+```javascript
+gBrowser.treeStyleTab.promoteCurrentTab();
+```
+
+#### Top
+
+```javascript
+var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextSiblingTab(tab);
+if (next)
+	b.moveTabSubtreeTo(tab, (b.hasChildTabs(next) ? b.getLastChildTab(next) : next)._tPos);
+```
+
+#### Down
+
+```javascript
+var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, prev = b.getPreviousSiblingTab(tab);
+if (prev)
+	b.moveTabSubtreeTo(tab, prev._tPos);
+```
