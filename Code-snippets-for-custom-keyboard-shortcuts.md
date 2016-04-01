@@ -63,7 +63,7 @@ if (next)
   gBrowser.selectedTab = next;
 ```
 
-### Move Tab
+### Move tab
 
 #### Right
 
@@ -77,7 +77,7 @@ gBrowser.treeStyleTab.demoteCurrentTab();
 gBrowser.treeStyleTab.promoteCurrentTab();
 ```
 
-#### Top
+#### Up
 
 ```javascript
 var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextSiblingTab(tab);
