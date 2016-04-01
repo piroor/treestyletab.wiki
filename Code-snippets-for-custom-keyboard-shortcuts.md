@@ -77,7 +77,7 @@ gBrowser.treeStyleTab.demoteCurrentTab();
 gBrowser.treeStyleTab.promoteCurrentTab();
 ```
 
-#### Up
+#### Down
 
 ```javascript
 var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextSiblingTab(tab);
@@ -85,7 +85,7 @@ if (next)
 	b.moveTabSubtreeTo(tab, (b.hasChildTabs(next) ? b.getLastChildTab(next) : next)._tPos);
 ```
 
-#### Down
+#### Up
 
 ```javascript
 var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, prev = b.getPreviousSiblingTab(tab);
