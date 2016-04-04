@@ -91,7 +91,8 @@ if (next) {
 			next = b.getLastChildTab(next);
 		gBrowser.moveTabTo(tab, next._tPos);
 	}
-}```
+}
+```
 
 #### Up
 
@@ -108,4 +109,5 @@ if (prev) {
 		while (newLevel-- > tabLevel)
 			b.promoteTab(tab);
 	}
-}```
+}
+```
