@@ -80,15 +80,32 @@ gBrowser.treeStyleTab.promoteCurrentTab();
 #### Down
 
 ```javascript
-var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextSiblingTab(tab);
-if (next)
-	b.moveTabSubtreeTo(tab, (b.hasChildTabs(next) ? b.getLastChildTab(next) : next)._tPos);
-```
+var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextVisibleTab(tab);
+if (next) {
+	var getTabLevel = (tab) => b.getAncestorTabs(tab).length;
+	var nextLevel = getTabLevel(next), tabLevel = getTabLevel(tab);
+	if (nextLevel >= tabLevel) {
+		if (nextLevel > tabLevel)
+			next = b.getNextSiblingTab(tab);
+		while (b.hasChildTabs(next))
+			next = b.getLastChildTab(next);
+		gBrowser.moveTabTo(tab, next._tPos);
+	}
+}```
 
 #### Up
 
 ```javascript
-var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, prev = b.getPreviousSiblingTab(tab);
-if (prev)
-	b.moveTabSubtreeTo(tab, prev._tPos);
-```
+var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, prev = b.getPreviousVisibleTab(tab);
+if (prev) {
+	var getTabLevel = (tab) => b.getAncestorTabs(tab).length;
+	var prevLevel = getTabLevel(prev), tabLevel = getTabLevel(tab);
+	if (prevLevel >= tabLevel) {
+		if (prevLevel > tabLevel)
+			prev = b.getPreviousSiblingTab(tab);
+		gBrowser.moveTabTo(tab, prev._tPos);
+		var newLevel = getTabLevel(tab);
+		while (newLevel-- > tabLevel)
+			b.promoteTab(tab);
+	}
+}```
