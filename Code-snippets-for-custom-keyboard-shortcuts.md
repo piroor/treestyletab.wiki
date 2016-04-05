@@ -100,15 +100,17 @@ gBrowser.treeStyleTab.promoteCurrentTab();
 ```javascript
 var tab = gBrowser.selectedTab, b = gBrowser.treeStyleTab.getTabBrowserFromChild(tab).treeStyleTab, next = b.getNextVisibleTab(tab);
 if (next) {
-	var getTabLevel = (tab) => b.getAncestorTabs(tab).length;
-	var nextLevel = getTabLevel(next), tabLevel = getTabLevel(tab);
-	if (nextLevel >= tabLevel) {
-		if (nextLevel > tabLevel)
-			next = b.getNextSiblingTab(tab);
-		while (b.hasChildTabs(next))
-			next = b.getLastChildTab(next);
-		gBrowser.moveTabTo(tab, next._tPos);
-	}
+    var getTabLevel = (tab) => b.getAncestorTabs(tab).length;
+    var nextLevel = getTabLevel(next), tabLevel = getTabLevel(tab);
+    if (nextLevel >= tabLevel) {
+        if (nextLevel > tabLevel)
+            next = b.getNextSiblingTab(tab);
+        if (next) {
+            while (b.hasChildTabs(next))
+                next = b.getLastChildTab(next);
+            gBrowser.moveTabTo(tab, next._tPos);
+        }
+    }
 }
 ```
 
