@@ -63,6 +63,24 @@ if (next)
   gBrowser.selectedTab = next;
 ```
 
+### Open New Tab
+
+#### ...as Child Tab
+
+```javascript
+TreeStyleTabService.readyToOpenChildTab(gBrowser.selectedTab);
+openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
+```
+
+#### ...as Sibling Tab
+
+```javascript
+var parent = TreeStyleTabService.getParentTab(gBrowser.selectedTab);
+if (parent)
+	TreeStyleTabService.readyToOpenChildTab(parent);
+openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
+```
+
 ### Move tab
 
 #### Right
