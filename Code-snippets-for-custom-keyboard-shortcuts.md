@@ -1,4 +1,4 @@
-Firefox already have [very large number of keyboard shortcuts](https://support.mozilla.org/kb/keyboard-shortcuts-perform-firefox-tasks-quickly), and other addons also provide their own keyboard shortcuts, I cannot find out safe combinations for my features. So I gave up and decided to provide only [APIs for other addons](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api). Please use other addons (for example: [Dorando keyconfig](https://addons.mozilla.org/en-US/firefox/addon/dorando-keyconfig/)) to customize keyboard shortcuts which can define custom actions based on scripts. Sorry.
+Firefox already has a [very large number of keyboard shortcuts](https://support.mozilla.org/kb/keyboard-shortcuts-perform-firefox-tasks-quickly), and other addons also provide their own keyboard shortcuts, I cannot find out safe combinations for my features. So I gave up and decided to provide only [APIs for other addons](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api). Please use other addons (for example: [Dorando keyconfig](https://addons.mozilla.org/en-US/firefox/addon/dorando-keyconfig/)) to customize keyboard shortcuts which can define custom actions based on scripts. Sorry.
 
 See also:
 
@@ -9,19 +9,27 @@ See also:
  * [Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836](https://github.com/piroor/treestyletab/issues/836 "Supporting PageUp, PageDown, Home, End keys in the tab list · Issue #836 · piroor/treestyletab")
  * [caicui's Vimperator plugin to operate tabs with TST](https://gist.github.com/caisui/1245345)
 
-## Move focus of tabs
+## Firefox built-in shortcuts
+### Switch between tabs
 
-Firefox has its own keyboard shortcuts to move focus between tabs, but they are deactivated by default. You need to activate it by userChrome.css like:
+`Ctrl-PageUp` and `Ctrl-PageDown` are available to switch to previous/next tab by default.
+
+### Focus tab bar, Home/End, move tabs, etc.
+Firefox also has additional keyboard shortcuts to move focus between tabs, and to move tabs, but they are deactivated by default. They can be re-activated, but better results may be obtained using the scripts below, with another addon like Dorando Keyconfig. In that case, the following CSS is not required.
+
+If you want to use Firefox's additional keyboard shortcuts anyway, you can activate them in userChrome.css like:
 
 ```css
 .tabbrowser-tab {
   -moz-user-focus: normal !important;
 }
 ```
+That way, clicking on a tab gives focus to the tab bar. Then shortcuts like up/down arrow and home/end will apply to the tab bar instead of the page's contents. Ctrl-Up/Left and Ctrl-Down/Right can be used to move tabs, but the "Move tabs" scripts below give better control. 
 
-By the way, `Ctrl-PageUp` and `Ctrl-PageDown` are available to focus previous/next tab by default.
+Note that on macOS / OS X, this does not currently (Firefox 47) work as expected.
 
-## Toggle show/hide the tab bar
+## Scripts for custom shortcuts using another addon like Dorando Keyconfig
+### Toggle show/hide the tab bar
 
 ```javascript
 if (gBrowser.treeStyleTab.tabbarShown) {
@@ -31,13 +39,13 @@ if (gBrowser.treeStyleTab.tabbarShown) {
 }
 ```
 
-## Close the current and all descendant tabs
+### Close the current and all descendant tabs
 
 ```javascript
 gBrowser.treeStyleTab.removeTabSubtree(gBrowser.selectedTab);
 ```
 
-## Reload ancestor tabs
+### Reload ancestor tabs
 
 ```javascript
 TreeStyleTabService.getAncestorTabs(gBrowser.selectedTab).forEach(function(aTab) {
@@ -72,7 +80,7 @@ TreeStyleTabService.readyToOpenChildTab(gBrowser.selectedTab);
 openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
 ```
 
-#### ...as Sibling Tab
+##### ...as Sibling Tab
 
 ```javascript
 var parent = TreeStyleTabService.getParentTab(gBrowser.selectedTab);
