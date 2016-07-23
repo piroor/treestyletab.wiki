@@ -80,7 +80,7 @@ TreeStyleTabService.readyToOpenChildTab(gBrowser.selectedTab);
 openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
 ```
 
-##### ...as Sibling Tab
+#### ...as Sibling Tab
 
 ```javascript
 var parent = TreeStyleTabService.getParentTab(gBrowser.selectedTab);
