@@ -15,7 +15,7 @@ See also:
 `Ctrl-PageUp` and `Ctrl-PageDown` are available to switch to previous/next tab by default.
 
 ### Focus tab bar, Home/End, move tabs, etc.
-Firefox also has additional keyboard shortcuts to move focus between tabs, and to move tabs, but they are deactivated by default. They can be re-activated, but better results may be obtained using the scripts below, with another addon like Dorando Keyconfig. In that case, the following CSS is not required.
+Firefox also has additional keyboard shortcuts to move focus between tabs, and to move tabs, but they are deactivated by default. They can be re-activated, but better results might be obtained using the scripts below. In that case, the following CSS is not required.
 
 If you want to use Firefox's additional keyboard shortcuts anyway, you can activate them in userChrome.css like:
 
@@ -28,7 +28,10 @@ That way, clicking on a tab gives focus to the tab bar. Then shortcuts like up/d
 
 Note that on macOS / OS X, this does not currently (Firefox 47) work as expected.
 
-## Scripts for custom shortcuts using another addon like Dorando Keyconfig
+## Scripts for shortcuts using customization addons
+
+Using [Dorando keyconfig](https://addons.mozilla.org/en-US/firefox/addon/dorando-keyconfig/) for example, open its preferences, click "Add a new key", give it a name, and paste one of the scripts in the `/* CODE */` section. Then select the key combination for the shortcut. You may also use [FireGestures](https://addons.mozilla.org/en-US/firefox/addon/firegestures/) or other customization addons.
+
 ### Toggle show/hide the tab bar
 
 ```javascript
