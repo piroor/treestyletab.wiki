@@ -91,6 +91,11 @@ if (parent)
 	TreeStyleTabService.readyToOpenChildTab(parent);
 openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
 ```
+#### ...as Independent Tab
+
+```javascript
+openUILinkIn(BROWSER_NEW_TAB_URL, "tab");
+```
 
 ### Move tab
 
