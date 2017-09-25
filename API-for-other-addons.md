@@ -69,7 +69,7 @@ After your addon is successfully registered, it will receive messages from TST v
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
 
 ```javascript
-let [activeTab, ] = await browser.tabs.query({
+var [activeTab, ] = await browser.tabs.query({
   active: true,
   currentWindow: true
 });
@@ -81,7 +81,61 @@ browser.tabs.create({
 
 ## Manipulate tree
 
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'collapse-tree',
+  tab:  activeTab.id
+});
+```
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'expand-tree',
+  tab:  activeTab.id
+});
+```
+
 ## Get tree information
+
+```javascript
+// Get single tree from single (parent) tab
+var tab = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'get-tree',
+  tab:  activeTab.id
+});
+// The returned "tab" is an instance of tabs.Tab, but it 
+// will have two extra properties: "states" and "children".
+```
+
+```javascript
+// Get multiple trees from parent tabs
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'get-tree',
+  tabs: [1, 2, 3]
+});
+// An array of extended tabs.Tab will be returned.
+```
+
+```javascript
+// Get trees for all tabs in the current window
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'get-tree',
+  tabs: '*'
+});
+// An array of extended tabs.Tab will be returned.
+// Note that same tab can appear in the result as their child.
+```
+
+```javascript
+// Get trees in the window
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type:   'get-tree',
+  window: window.id
+});
+// An array of extended tabs.Tab will be returned.
+// In this case, only root tabs appear in the list.
+// You need to see their `children` to retrieve all tabs in the window.
+```
 
 ## Prevent focus changing when the current tab is closed
 
