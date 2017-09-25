@@ -50,9 +50,11 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   switch (aSender.id) {
     case kTST_ID:
       switch (aMessage.type) {
+        ...
         case 'ready':
           registerToTST(); // passive registeration for secondary (or after) startup
           break;
+        ...
       }
       break;
   }
@@ -79,7 +81,27 @@ browser.tabs.create({
 
 ## Manipulate tree
 
-## Get tree infomation
+## Get tree information
 
 ## Prevent focus changing when the current tab is closed
 
+If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
+In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
+
+To cancel TST's default behavior, you need to listen a message `try-move-focus-from-closing-current-tab` and return `true` for it. For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
+  switch (aSender.id) {
+    case kTST_ID:
+      switch (aMessage.type) {
+        ...
+        case 'try-move-focus-from-closing-current-tab':
+          let focusChanged = ...; // you'll do something here
+          return Promise.resolve(focusChanged);
+        ...
+      }
+      break;
+  }
+});
+```
