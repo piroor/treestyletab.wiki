@@ -1,4 +1,4 @@
-This describes about Tree Stype Tab 2.x API for other WebExtensions-based addons.
+This describes about Tree Style Tab 2.x API for other WebExtensions-based addons.
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 ## Abstract
@@ -39,7 +39,7 @@ registerToTST();
 ```
 
 When you addon is loaded and initialized before TST is initialized, no one responds to the message and you'll fail to register your addon.
-Because TST cannot broadcast any message to unknown addons, your addon won't redeive any message from TST until it is successfully registered.
+Because TST cannot broadcast any message to unknown addons, your addon won't receive any message from TST until it is successfully registered.
 So the user need to reload your addon manually if he install TST after your addon.
 
 TST caches IDs of known registered addons and sends a message `ready` to them when TST is successfully initialized.
@@ -52,14 +52,14 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
       switch (aMessage.type) {
         ...
         case 'ready':
-          registerToTST(); // passive registeration for secondary (or after) startup
+          registerToTST(); // passive registration for secondary (or after) startup
           break;
         ...
       }
       break;
   }
 });
-registerToTST(); // aggressive registeration on initial installation
+registerToTST(); // aggressive registration on initial installation
 ```
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
