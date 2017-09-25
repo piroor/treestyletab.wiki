@@ -46,7 +46,7 @@ TST caches IDs of known registered addons and sends a message `ready` to them wh
 For secondary and after startup cases, you should listen the message to re-register your addon safely, like:
 
 ```javascript
-browser.runtime.onMessageExternal((aMessage, aSender) => {
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   switch (aSender.id) {
     case kTST_ID:
       switch (aMessage.type) {
@@ -60,8 +60,22 @@ browser.runtime.onMessageExternal((aMessage, aSender) => {
 registerToTST(); // aggressive registeration on initial installation
 ```
 
+After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
 
 ## Open new child tab from a specific tab
+
+To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
+
+```javascript
+let [activeTab, ] = await browser.tabs.query({
+  active: true,
+  currentWindow: true
+});
+browser.tabs.create({
+  url: 'http://www.example.com/',
+  openerTabId: activeTab.id
+});
+```
 
 ## Manipulate tree
 
