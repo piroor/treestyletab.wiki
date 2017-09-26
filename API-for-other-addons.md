@@ -97,18 +97,65 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 
 ## Get tree information
 
-```javascript
-// Get single tree from single (parent) tab
-var tab = await browser.runtime.sendMessage(kTST_ID, {
-  type: 'get-tree',
-  tab:  activeTab.id
-});
-// The returned "tab" is an instance of tabs.Tab, but it 
-// will have two extra properties: "states" and "children".
-```
+There are an API `get-tree`, to collect tab information with their tree structure.
+For descriptions, now we assume that there a set of tabs with tree structure:
+
+ * Window A (id:1)
+   * Tab A (id:1, pinned)
+   * Tab B (id:2, active)
+     * Tab B-a (id:3)
+     * Tab B-b (id:4, collapsed)
+       * Tab B-b-1 (id:5)
+   * Tab C (id:6, collapsed)
+     * Tab C-a (id:7)
+
+### Get tree information for specific single tab
+
+You should give the ID of a tab via the `tab` parameter. For example:
 
 ```javascript
-// Get multiple trees from parent tabs
+var tab = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'get-tree',
+  tab:  2
+});
+console.log(tab);
+```
+The returned promise will be resolved with a `tabs.Tab` object with extra properties `states` and `children`, like:
+
+```javascript
+{ id: 2,
+  title: "Tab B",
+  url: "...",
+  ...
+  states: ["active"],
+  children: [
+    { id: 3,
+      title: "Tab B-a",
+      ...
+      states: [],
+      children: [] },
+    { id: 4,
+      title: "Tab B-b",
+      ...
+      states: ["subtree-collapsed"],
+      children: [
+        { id: 5,
+          title: "Tab B-b-1",
+          ...
+          states: ["collapsed"],
+          children: [] }
+      ] }
+  ] }
+```
+
+`states` is a list of class names applied to the tab.
+
+`children` is a list of child tabs with same format.
+A nested tree will have recursive `children` like above.
+
+### Get tree information for specific multiple tabs
+
+```javascript
 var tabs = await browser.runtime.sendMessage(kTST_ID, {
   type: 'get-tree',
   tabs: [1, 2, 3]
