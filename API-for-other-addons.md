@@ -5,11 +5,10 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 - [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
 - [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
-  * [Modify existing tree of tabs](#modify-existing-tree-of-tabs)
-    + [Attach tab to another as a child](#attach-tab-to-another-as-a-child)
-    + [Detach child tab from its parent](#detach-child-tab-from-its-parent)
-    + [Collapse expanded tree](#collapse-expanded-tree)
-    + [Expand collapsed tree](#expand-collapsed-tree)
+  * [Attach existing tab to another as a child](#attach-existing-tab-to-another-as-a-child)
+  * [Detach existing child tab from its parent](#detach-existing-child-tab-from-its-parent)
+  * [Collapse expanded tree](#collapse-expanded-tree)
+  * [Expand collapsed tree](#expand-collapsed-tree)
 - [Get tree information](#get-tree-information)
   * [Data format](#data-format)
   * [APIs to get tree information](#apis-to-get-tree-information)
@@ -110,9 +109,7 @@ browser.tabs.create({
 });
 ```
 
-### Modify existing tree of tabs
-
-#### Attach tab to another as a child
+### Attach existing tab to another as a child
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
@@ -124,7 +121,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-#### Detach child tab from its parent
+### Detach existing child tab from its parent
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
@@ -133,7 +130,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-#### Collapse expanded tree
+### Collapse expanded tree
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
@@ -142,7 +139,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-#### Expand collapsed tree
+### Expand collapsed tree
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
