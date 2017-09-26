@@ -91,6 +91,23 @@ browser.tabs.create({
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:         'attach',
+  parent:       6,
+  child:        9,
+  insertBefore: 8, // optional
+  insertAfter:  7, // optional
+});
+```
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'detach',
+  tab:  9
+});
+```
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'collapse-tree',
   tab:  activeTab.id
 });
