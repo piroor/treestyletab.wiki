@@ -193,6 +193,10 @@ await browser.runtime.sendMessage(kTST_ID, {
 
 ### Handle click event on menu item
 
+When any added context menu is clicked, a `fake-contextMenu-click` message is notified to your addon via `browser.runtime.onMessageExternal`.
+The message has two properties `info` (same to the first argument `info` given to the listener of the `browser.menus.onClicked`) and `tab` (same to the second argument `tab`) so you can process it by a common listener for `browser.menus.onClicked`.
+For example:
+
 ```javascript
 var onMenuItemClick = (aInfo, aTab) => {
   switch (aInfo.menuItemId) {
