@@ -32,7 +32,11 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 
 ## Abstract
 
-To communicate with TST, you need to send message to TST via `browser.runtime.sendMessage()`. You need to specify TST's internal ID `treestyletab@piro.sakura.ne.jp` as the first argument of the method, and a message object must be specified as the second argument. For example:
+To communicate with TST, your addon can send messages to TST via `browser.runtime.sendMessage()`.
+You need to specify TST's internal ID `treestyletab@piro.sakura.ne.jp` as the first argument of the method.
+
+Any API message for TST is an object with a string property named `type`, which indicates the type of the message.
+For example:
 
 ```javascript
 const kTST_ID = 'treestyletab@piro.sakura.ne.jp';
@@ -42,7 +46,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-You'll receive returned value of the API as a promise.
+You'll receive returned value from TST APIs as a promise.
 
 
 ## Register/unregister your addon to TST
