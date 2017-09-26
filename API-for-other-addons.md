@@ -64,6 +64,14 @@ registerToTST(); // aggressive registration on initial installation
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
 
+To unlisten events, you need to send `unregister-self` message from your addon:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'unregister-self'
+});
+```
+
 ## Open new child tab from a specific tab
 
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
@@ -97,6 +105,59 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 
 ## Get tree information
 
+### Data format
+
+TST API provides ability to get tree information.
+Tree of tabs are presented as a form of extended `tabs.Tab`.
+Each tab has two extra priperties `states` and `children`.
+
+ * `states` is a list of class names applied to the tab.
+ * `children` is a list of child tabs with same format (extended `tabs.Tab`) recursively.
+
+For example:
+
+```javascript
+{ id: 2,
+  title: "Tab B",
+  url: "...",
+  ...
+  states: ["active", "complete"],
+  children: [
+    { id: 3,
+      title: "Tab B-a",
+      ...
+      states: ["complete"],
+      children: [] },
+    { id: 4,
+      title: "Tab B-b",
+      ...
+      states: ["subtree-collapsed", "complete"],
+      children: [
+        { id: 5,
+          title: "Tab B-b-1",
+          ...
+          states: ["collapsed", "complete"],
+          children: [] }
+      ] }
+  ] }
+```
+
+Here is a list of major classes appeared in `states`:
+
+ * `active`: Same to `tabs.Tab.active`.
+ * `audible`: Same to `tabs.Tab.audible`.
+ * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
+ * `complete`: Same to `tabs.Tab.status == "complete"`.
+ * `discarded`: Same to `tabs.Tab.discarded`.
+ * `incognito`: Same to `tabs.Tab.incognito`.
+ * `loading`: Same to `tabs.Tab.status == "loading"`.
+ * `muted`: Same to `tabs.Tab.mutedInfo.muted`.
+ * `pinned`: Same to `tabs.Tab.pinned`.
+ * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
+
+
+### APIs to get tree information
+
 There are an API `get-tree`, to collect tab information with their tree structure.
 For descriptions, now we assume that there a set of tabs with tree structure:
 
@@ -111,56 +172,62 @@ For descriptions, now we assume that there a set of tabs with tree structure:
 
 ### Get tree information for specific single tab
 
-You should give the ID of a tab via the `tab` parameter. For example:
+You should give the ID of a tab via the `tab` parameter, to get tree information of single tab.
+For example:
 
 ```javascript
 var tab = await browser.runtime.sendMessage(kTST_ID, {
   type: 'get-tree',
   tab:  2
 });
-console.log(tab);
-```
-The returned promise will be resolved with a `tabs.Tab` object with extra properties `states` and `children`, like:
-
-```javascript
+/* tab =>
 { id: 2,
-  title: "Tab B",
-  url: "...",
   ...
-  states: ["active"],
+  states: ["active", "complete"],
   children: [
     { id: 3,
-      title: "Tab B-a",
       ...
-      states: [],
+      states: ["complete"],
       children: [] },
     { id: 4,
-      title: "Tab B-b",
       ...
-      states: ["subtree-collapsed"],
+      states: ["subtree-collapsed", "complete"],
       children: [
         { id: 5,
-          title: "Tab B-b-1",
           ...
-          states: ["collapsed"],
+          states: ["collapsed", "complete"],
           children: [] }
       ] }
   ] }
+*/
 ```
 
-`states` is a list of class names applied to the tab.
-
-`children` is a list of child tabs with same format.
-A nested tree will have recursive `children` like above.
-
 ### Get tree information for specific multiple tabs
+
+You should give an array of IDs of tabs via the `tabs` parameter, to get tree information of multiple tab at a time.
+For example:
 
 ```javascript
 var tabs = await browser.runtime.sendMessage(kTST_ID, {
   type: 'get-tree',
   tabs: [1, 2, 3]
 });
-// An array of extended tabs.Tab will be returned.
+var tab = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'get-tree',
+  tabs:  [1, 2]
+});
+/* tabs =>
+[
+  { id: 1,
+    ...
+    states: ["pinned", "complete"],
+    children: [] },
+  { id: 2,
+    ...
+    states: ["active", "complete"],
+    children: [...] }
+]
+*/
 ```
 
 ```javascript
