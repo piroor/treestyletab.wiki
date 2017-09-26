@@ -95,6 +95,51 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
+## Extra context menu items on tabs
+
+```javascript
+await browser.menus.removeAll();
+await browser.runtime.sendMessage(kTST_ID, {
+  type: 'fake-contextMenu-remove-all'
+});
+```
+
+```javascript
+let params = {
+  id, type, title, parentId,
+  contexts: ['page', 'tab']
+};
+await browser.menus.create(params);
+await browser.runtime.sendMessage(kTST_ID, {
+  type: 'fake-contextMenu-create',
+  params
+});
+```
+
+```javascript
+var onMenuItemClick = (aInfo, aTab) => {
+  switch (aInfo.menuItemId) {
+    case 'my-command':
+      // do something;
+      break;
+  }
+};
+browser.contextMenus.onClicked.addListener(onMenuItemClick);
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
+  switch (aSender.id) {
+    case kTST_ID:
+      switch (aMessage.type) {
+        ...
+        case 'fake-contextMenu-click':
+          onMenuItemClick(aMessage.info, aMessage.tab);
+          break;
+        ...
+      }
+      break;
+  }
+});
+```
+
 ## Manipulate tree of tabs
 
 ### Open new child tab from a specific tab
