@@ -115,6 +115,11 @@ You can support both Firefox's native menu and TST's fake menu with small change
 
 ### Add new item to the context menu on tabs
 
+New menu items can be added by a `fake-contextMenu-create` message.
+It requires a parameter named `params`, formatted as a [`createProperties` for the `browser.menus.create()`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/create).
+You can share and reuse parameters for your context menu to both Firefox's menu and TST's menu.
+For example:
+
 ```javascript
 let params = {
   id, type, title, parentId,
@@ -127,15 +132,57 @@ await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
+Only following parameters are available:
+
+ * `contexts` (only `tabs` works for TST)
+ * `documentUrlPatterns`
+ * `id`
+ * `parentId`
+ * `title`
+ * `type` (`normal` or `separator`)
+
+Both `command` and `onclick` are not supported by TST, so you need to use another API similar to  `browser.menus.onClick` to do something for clicked menu items.
+
 ### Update existing item
 
-TBD
+An existing (already created) menu item can be updated by a `fake-contextMenu-update` message.
+It requires a parameter named `params`, an array of parameters for [the `browser.menus.update()`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/update).
+You can share and reuse parameters for your context menu to both Firefox's menu and TST's menu.
+For example:
+
+```javascript
+let params = [
+  id,
+  { title: "Updated Title" }
+];
+await browser.menus.update(...params);
+await browser.runtime.sendMessage(kTST_ID, {
+  type: 'fake-contextMenu-update',
+  params
+});
+```
 
 ### Remove existing item
 
-TBD
+An existing menu item can be removed by a `fake-contextMenu-remove` message.
+It requires a parameter named `params`, a string of a menu item id for [the `browser.menus.remove()`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/remove).
+You can share and reuse parameters for your context menu to both Firefox's menu and TST's menu.
+For example:
+
+```javascript
+let params = 'command-for-inactive-tab';
+await browser.menus.update(params);
+await browser.runtime.sendMessage(kTST_ID, {
+  type: 'fake-contextMenu-remove',
+  params
+});
+```
 
 ### Remove all existing items
+
+All menu items added by your addon can be removed by a `fake-contextMenu-remove-all` message, at a time.
+It doesn't accept any parameter - same to [the `browser.menus.removeAll()`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/removeAll).
+For example:
 
 ```javascript
 await browser.menus.removeAll();
