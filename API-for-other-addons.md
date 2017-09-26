@@ -108,48 +108,70 @@ var [activeTab, ] = await browser.tabs.query({
 });
 browser.tabs.create({
   url: 'http://www.example.com/',
-  openerTabId: activeTab.id
+  openerTabId: activeTab.id // optional, tabs.Tab.id
 });
 ```
 
 ### Attach existing tab to another as a child
 
+`attach` message attaches an existing tab to different tab as its child.
+For example:
+
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:         'attach',
-  parent:       6,
-  child:        9,
-  insertBefore: 8, // optional
-  insertAfter:  7, // optional
+  parent:       6, // required, tabs.Tab.id
+  child:        9, // required, tabs.Tab.id
+  insertBefore: 8, // optional, tabs.Tab.id
+  insertAfter:  7, // optional, tabs.Tab.id
 });
 ```
 
+If the new child tab is already attached to different parent, then it is implicitly detached from its old parent.
+
+You can give optional parameter `insertBefore` and/or `insertAfter` to control where the attached tab is placed at.
+Otherwise the attached tab will be placed at top or bottom of existing children.
+
 ### Detach existing child tab from its parent
+
+`detach` message detaches a child tab from its parent.
+For example:
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'detach',
-  tab:  9
+  tab:  9 // required, tabs.Tab.id
 });
 ```
 
+Note that detached tab (and its descendants) stays there.
+In other words, if you detach a child tab from a tree, you must move detached tab (and its descendants) to somewhere like after the last tab manually.
+
 ### Collapse expanded tree
+
+`collapse-tree` message collapses an existing tree.
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'collapse-tree',
-  tab:  activeTab.id
+  tab:  2 // required, tabs.Tab.id
 });
 ```
 
+It always succeeds if the tab has no child or it is already collapsed.
+
 ### Expand collapsed tree
+
+`expand-tree` message expands an existing tree.
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'expand-tree',
-  tab:  activeTab.id
+  tab:  2 // required, tabs.Tab.id
 });
 ```
+
+It always succeeds if the tab has no child or it is already collapsed.
 
 ### Move tree to different position
 
