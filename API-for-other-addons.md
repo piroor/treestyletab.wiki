@@ -145,7 +145,7 @@ Only following parameters are available:
  * `title`
  * `type` (`normal` or `separator`)
 
-Both `command` and `onclick` are not supported by TST, so you need to use another API similar to  `browser.menus.onClick` to do something for clicked menu items.
+Both `command` and `onclick` are not supported by TST, so you need to use another API similar to  `browser.menus.onClicked` to do something for clicked menu items.
 
 ### Update existing item
 
