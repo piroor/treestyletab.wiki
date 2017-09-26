@@ -72,7 +72,9 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-## Open new child tab from a specific tab
+## Manipulate tree of tabs
+
+### Open new child tab from a specific tab
 
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
 
@@ -87,7 +89,7 @@ browser.tabs.create({
 });
 ```
 
-## Manipulate tree
+## Modify existing tree of tabs
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
