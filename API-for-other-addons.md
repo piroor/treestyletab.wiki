@@ -171,7 +171,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
-It always succeeds if the tab has no child or it is already collapsed.
+It always succeeds if the tab has no child or it is already expanded.
 
 ### Move tree to different position
 
