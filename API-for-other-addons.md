@@ -89,7 +89,9 @@ browser.tabs.create({
 });
 ```
 
-## Modify existing tree of tabs
+### Modify existing tree of tabs
+
+#### Attach tab to another as a child
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
@@ -101,6 +103,8 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
+#### Detach child tab from its parent
+
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'detach',
@@ -108,12 +112,16 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 });
 ```
 
+#### Collapse expanded tree
+
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'collapse-tree',
   tab:  activeTab.id
 });
 ```
+
+#### Expand collapsed tree
 
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
