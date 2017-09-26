@@ -220,46 +220,6 @@ var tabs = await browser.runtime.sendMessage(kTST_ID, {
 */
 ```
 
-### Get tree information for all tabs in the current window
-
-You should give a string `*` via `tab` or `tabs` parameter, to get tree information of all tabs at a time.
-For example:
-
-```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
-  type: 'get-tree',
-  tabs: '*'
-});
-/* tabs =>
-[
-  { id: 1, ... },
-  { id: 2, ...
-    children: [
-      { id: 3, ... },
-      { id: 4, ...
-        children: [
-          { id: 5, ... }
-        ] }
-    ] },
-  { id: 3, ... },
-  { id: 4, ...
-    children: [
-      { id: 5, ... }
-    ] },
-  { id: 5, ... },
-  { id: 6, ...
-    children: [
-      { id: 7, ... }
-    ] },
-  { id: 7, ... }
-]
-*/
-```
-
-Note that some tabs appear multiple times (id=3, 4, 5, 7).
-This is because the wildcard `*` collects tree information from *all tabs*.
-If you don't need such duplicated information, see the next section.
-
 ### Get tree information for all tabs in a specific window
 
 You should give an window ID via the `window` parameter, to get clear tree information of a window at a time.
@@ -291,8 +251,50 @@ var tabs = await browser.runtime.sendMessage(kTST_ID, {
 
 Note that only root tabs appear in the array (id=1, 2, 6).
 As the result, you need to scan `children` of each tab to retrieve all tabs.
-If you hope to get a flat list of all tabs in the current window, see the previous section.
+If you hope to get a flat list of all tabs in the current window, see the next section.
 
+### Get tree information for all tabs in a window, as a flat array
+
+You should give a string `*` via `tab` or `tabs` parameter, to get tree information of all tabs at a time as a flat array.
+For example:
+
+```javascript
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type:   'get-tree',
+  window: 1,
+  tabs:   '*'
+});
+/* tabs =>
+[
+  { id: 1, ... },
+  { id: 2, ...
+    children: [
+      { id: 3, ... },
+      { id: 4, ...
+        children: [
+          { id: 5, ... }
+        ] }
+    ] },
+  { id: 3, ... },
+  { id: 4, ...
+    children: [
+      { id: 5, ... }
+    ] },
+  { id: 5, ... },
+  { id: 6, ...
+    children: [
+      { id: 7, ... }
+    ] },
+  { id: 7, ... }
+]
+*/
+```
+
+Note that some tabs appear multiple times (id=3, 4, 5, 7).
+This is because the wildcard `*` always collects tree information from *all tabs*.
+If you don't need such duplicated information, see the previous section.
+
+If you omit the `window` parameter, tabs in the last focused window will be returned.
 
 ## Prevent focus changing when the current tab is closed
 
