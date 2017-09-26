@@ -9,6 +9,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Detach existing child tab from its parent](#detach-existing-child-tab-from-its-parent)
   * [Collapse expanded tree](#collapse-expanded-tree)
   * [Expand collapsed tree](#expand-collapsed-tree)
+  * [Move tree to different position](#move-tree-to-different-position)
+  * [Close whole tree](#close-whole-tree)
 - [Get tree information](#get-tree-information)
   * [Data format](#data-format)
   * [APIs to get tree information](#apis-to-get-tree-information)
@@ -19,6 +21,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 - [Prevent focus changing when the current tab is closed](#prevent-focus-changing-when-the-current-tab-is-closed)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 ## Abstract
@@ -147,6 +150,24 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
   tab:  activeTab.id
 });
 ```
+
+### Move tree to different position
+
+There is no specific API to move tree of tabs to different position.
+Please use `browser.tabs.move()` simply to move tree of tabs.
+
+ * When a parent tab is moved in same window, all descendant tabs are also moved together automatically.
+ * When a parent tab is moved across windows, all descendant tabs are left in the source window.
+   In this case, if you hope that a whole tree is moved to different window, then you need to move descendant tabs to the destination window and restructure tree manually.
+
+### Close whole tree
+
+There is no specific API to close all tabs in a tree by just one operation.
+Please use `browser.tabs.remove()` simply to close tree of tabs.
+
+ * When a closing parent tab has collapsed children, all descendants are also closed together automatically.
+ * When a closing parent tab has expanded children, the first child tab is promoted as the new parent.
+   In this case, if you hope that a whole expanded tree is closed, then you need to collapse the tree at first or close all descendant tabs manually.
 
 ## Get tree information
 
