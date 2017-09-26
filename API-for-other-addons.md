@@ -1,6 +1,27 @@
 This describes about Tree Style Tab 2.x API for other WebExtensions-based addons.
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
+- [Abstract](#abstract)
+- [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
+- [Manipulate tree of tabs](#manipulate-tree-of-tabs)
+  * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
+  * [Modify existing tree of tabs](#modify-existing-tree-of-tabs)
+    + [Attach tab to another as a child](#attach-tab-to-another-as-a-child)
+    + [Detach child tab from its parent](#detach-child-tab-from-its-parent)
+    + [Collapse expanded tree](#collapse-expanded-tree)
+    + [Expand collapsed tree](#expand-collapsed-tree)
+- [Get tree information](#get-tree-information)
+  * [Data format](#data-format)
+  * [APIs to get tree information](#apis-to-get-tree-information)
+  * [Get tree information for specific single tab](#get-tree-information-for-specific-single-tab)
+  * [Get tree information for specific multiple tabs](#get-tree-information-for-specific-multiple-tabs)
+  * [Get tree information for all tabs in a specific window](#get-tree-information-for-all-tabs-in-a-specific-window)
+  * [Get tree information for all tabs in a window, as a flat array](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array)
+- [Prevent focus changing when the current tab is closed](#prevent-focus-changing-when-the-current-tab-is-closed)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Abstract
 
 To communicate with TST, you need to send message to TST via `browser.runtime.sendMessage()`. You need to specify TST's internal ID `treestyletab@piro.sakura.ne.jp` as the first argument of the method, and a message object must be specified as the second argument. For example:
