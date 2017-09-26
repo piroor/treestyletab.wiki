@@ -181,20 +181,16 @@ var tab = await browser.runtime.sendMessage(kTST_ID, {
   tab:  2
 });
 /* tab =>
-{ id: 2,
-  ...
+{ id: 2, ...
   states: ["active", "complete"],
   children: [
-    { id: 3,
-      ...
+    { id: 3, ...
       states: ["complete"],
       children: [] },
-    { id: 4,
-      ...
+    { id: 4, ...
       states: ["subtree-collapsed", "complete"],
       children: [
-        { id: 5,
-          ...
+        { id: 5, ...
           states: ["collapsed", "complete"],
           children: [] }
       ] }
@@ -210,46 +206,93 @@ For example:
 ```javascript
 var tabs = await browser.runtime.sendMessage(kTST_ID, {
   type: 'get-tree',
-  tabs: [1, 2, 3]
-});
-var tab = await browser.runtime.sendMessage(kTST_ID, {
-  type: 'get-tree',
   tabs:  [1, 2]
 });
 /* tabs =>
 [
-  { id: 1,
-    ...
+  { id: 1, ...
     states: ["pinned", "complete"],
     children: [] },
-  { id: 2,
-    ...
+  { id: 2, ...
     states: ["active", "complete"],
     children: [...] }
 ]
 */
 ```
 
+### Get tree information for all tabs in the current window
+
+You should give a string `*` via `tab` or `tabs` parameter, to get tree information of all tabs at a time.
+For example:
+
 ```javascript
-// Get trees for all tabs in the current window
 var tabs = await browser.runtime.sendMessage(kTST_ID, {
   type: 'get-tree',
   tabs: '*'
 });
-// An array of extended tabs.Tab will be returned.
-// Note that same tab can appear in the result as their child.
+/* tabs =>
+[
+  { id: 1, ... },
+  { id: 2, ...
+    children: [
+      { id: 3, ... },
+      { id: 4, ...
+        children: [
+          { id: 5, ... }
+        ] }
+    ] },
+  { id: 3, ... },
+  { id: 4, ...
+    children: [
+      { id: 5, ... }
+    ] },
+  { id: 5, ... },
+  { id: 6, ...
+    children: [
+      { id: 7, ... }
+    ] },
+  { id: 7, ... }
+]
+*/
 ```
 
+Note that some tabs appear multiple times (id=3, 4, 5, 7).
+This is because the wildcard `*` collects tree information from *all tabs*.
+If you don't need such duplicated information, see the next section.
+
+### Get tree information for all tabs in a specific window
+
+You should give an window ID via the `window` parameter, to get clear tree information of a window at a time.
+For example:
+
 ```javascript
-// Get trees in the window
 var tabs = await browser.runtime.sendMessage(kTST_ID, {
   type:   'get-tree',
-  window: window.id
+  window: 1
 });
-// An array of extended tabs.Tab will be returned.
-// In this case, only root tabs appear in the list.
-// You need to see their `children` to retrieve all tabs in the window.
+/* tabs =>
+[
+  { id: 1, ... },
+  { id: 2, ...
+    children: [
+      { id: 3, ... },
+      { id: 4, ...
+        children: [
+          { id: 5, ... }
+        ] }
+    ] },
+  { id: 6, ...
+    children: [
+      { id: 7, ... }
+    ] }
+]
+*/
 ```
+
+Note that only root tabs appear in the array (id=1, 2, 6).
+As the result, you need to scan `children` of each tab to retrieve all tabs.
+If you hope to get a flat list of all tabs in the current window, see the previous section.
+
 
 ## Prevent focus changing when the current tab is closed
 
