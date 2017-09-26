@@ -3,6 +3,12 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 
 - [Abstract](#abstract)
 - [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
+- [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
+  * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
+  * [Update existing item](#update-existing-item)
+  * [Remove existing item](#remove-existing-item)
+  * [Remove all existing items](#remove-all-existing-items)
+  * [Handle click event on menu item](#handle-click-event-on-menu-item)
 - [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
   * [Attach existing tab to another as a child](#attach-existing-tab-to-another-as-a-child)
@@ -97,12 +103,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 
 ## Extra context menu items on tabs
 
-```javascript
-await browser.menus.removeAll();
-await browser.runtime.sendMessage(kTST_ID, {
-  type: 'fake-contextMenu-remove-all'
-});
-```
+### Add new item to the context menu on tabs
 
 ```javascript
 let params = {
@@ -115,6 +116,25 @@ await browser.runtime.sendMessage(kTST_ID, {
   params
 });
 ```
+
+### Update existing item
+
+TBD
+
+### Remove existing item
+
+TBD
+
+### Remove all existing items
+
+```javascript
+await browser.menus.removeAll();
+await browser.runtime.sendMessage(kTST_ID, {
+  type: 'fake-contextMenu-remove-all'
+});
+```
+
+### Handle click event on menu item
 
 ```javascript
 var onMenuItemClick = (aInfo, aTab) => {
