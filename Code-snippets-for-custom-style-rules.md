@@ -64,3 +64,14 @@ or
   display: none;
 }
 ```
+
+## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236)
+
+```css
+:root {
+  --tab-height: 20px !important;
+}
+.tab {
+  height: var(--tab-height) !important;
+}
+```
