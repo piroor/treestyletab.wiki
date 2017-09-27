@@ -16,3 +16,51 @@
   opacity: 0.75;
 }
 ```
+
+
+## Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+
+
+```css
+#all-tabs { order: 1000; }
+```
+
+or
+
+```css
+.newtab-button-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+}
+#tabbar {
+  top: 20px !important;
+}
+.tab.pinned {
+  margin-top: 20px;
+}
+```
+
+## Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+
+```css
+#tabbar:not(.overflow) .after-tabs {
+  display: none;
+}
+#tabbar:not(.overflow) ~ .after-tabs {
+  display: block;
+}
+```
+
+## Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
+
+```css
+#tabbar.overflow .after-tabs {
+  display: block;
+}
+#tabbar.overflow ~ .after-tabs {
+  display: none;
+}
+```
