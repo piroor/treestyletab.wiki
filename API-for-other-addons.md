@@ -327,7 +327,7 @@ Please use `browser.tabs.remove()` simply to close tree of tabs.
 
 TST API provides ability to get tree information.
 Tree of tabs are presented as a form of extended `tabs.Tab`.
-Each tab has two extra priperties `states` and `children`.
+Each tab has two extra properties `states` and `children`.
 
  * `states` is a list of class names applied to the tab.
  * `children` is a list of child tabs with same format (extended `tabs.Tab`) recursively.
