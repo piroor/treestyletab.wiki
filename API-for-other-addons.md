@@ -2,7 +2,7 @@ This describes about Tree Style Tab 2.x API for other WebExtensions-based addons
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 - [Abstract](#abstract)
-- [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
+- [Register/unregister your addon to TST](#registerunregister-your-addon-to-tst)
 - [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
