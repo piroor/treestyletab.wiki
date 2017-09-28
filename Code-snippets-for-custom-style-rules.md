@@ -75,3 +75,14 @@ or
   height: var(--tab-height) !important;
 }
 ```
+
+## Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
+
+```css
+:root.right .tab .twisty {
+  order: -1;
+}
+:root.right .tab .closebox {
+  order: 10000;
+}
+```
