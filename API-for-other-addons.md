@@ -519,6 +519,12 @@ If you omit the `window` parameter, tabs in the last focused window will be retu
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
 
+TST notifies a message with the type `try-move-focus-from-closing-current-tab` when the current tab is going to be closed.
+Here is a list of properties the message object has:
+
+ * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
+ * `window`: An integer, the owner window's ID.
+
 To cancel TST's default behavior, you need to listen a message `try-move-focus-from-closing-current-tab` and return `true` for it. For example:
 
 ```javascript
