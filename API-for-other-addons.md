@@ -2,7 +2,7 @@ This describes about Tree Style Tab 2.x API for other WebExtensions-based addons
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 - [Abstract](#abstract)
-- [Register/unregister your addon to TST](#registerunregister-your-addon-to-tst)
+- [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
 - [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
@@ -24,9 +24,14 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Get tree information for specific multiple tabs](#get-tree-information-for-specific-multiple-tabs)
   * [Get tree information for all tabs in a specific window](#get-tree-information-for-all-tabs-in-a-specific-window)
   * [Get tree information for all tabs in a window, as a flat array](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array)
-- [Prevent focus changing when the current tab is closed](#prevent-focus-changing-when-the-current-tab-is-closed)
+- [Notification messages from TST](#notification-messages-from-tst)
+  * [When the current tab is closed](#when-the-current-tab-is-closed)
+  * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
+  * [When a tab is clicked](#when-a-tab-is-clicked)
+  * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 
@@ -533,7 +538,8 @@ Here is a list of properties the message object has:
  * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
  * `window`: An integer, the owner window's ID.
 
-To cancel TST's default behavior, you need to listen the message and return `true` for it. For example:
+If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the next sibling or the parent tab) will be canceled.
+For example:
 
 ```javascript
 browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
@@ -557,5 +563,44 @@ When a context menu item [added by your addon](#add-new-item-to-the-context-menu
 
 ### When a tab is clicked
 
-### When a non-tab area is clicked
+TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `tab-clicked` when any tab is clicked.
+Here is a list of properties the message object has:
 
+ * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
+ * `window`: An integer, the owner window's ID.
+ * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
+ * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
+ * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
+ * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
+ * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the tab) will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
+  switch (aSender.id) {
+    case kTST_ID:
+      switch (aMessage.type) {
+        ...
+        case 'tab-clicked':
+          let focusChanged = ...; // you'll do something here
+          return Promise.resolve(focusChanged);
+        ...
+      }
+      break;
+  }
+});
+```
+
+### When the non-tab area is clicked
+
+TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `tabbar-clicked` when the non-tab area is clicked.
+Here is a list of properties the message object has:
+
+ * `window`: An integer, the owner window's ID.
+ * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
+ * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
+ * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
+ * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
+ * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
