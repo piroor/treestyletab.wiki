@@ -51,7 +51,7 @@ You'll receive returned value from TST APIs as a promise.
 
 ## Register/unregister your addon to TST
 
-*You need to register your addon to TST, to receive notification messages from TST.*
+*You need to register your addon to TST, to receive [notification messages from TST](#notification-messages-from-tst).*
 Send a message with the type `register-self` to TST, like:
 
 ```javascript
@@ -516,7 +516,13 @@ If you don't need such duplicated information, see the previous section.
 
 If you omit the `window` parameter, tabs in the last focused window will be returned.
 
-## Prevent focus changing when the current tab is closed
+
+## Notification messages from TST
+
+TST sends notification messages to [registered addons](#registerunregister-your-addon-to-tst).
+To receive these messages, you need to register your addon at first.
+
+### When the current tab is closed
 
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
@@ -544,3 +550,12 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   }
 });
 ```
+
+### When any context menu item is clicked
+
+When a context menu item [added by your addon](#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](#handle-click-event-on-menu-item).
+
+### When a tab is clicked
+
+### When a non-tab area is clicked
+
