@@ -2,7 +2,7 @@ This describes about Tree Style Tab 2.x API for other WebExtensions-based addons
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 - [Abstract](#abstract)
-- [Register/unregister your addon to TST](#register-unregister-your-addon-to-tst)
+- [Register/unregister your addon to TST](#registerunregister-your-addon-to-tst)
 - [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
@@ -527,12 +527,17 @@ If you omit the `window` parameter, tabs in the last focused window will be retu
 TST sends notification messages to [registered addons](#registerunregister-your-addon-to-tst).
 To receive these messages, you need to register your addon at first.
 
+### When the TST itself is initialized
+
+A message with the type `ready` will be notified, when the TST itself is initialized.
+For more details, see another section: [how to register your addon](#registerunregister-your-addon-to-tst).
+
 ### When the current tab is closed
 
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
 
-TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `try-move-focus-from-closing-current-tab` when the current tab is going to be closed.
+A message with the type `try-move-focus-from-closing-current-tab` will be notified, when the current tab is going to be closed.
 Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
@@ -563,7 +568,7 @@ When a context menu item [added by your addon](#add-new-item-to-the-context-menu
 
 ### When a tab is clicked
 
-TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `tab-clicked` when any tab is clicked.
+A message with the type `tab-clicked` will be notified, when any tab is clicked.
 Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
@@ -595,7 +600,7 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
 
 ### When the non-tab area is clicked
 
-TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `tabbar-clicked` when the non-tab area is clicked.
+A message with the type `tabbar-clicked` will be notified, when the non-tab area is clicked.
 Here is a list of properties the message object has:
 
  * `window`: An integer, the owner window's ID.
