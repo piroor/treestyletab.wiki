@@ -51,16 +51,16 @@ You'll receive returned value from TST APIs as a promise.
 
 ## Register/unregister your addon to TST
 
-You need to register your addon to TST, to receive notification messages from TST.
-The returned promise will be filled with a boolean value `true`, when TST successfully process the message.
+*You need to register your addon to TST, to receive notification messages from TST.*
+Send a message with the type `register-self` to TST, like:
 
 ```javascript
 async function registerToTST() {
   var success = await browser.runtime.sendMessage(kTST_ID, {
     type: 'register-self',
-    // The name of your addon (optional)
+    // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
-    // Extra style rules applied in the sidebar (optional)
+    // Extra style rules applied in the sidebar (string, optional)
     style: `
       .tab.unread {
         color: red;
@@ -70,6 +70,8 @@ async function registerToTST() {
 }
 registerToTST();
 ```
+
+The returned promise will be filled with a boolean value `true`, when TST successfully process the message.
 
 When you addon is loaded and initialized before TST is initialized, no one responds to the message and you'll fail to register your addon.
 Because TST cannot broadcast any message to unknown addons, your addon won't receive any message from TST until it is successfully registered.
@@ -197,7 +199,7 @@ await browser.runtime.sendMessage(kTST_ID, {
 
 ### Handle click event on menu item
 
-When any added context menu is clicked, a `fake-contextMenu-click` message is notified to your addon via `browser.runtime.onMessageExternal`.
+When any added context menu is clicked, a `fake-contextMenu-click` message is [notified](#registerunregister-your-addon-to-tst) to your addon via `browser.runtime.onMessageExternal`.
 The message has two properties `info` (same to the first argument `info` given to the listener of the `browser.menus.onClicked`) and `tab` (same to the second argument `tab`) so you can process it by a common listener for `browser.menus.onClicked`.
 For example:
 
@@ -519,13 +521,13 @@ If you omit the `window` parameter, tabs in the last focused window will be retu
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
 
-TST notifies a message with the type `try-move-focus-from-closing-current-tab` when the current tab is going to be closed.
+TST [notifies](#registerunregister-your-addon-to-tst) a message with the type `try-move-focus-from-closing-current-tab` when the current tab is going to be closed.
 Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
  * `window`: An integer, the owner window's ID.
 
-To cancel TST's default behavior, you need to listen a message `try-move-focus-from-closing-current-tab` and return `true` for it. For example:
+To cancel TST's default behavior, you need to listen the message and return `true` for it. For example:
 
 ```javascript
 browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
