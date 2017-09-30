@@ -86,3 +86,11 @@ or
   order: 10000;
 }
 ```
+
+## Hide the "Tree Style Tab" header at the top of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
+
+```css
+#sidebar-header {
+  display: none;
+}
+```
