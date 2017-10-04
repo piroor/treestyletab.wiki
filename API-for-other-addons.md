@@ -17,6 +17,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Expand collapsed tree](#expand-collapsed-tree)
   * [Move tree to different position](#move-tree-to-different-position)
   * [Close whole tree](#close-whole-tree)
+  * [Scroll the tab bar](#scroll-the-tab-bar)
 - [Get tree information](#get-tree-information)
   * [Data format](#data-format)
   * [APIs to get tree information](#apis-to-get-tree-information)
@@ -25,6 +26,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Get tree information for all tabs in a specific window](#get-tree-information-for-all-tabs-in-a-specific-window)
   * [Get tree information for all tabs in a window, as a flat array](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array)
 - [Notification messages from TST](#notification-messages-from-tst)
+  * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
   * [When the current tab is closed](#when-the-current-tab-is-closed)
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When a tab is clicked](#when-a-tab-is-clicked)
@@ -327,6 +329,51 @@ Please use `browser.tabs.remove()` simply to close tree of tabs.
  * When a closing parent tab has collapsed children, all descendants are also closed together automatically.
  * When a closing parent tab has expanded children, the first child tab is promoted as the new parent.
    In this case, if you hope that a whole expanded tree is closed, then you need to collapse the tree at first or close all descendant tabs manually.
+
+### Scroll the tab bar
+
+This API is available on TST 2.0.2 or later.
+
+`scroll` message scrolls the tab bar.
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'scroll',
+  ...
+});
+```
+
+There are three forms of its usage:
+
+ * Scrolling to a tab.
+   In this form, you must specify an ID of a tab, like:
+   
+   ```javascript
+   var success = await browser.runtime.sendMessage(kTST_ID, {
+     type: 'scroll',
+     tab:  2 // integer, an ID of a tab
+   });
+   ```
+ * Scrolling to absolute position.
+   In this form, you must specify an ID of a window and absolute position, like:
+   
+   ```javascript
+   var success = await browser.runtime.sendMessage(kTST_ID, {
+     type:     'scroll',
+     window:   3,  // integer, an ID of a window
+     position: 250 // integer, an absolute scroll position in pixels
+   });
+   ```
+ * Scrolling by relative delta
+   In this form, you must specify an ID of a window and delta, like:
+   
+   ```javascript
+   var success = await browser.runtime.sendMessage(kTST_ID, {
+     type:   'scroll',
+     window: 3,  // integer, an ID of a window
+     delta:  -20 // integer, a relative scroll in pixels
+   });
+   ```
 
 ## Get tree information
 
