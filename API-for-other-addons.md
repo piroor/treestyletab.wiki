@@ -357,6 +357,8 @@ There are three forms of its usage:
      tab:  2 // integer, an ID of a tab
    });
    ```
+   
+   Note that this does nothing if the specified tab is already visible.
  * Scrolling to absolute position.
    In this form, you must specify an ID of a window and absolute position, like:
    
