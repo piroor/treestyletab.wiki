@@ -585,7 +585,7 @@ This API is available on TST 2.0.2 or later.
 `scroll-lock` message disables the default scrolling behavior.
 
 ```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
+var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'scroll-lock'
 });
 ```
@@ -593,7 +593,7 @@ var tabs = await browser.runtime.sendMessage(kTST_ID, {
 On the other hand, `scroll-unlock` message enables the default scrolling behavior again.
 
 ```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
+var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'scroll-unlock'
 });
 ```
