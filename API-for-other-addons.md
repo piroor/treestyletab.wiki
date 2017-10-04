@@ -2,7 +2,7 @@ This describes about Tree Style Tab 2.x API for other WebExtensions-based addons
 See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 - [Abstract](#abstract)
-- [Register/unregister your addon to TST](#registerunregister-your-addon-to-tst)
+- [Register and unregister your addon to TST](#register-and-unregister-your-addon-to-tst)
 - [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
@@ -25,6 +25,9 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Get tree information for specific multiple tabs](#get-tree-information-for-specific-multiple-tabs)
   * [Get tree information for all tabs in a specific window](#get-tree-information-for-all-tabs-in-a-specific-window)
   * [Get tree information for all tabs in a window, as a flat array](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array)
+- [Override reaction for mouse wheel rotation on the vertical tab bar](#override-reaction-for-mouse-wheel-rotation-on-the-vertical-tab-bar)
+  * [Stop and restart scrolling of the tab bar](#stop-and-restart-scrolling-of-the-tab-bar)
+  * [Messages notified by mouse wheel rotation](#messages-notified-by-mouse-wheel-rotation)
 - [Notification messages from TST](#notification-messages-from-tst)
   * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
   * [When the current tab is closed](#when-the-current-tab-is-closed)
@@ -56,7 +59,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 You'll receive returned value from TST APIs as a promise.
 
 
-## Register/unregister your addon to TST
+## Register and unregister your addon to TST
 
 *You need to register your addon to TST, to receive [notification messages from TST](#notification-messages-from-tst).*
 Send a message with the type `register-self` to TST, like:
@@ -206,7 +209,7 @@ await browser.runtime.sendMessage(kTST_ID, {
 
 ### Handle click event on menu item
 
-When any added context menu is clicked, a `fake-contextMenu-click` message is [notified](#registerunregister-your-addon-to-tst) to your addon via `browser.runtime.onMessageExternal`.
+When any added context menu is clicked, a `fake-contextMenu-click` message is [notified](#register-and-unregister-your-addon-to-tst) to your addon via `browser.runtime.onMessageExternal`.
 The message has two properties `info` (same to the first argument `info` given to the listener of the `browser.menus.onClicked`) and `tab` (same to the second argument `tab`) so you can process it by a common listener for `browser.menus.onClicked`.
 For example:
 
@@ -568,16 +571,89 @@ If you don't need such duplicated information, see the previous section.
 
 If you omit the `window` parameter, tabs in the last focused window will be returned.
 
+## Override reaction for mouse wheel rotation on the vertical tab bar
+
+By default, mouse wheel simply scrolls the tab bar.
+If you hope to override the behavior, you need to *lock* the scroll and do something based on notified messages.
+
+### Stop and restart scrolling of the tab bar
+
+This API is available on TST 2.0.2 or later.
+
+`scroll-lock` message disables the default scrolling behavior.
+
+```javascript
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'scroll-lock'
+});
+```
+
+On the other hand, `scroll-unlock` message enables the default scrolling behavior again.
+
+```javascript
+var tabs = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'scroll-unlock'
+});
+```
+
+Multiple addons can lock the scroll at a time, and TST never produce the default scrolling behavior while it is locked by any addon even if your addon already unlocks.
+In other words, you must not forget to unlock the scroll before your addon is completely unloaded (disabled or uninstalled).
+
+### Messages notified by mouse wheel rotation
+
+This API is available on TST 2.0.2 or later.
+
+While your addon locks the scrolling, TST notifies `scroll` message to your addon.
+
+```javascript
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
+  switch (aSender.id) {
+    case kTST_ID:
+      switch (aMessage.type) {
+        ...
+        case 'scrolled':
+          // do something here. for example:
+          let tab = getNextFocusedTab(aMessage.tabs);
+          browser.tabs.update(tab.id, { active: true });
+          return Promise.resolve(true); // you must return any non-undefined value.
+        ...
+      }
+      break;
+  }
+});
+```
+
+Here is a list of properties notified message have:
+
+ * `tab`: [An extended `tabs.Tab`](#data-format) for the tab you rotated the mouse wheel on.
+ * `tabs`: A flatten array of [extended `tabs.Tab`](#data-format)s in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
+ * `window`: An integer, the owner window's ID.
+ * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
+ * `deltaMode`: An integer, the value of [`WheelEvent#deltaMode`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode).
+ * `scrollTop`: An integer, the current scroll position of the tab bar.
+ * `scrollTopMax`: An integer, the maximum scroll position of the tab bar.
+ * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
+ * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
+ * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+ * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
+ * `clientX`: An integer, the value of [`MouseEvent#clientX`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientX) indicating the coordinate the event fired at.
+ * `clientY`: An integer, the value of [`MouseEvent#clientY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientY) indicating the coordinate the event fired at.
+
+Based on these information, you'll [scroll the tab bar with custom algorythm](#scroll-the-tab-bar) or any other reactions.
+
+You must return any *non-`undefined` value* (including `false`, `0`, and so on) from the listener.
+Otherwise TST guesses the listener addon is already unloaded and *unlocks the scroll for your addon automatically*.
+
 
 ## Notification messages from TST
 
-TST sends notification messages to [registered addons](#registerunregister-your-addon-to-tst).
+TST sends notification messages to [registered addons](#register-and-unregister-your-addon-to-tst).
 To receive these messages, you need to register your addon at first.
 
 ### When the TST itself is initialized
 
 A message with the type `ready` will be notified, when the TST itself is initialized.
-For more details, see another section: [how to register your addon](#registerunregister-your-addon-to-tst).
+For more details, see another section: [how to register your addon](#register-and-unregister-your-addon-to-tst).
 
 ### When the current tab is closed
 
