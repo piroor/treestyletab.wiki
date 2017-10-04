@@ -87,8 +87,32 @@ or
 }
 ```
 
+## Hide horizontal tabs at top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
+
+In <profile>/chrome/userChrome.css:
+
+#TabsToolbar > * {
+   visibility: collapse;
+}
+
+### Show title of current tab at top of the window instead ###
+
+In about:config, set ``browser.tabs.drawInTitlebar`` to ``true``.
+
+or: hamburger menu -> Customize, check "Title Bar" at the bottom.
+
 ## Hide the "Tree Style Tab" header at the top of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
 
+In <profile>/chrome/userChrome.css:
+
+for only Tree Style Tab sidebar:
+```css
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
+  display: none;
+}
+```
+
+for all sidebars:
 ```css
 #sidebar-header {
   display: none;
