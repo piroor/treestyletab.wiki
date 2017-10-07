@@ -128,3 +128,11 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
   display: none;
 }
 ```
+
+## Reduce minimum width of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
+
+```css
+#sidebar {
+  min-width: 100px !important;
+}
+```
