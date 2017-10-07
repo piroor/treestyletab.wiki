@@ -95,13 +95,15 @@ or
 }
 ```
 
+# For [userChrome.css](http://kb.mozillazine.org/index.php?title=UserChrome.css)
+
 ## Hide horizontal tabs at top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
 
-In <profile>/chrome/userChrome.css:
-
+```css
 #TabsToolbar > * {
-   visibility: collapse;
+  visibility: collapse;
 }
+```
 
 ### Show title of current tab at top of the window instead ###
 
@@ -111,9 +113,8 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 
 ## Hide the "Tree Style Tab" header at the top of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
 
-In <profile>/chrome/userChrome.css:
-
 for only Tree Style Tab sidebar:
+
 ```css
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
   display: none;
@@ -121,6 +122,7 @@ for only Tree Style Tab sidebar:
 ```
 
 for all sidebars:
+
 ```css
 #sidebar-header {
   display: none;
