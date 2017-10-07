@@ -87,6 +87,14 @@ or
 }
 ```
 
+## Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
+
+```css
+.tab:not(:hover) .closebox {
+  display: none;
+}
+```
+
 ## Hide horizontal tabs at top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
 
 In <profile>/chrome/userChrome.css:
