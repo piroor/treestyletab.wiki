@@ -3,6 +3,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 
 - [Abstract](#abstract)
 - [Register and unregister your addon to TST](#register-and-unregister-your-addon-to-tst)
+  * [Register and unregister](#register-and-unregister)
+  * [Uninit special features for TST when TST is going to be disabled](#uninit-special-features-for-tst-when-tst-is-going-to-be-disabled)
 - [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
