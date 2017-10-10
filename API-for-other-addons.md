@@ -61,6 +61,8 @@ You'll receive returned value from TST APIs as a promise.
 
 ## Register and unregister your addon to TST
 
+### Register and unregister
+
 *You need to register your addon to TST, to receive [notification messages from TST](#notification-messages-from-tst).*
 Send a message with the type `register-self` to TST, like:
 
@@ -116,6 +118,30 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'unregister-self'
 });
 ```
+
+### Uninit special features for TST when TST is going to be disabled
+
+This API is available on TST 2.0.3 or later.
+
+By limitations of WebExtensions APIs, TST cannot send something messages like "shutdown" to listeners when it is going to be disabled (and uninstalled). If your addon provides something special feature for TST, it won't work after TST is disabled dynamically. Thus you'll need something way to know that TST is still alive or not.
+
+`ping` is available for this purpose. If you send a message with the type `ping`, TST simply returns `true` as the result. On the other hand, if TST is not available, `browser.runtime.sendMessage()` will report an error. By these difference you can know TST's living status. For example:
+
+```javascript
+function checkTSTAvailability() {
+  try {
+    await browser.runtime.sendMessage(kTST_ID, {
+      type: 'ping'
+    });
+  }
+  catch(e) {
+    clearInterval(checkTSTAvailability.timer);
+    uninitFeaturesForTST();
+  }
+}
+checkTSTAvailability.timer = setInterval(checkTSTAvailability, 10000);
+```
+
 
 ## Extra context menu items on tabs
 
