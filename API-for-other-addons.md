@@ -1,5 +1,5 @@
 This describes about Tree Style Tab 2.x API for other WebExtensions-based addons.
-See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese ttranslation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
+See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xul/_treestyletab.html.en#api) ([Japanese translation](http://piro.sakura.ne.jp/xul/_treestyletab.html#api))
 
 - [Abstract](#abstract)
 - [Register and unregister your addon to TST](#register-and-unregister-your-addon-to-tst)
