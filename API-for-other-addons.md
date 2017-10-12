@@ -762,3 +762,5 @@ Here is a list of properties the message object has:
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (add new tab) will be canceled. (TST 2.0.5 or later)
