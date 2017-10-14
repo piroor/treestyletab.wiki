@@ -758,6 +758,7 @@ Here is a list of properties the message object has:
 
  * `window`: An integer, the owner window's ID.
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
+ * `isMiddleClick`: A boolean indicating if a middle click was performed.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
