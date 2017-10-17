@@ -8,7 +8,6 @@
 }
 ```
 
-
 ## Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
 
 ```css
@@ -17,9 +16,14 @@
 }
 ```
 
+## Show title of unread tabs in italic
+```css
+.tab.unread .label {
+  font-style: italic;
+}
+```
 
 ## Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
-
 
 ```css
 #all-tabs { order: 1000; }
