@@ -147,3 +147,27 @@ if (prev) {
 	}
 }
 ```
+
+### Duplicate tab
+First install "Multiple Tab Handler" to get "Duplicate" function in tab context (right click) menu.
+
+#### ...as Child Tab:
+
+```javascript
+TreeStyleTabService.readyToOpenChildTab(gBrowser.selectedTab);
+gBrowser.duplicateTab(gBrowser.mCurrentTab);
+```
+
+#### ...as Next Sibling Tab:
+
+```javascript
+gBrowser.selectedTab = gBrowser.duplicateTab(gBrowser.mCurrentTab);
+gBrowser.treeStyleTab.promoteCurrentTab();
+```
+
+#### ...as Independent Tab:
+
+```javascript
+gBrowser.selectedTab = gBrowser.duplicateTab(gBrowser.mCurrentTab);
+setTimeout("gBrowser.moveTabTo(gBrowser.selectedTab);", 0);
+```
