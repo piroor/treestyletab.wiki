@@ -140,3 +140,11 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
   min-width: 100px !important;
 }
 ```
+
+## Move sidebar to right side of browser
+
+```css
+#browser {
+-moz-box-direction: reverse !important;
+}
+```
