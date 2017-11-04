@@ -99,6 +99,24 @@ or
 }
 ```
 
+## Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+
+```css
+#tabbar { 
+  overflow-y: scroll;
+}
+
+:root.left #tabbar,
+#tabContextMenu,
+#tabContextMenu ul {
+  margin-left: -15px;
+}
+
+:root.right #tabbar {
+  margin-right: -15px;
+}
+```
+
 # For [userChrome.css](http://kb.mozillazine.org/index.php?title=UserChrome.css)
 
 ## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
