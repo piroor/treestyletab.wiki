@@ -1,5 +1,7 @@
 # Table of Contents
 
+See also: [ToC Generator Script](https://gist.github.com/piroor/14e42c7eeb876ab71e3202dabcd0ee9e#file-toc-js)
+
 * [For version 2.x](#for-version-2x)
   * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
