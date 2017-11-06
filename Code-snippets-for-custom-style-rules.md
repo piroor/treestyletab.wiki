@@ -1,6 +1,6 @@
 # Table of Contents
 
-See also: [ToC Generator Script](https://gist.github.com/piroor/14e42c7eeb876ab71e3202dabcd0ee9e#file-toc-js)
+See also: [ToC Generator Script](https://gist.githubusercontent.com/piroor/14e42c7eeb876ab71e3202dabcd0ee9e/raw/12082e0a426596e73e64ac7ab7e95024b8b46efd/toc.js)
 
 * [For version 2.x](#for-version-2x)
   * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
