@@ -1,3 +1,26 @@
+# Table of Contents
+
+* [For version 2.x](#for-version-2x)
+  * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
+  * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
+  * [Show title of unread tabs in italic](#show-title-of-unread-tabs-in-italic)
+  * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
+  * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
+  * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
+  * [Change tab height #236](#change-tab-height-236)
+  * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
+  * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
+  * [Hide scrollbar #1507](#hide-scrollbar-1507)
+* [For userChrome.css](#for-userchromecss)
+  * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
+    * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
+  * [Hide the "Tree Style Tab" header at the top of the sidebar](#hide-the-tree-style-tab-header-at-the-top-of-the-sidebar)
+    * [For only Tree Style Tab sidebar #1397](#for-only-tree-style-tab-sidebar-1397)
+    * [For all sidebars #1373](#for-all-sidebars-1373)
+  * [Reduce minimum width of the sidebar #1373](#reduce-minimum-width-of-the-sidebar-1373)
+  * [Move sidebar to right side of browser](#move-sidebar-to-right-side-of-browser)
+
+
 # For version 2.x
 
 ## Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
