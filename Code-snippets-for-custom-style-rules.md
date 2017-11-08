@@ -193,6 +193,15 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 }
 ```
 
+## Don't display tab title pop-up tooltips when hovering over tab
+(Note: this will also hide link title tooltips in web pages on older versions of Firefox, and/or if e10s multiprocess is disabled.)
+
+```css
+#aHTMLTooltip {
+  display: none !important
+}
+```
+
 
 # For [userContent.css](http://kb.mozillazine.org/index.php?title=userContent.css)
 
