@@ -126,7 +126,9 @@ or
 ```
 
 ## Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
-
+Notes:
+- You may need to adjust the 15 pixel margin for your operating system.
+- On macOS, this requires "Show scroll bars: Always" in System Preferences - General, or use `defaults write org.mozilla.firefox AppleShowScrollBars -string Always` to set it only for Firefox.
 ```css
 #tabbar { 
   overflow-y: scroll;
