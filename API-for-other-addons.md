@@ -31,6 +31,9 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 * [Override reaction for mouse wheel rotation on the vertical tab bar](#override-reaction-for-mouse-wheel-rotation-on-the-vertical-tab-bar)
   * [Stop and restart scrolling of the tab bar](#stop-and-restart-scrolling-of-the-tab-bar)
   * [Messages notified by mouse wheel rotation](#messages-notified-by-mouse-wheel-rotation)
+* [APIs to set custom state for tabs](#apis-to-set-custom-state-for-tabs)
+  * [Add state(s)](#add-states)
+  * [Remove state(s)](#remove-states)
 * [Notification messages from TST](#notification-messages-from-tst)
   * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
   * [When the current tab is closed](#when-the-current-tab-is-closed)
@@ -674,6 +677,57 @@ Based on these information, you'll [scroll the tab bar with custom algorythm](#s
 You must return any *non-`undefined` value* (including `false`, `0`, and so on) from the listener.
 Otherwise TST guesses the listener addon is already unloaded and *unlocks the scroll for your addon automatically*.
 
+
+## APIs to set custom state for tabs
+
+You can set custom state to tabs via messages with `add-tab-state` and `remove-tab-state` type.
+Custom classes will appear as classes of tab elements like `<li class="tab active myaddon-marked">`, so you can apply any style definitions to tabs.
+
+Note that all built-in states and custom states are mixed into the same namespace, so you can break TST's functions easily if you modify [TST's built-in states](#data-format). For safety, prefixed names like `myaddon-marked` instead of simple names like `marked` are recommended.
+
+### Add state(s)
+
+A message with the type `add-tab-state` adds given states to specified tabs as their classes. For example:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, {
+  type:  'add-tab-state',
+  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id
+  state: 'selected' // required, a state string or an array of state strings
+});
+```
+
+You can specify multiple states at a time:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, {
+  type:  'add-tab-state',
+  tabs:  [1, 2, 3],
+  state: ['selected', 'custom-status']
+});
+```
+
+### Remove state(s)
+
+A message with the type `remove-tab-state` removes given states from specified tabs. For example:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, {
+  type:  'remove-tab-state',
+  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id
+  state: 'selected' // required, a state string or an array of state strings
+});
+```
+
+You can specify multiple states at a time:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, {
+  type:  'remove-tab-state',
+  tabs:  [1, 2, 3],
+  state: ['selected', 'custom-status']
+});
+```
 
 ## Notification messages from TST
 
