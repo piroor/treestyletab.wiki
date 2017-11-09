@@ -27,6 +27,10 @@
 
 # For version 2.x
 
+TST 2.x's configuration panel has a text field to put custom CSS codes.
+Go to TST's configuration and scroll down, then you'll see the field "Extra style rules for sidebar contents".
+
+
 ## Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
 
 ```css
