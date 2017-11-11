@@ -2,6 +2,7 @@ Welcome to the treestyletab wiki!
 
  * [[Code snippets for custom style rules]]
  * [[API for other addons]]
+ * [[How to convert session information from old TST 0.19.x to new TST 2.x]]
 
 Obsolete documents for version 0.19.x and older
 
