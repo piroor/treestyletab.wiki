@@ -4,9 +4,33 @@ Instead, there is another choice [`treestyletab-sessionstore-migrate`](https://w
 
 ## On Windows
 
-*Contribution required: please write genuine steps to install the package on Windows!!*
+### Easiest way with WSL
 
 If you are using Windows 10 Fall Creators Update or later and WSL (Windows Subsystem for Linux) is already activated, descriptions for Linux is available for you. The profile directory is accessible like `/mnt/c/Users/(username)/AppData/Roaming/Mozilla/Firefox/Profiles/xxxxx.default`. For more details, see the next section.
+
+### Native way
+
+*Contribution required: please write genuine steps to install the package on Windows!!*
+
+Install following required software:
+
+ * [Node.js 8.6.0 or later](http://nodejs.org/).
+ * [Python 2.7.x (Not 3.x!!)](https://www.python.org/downloads/), and add to `c:\Python27` to the environment variable `PATH`.
+ * [Visual Studio Express](https://www.visualstudio.com/vs/visual-studio-express/)
+
+Then start "Node.js command prompt" and install `treestyletab-sessionstore-migrate` globally.
+
+```
+C:\Users\(username)> npm install -g treestyletab-sessionstore-migrate
+```
+
+Now you are ready to migrate. Go to the profile directory. You can see the path to the profile directory via `about:support`. Then, run the `treestyletab-sessionstore-migrate` command like:
+
+```bash
+$ cd %AppData%\Mozilla\Firefox\Profiles\xxxxx.default
+$ rename sessionstore.jsonlz4 sessionstore.jsonlz4.bak
+$ treestyletab-sessionstore-migrate sessionstore.jsonlz4.bak sessionstore.jsonlz4
+```
 
 ## On Linux
 
