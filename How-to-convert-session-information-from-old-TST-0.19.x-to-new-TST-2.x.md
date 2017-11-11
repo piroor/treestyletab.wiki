@@ -29,19 +29,22 @@ In the admin command prompt, install the `windows-build-tools` package globally:
 C:\Windows\System32> npm install -g windows-build-tools
 ```
 
-After build tools are installed, close the admin command prompt and start "Node.js command prompt" again normally.
-Now you can install `treestyletab-sessionstore-migrate`:
+After build tools are installed, close the admin command prompt.
+
+Next, download [sources of  `treestyletab-sessionstore-migrate`](https://github.com/piroor/treestyletab-sessionstore-migrate/archive/master.zip) and unzip it.
+Start "Node.js command prompt" again normally, and `cd` to the directory that `treestyletab-sessionstore-migrate`'s sources are placed.
+And install dependencies for the command:
 
 ```
-C:\Users\(username)> npm install -g treestyletab-sessionstore-migrate
+C:\Users\(username)> npm install
 ```
 
-Now you are ready to migrate. Go to the profile directory. You can see the path to the profile directory via `about:support`. Then, run the `treestyletab-sessionstore-migrate` command like:
+Now you are ready to migrate. Copy `sessionstore.jsonlz4` (it is placed under the profile directory - see also `about:support`) to the sources directory, and run the script `migrate.js` like:
 
 ```bash
-$ cd %AppData%\Mozilla\Firefox\Profiles\xxxxx.default
-$ rename sessionstore.jsonlz4 sessionstore.jsonlz4.bak
-$ treestyletab-sessionstore-migrate sessionstore.jsonlz4.bak sessionstore.jsonlz4
+$ copy %AppData%\Mozilla\Firefox\Profiles\xxxxx.default\sessionstore.jsonlz4 .\sessionstore.jsonlz4.bak
+$ node migrate.js sessionstore.jsonlz4.bak sessionstore.jsonlz4
+$ copy sessionstore.jsonlz4 %AppData%\Mozilla\Firefox\Profiles\xxxxx.default\
 ```
 
 ## On Linux
