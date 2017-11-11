@@ -24,7 +24,7 @@ Install following required software:
 
  * [Node.js 8.6.0 or later](http://nodejs.org/).
  * [Python 2.7.x (Not 3.x!!)](https://www.python.org/downloads/), and add to `c:\Python27` to the environment variable `PATH`.
- * [Visual Studio Express](https://www.visualstudio.com/vs/visual-studio-express/), check to install Visual C++ compiler.
+ * [Visual Studio Community 2017](https://www.visualstudio.com/vs/visual-studio-express/), check to install Visual C++ compiler.
 
 Then start "Node.js command prompt" and install `treestyletab-sessionstore-migrate` globally.
 
