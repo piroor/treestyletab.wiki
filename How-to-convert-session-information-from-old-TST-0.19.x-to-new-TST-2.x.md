@@ -4,6 +4,8 @@ Instead, there is another choice [`treestyletab-sesssionstore-migrate`](https://
 
 ## On Windows
 
+*Contribution required: please write genuine steps to install the package on Windows!!*
+
 If you are using Windows 10 Fall Creators Update and WSL (Windows Subsystem for Linux) is already activated, descriptions for Linux is available for you. The profile directory is accessible like `/mnt/c/Users/(username)/AppData/Roaming/Mozilla/Firefox/Profiles/xxxxx.default`. For more details, see the next section.
 
 ## On Linux
