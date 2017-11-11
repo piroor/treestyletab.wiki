@@ -20,13 +20,17 @@ If you are using Windows 10 Fall Creators Update or later and WSL (Windows Subsy
 
 *Contribution required: please write genuine steps to install the package on Windows!!*
 
-Install [Node.js 8.6.0 or later](http://nodejs.org/) at first. Then start "Node.js command prompt" and install other dependencies:
+Install [Node.js 8.6.0 or later](http://nodejs.org/) at first.
+
+Then right click on "Node.js command prompt" and choose "Run as administrator". You need to administrator privilege to install dependencies.
+In the admin command prompt, install the `windows-build-tools` package globally:
 
 ```
-C:\Users\(username)> npm install -g windows-build-tools
+C:\Windows\System32> npm install -g windows-build-tools
 ```
 
-After that you can install `treestyletab-sessionstore-migrate`.
+After build tools are installed, close the admin command prompt and start "Node.js command prompt" again normally.
+Now you can install `treestyletab-sessionstore-migrate`:
 
 ```
 C:\Users\(username)> npm install -g treestyletab-sessionstore-migrate
