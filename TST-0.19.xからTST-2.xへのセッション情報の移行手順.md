@@ -42,7 +42,7 @@ C:...> rename sessionstore.jsonlz4 .\sessionstore.jsonlz4.bak
 C:...> treestyletab-sessionstore-migrate sessionstore.jsonlz4.bak sessionstore.jsonlz4
 ```
 
-## On Linux
+## Linuxの場合
 
 まずNode.js 8.6.0またはそれ以降のバージョンをインストールします。システムのNode.jsが古い場合に新しいバージョンのNode.jsを導入するには、[n Nodde version manager](https://github.com/tj/n)を使うのがお薦めです。また、`npm`のインストールも必要です。
 
