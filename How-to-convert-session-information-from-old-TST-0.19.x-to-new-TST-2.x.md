@@ -10,6 +10,21 @@ Instead, there is another choice [`treestyletab-sessionstore-migrate`](https://w
 
 ## On Windows
 
+### Using pre-built binary
+
+[Download the `treestyletab-sessionstore-migrate.exe` command](https://github.com/piroor/treestyletab-sessionstore-migrate/releases/download/v1.0.2/treestyletab-sessionstore-migrate.exe) at first.
+
+Now you are ready to migrate. Start "command prompt" and go to the profile directory. You can see the path to the profile directory via `about:support`. Then, put the exe file to there and run it like:
+
+```
+C:\Users\(username)> cd %AppData%\Mozilla\Firefox\Profiles\xxxxx.default
+C:...> rename sessionstore.jsonlz4 .\sessionstore.jsonlz4.bak
+C:...> move C:\Users\(username)\Downloads\treestyletab-sessionstore-migrate.exe .\
+C:...> treestyletab-sessionstore-migrate.exe sessionstore.jsonlz4.bak sessionstore.jsonlz4
+```
+
+### Using npm package
+
 Install [Node.js 8.6.0 or later](http://nodejs.org/) at first.
 
 Then start "Node.js command prompt", and install the `treestyletab-sessionstore-migrate` package globally:
