@@ -8,6 +8,7 @@
   * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
   * [Change tab height #236](#change-tab-height-236)
   * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
+  * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
   * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
   * [Hide scrollbar #1507](#hide-scrollbar-1507)
 * [For userChrome.css](#for-userchromecss)
@@ -119,6 +120,14 @@ or
 }
 :root.right .tab .closebox {
   order: 10000;
+}
+```
+
+## Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
+
+```css
+.tab .closebox {
+  display: none;
 }
 ```
 
