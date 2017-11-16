@@ -11,6 +11,7 @@
   * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
   * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
   * [Hide scrollbar #1507](#hide-scrollbar-1507)
+  * [Half width scrollbar](#half-width-scrollbar)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -140,6 +141,7 @@ or
 ```
 
 ## Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+
 Notes:
 - You may need to adjust the 15 pixel margin for your operating system.
 - On macOS, this requires "Show scroll bars: Always" in System Preferences - General, or use `defaults write org.mozilla.firefox AppleShowScrollBars -string Always` to set it only for Firefox.
@@ -156,6 +158,22 @@ Notes:
 
 :root.right #tabbar {
   margin-right: -15px;
+}
+```
+
+## Half width scrollbar
+
+See also previous topic.
+
+```css
+:root.left #tabbar.overflow,
+#tabContextMenu,
+#tabContextMenu ul {
+  margin-left: -8px;
+}
+
+:root.right #tabbar.overflow {
+  margin-right: -8px;
 }
 ```
 
