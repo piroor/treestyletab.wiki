@@ -9,6 +9,8 @@
 
 WebExtensions APIの制限のため、TST 2.xはFirefoxのセッション情報に埋め込まれたTST 0.19.xのツリー構造の情報を自動的には移行できません。[`treestyletab-sessionstore-migrate`](https://www.npmjs.com/package/treestyletab-sessionstore-migrate)を使って手動でデータを移行する必要があります。
 
+*移行対象のファイルである`sessionstore.jsonlz4`はFirefoxの終了時に書き出されるため、移行前にまずFirefoxを1回起動し、終了する必要があります。また、Firefoxが起動している間に移行処理を行うと、情報が失われる恐れがあります。移行は必ずFirefoxを終了した状態で行って下さい。*
+
 ## Windowsの場合
 
 ### ビルド済みバイナリを使う
