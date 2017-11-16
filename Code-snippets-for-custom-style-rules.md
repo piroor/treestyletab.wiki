@@ -163,7 +163,7 @@ Notes:
 
 ## Half width scrollbar
 
-See also previous topic.
+See also the [previous topic](#hide-scrollbar-1507).
 
 ```css
 :root.left #tabbar.overflow,
