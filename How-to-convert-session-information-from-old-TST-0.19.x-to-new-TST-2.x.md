@@ -9,7 +9,7 @@
 
 Due to limitation of WebExtensions APIs, TST 2.x cannot migrate TST 0.19.x's tree structure information embedded in Firefox's session information. So you need to migrate the session data manually with [`treestyletab-sessionstore-migrate`](https://www.npmjs.com/package/treestyletab-sessionstore-migrate).
 
-Please note that the `sessionstore.jsonlz4` file will be written by Firefox when exiting, so you will have to quit Firefox before running this program.
+*Please note that the `sessionstore.jsonlz4` file will be written by Firefox when exiting, so you will have to quit Firefox before running this program. Migration on a running profile will cause data loss!*
 
 ## On Windows
 
