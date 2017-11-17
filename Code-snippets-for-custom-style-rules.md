@@ -161,7 +161,7 @@ Notes:
 }
 ```
 
-## Hide width scrollbar
+## Half width scrollbar
 
 See also the [previous topic](#hide-scrollbar-1507).
 
@@ -176,7 +176,7 @@ See also the [previous topic](#hide-scrollbar-1507).
   margin-right: -8px;
 }
 ```
-or
+or to hide it completely
 ```css
 #tabbar { 
   overflow-x: hidden;
