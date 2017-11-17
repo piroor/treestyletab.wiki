@@ -161,7 +161,7 @@ Notes:
 }
 ```
 
-## Half width scrollbar
+## Hide width scrollbar
 
 See also the [previous topic](#hide-scrollbar-1507).
 
@@ -174,6 +174,12 @@ See also the [previous topic](#hide-scrollbar-1507).
 
 :root.right #tabbar.overflow {
   margin-right: -8px;
+}
+```
+or
+```css
+#tabbar { 
+  overflow-x: hidden;
 }
 ```
 
