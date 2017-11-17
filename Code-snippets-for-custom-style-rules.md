@@ -196,6 +196,7 @@ Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's
     visibility: collapse !important;
 }
 ```
+If you don't have title bar on mac OS you will also need to choose _Customize_ from hamburger menu and insert _Flexible Space_  in the top left corner so that  close, minimize, etc. dot controls do not overlap other Firefox controls.
 
 ### Show title of current tab at the top of the window instead
 
