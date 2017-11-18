@@ -17,6 +17,9 @@ WebExtensions APIの制限のため、TST 2.xはFirefoxのセッション情報�
 
 まず最初に[`treestyletab-sessionstore-migrate.exe`コマンドをダウンロード](https://github.com/piroor/treestyletab-sessionstore-migrate/releases/download/v1.0.2/treestyletab-sessionstore-migrate.exe)して下さい。
 
+注意：Nortonなどのセキュリティツールを使っている場合、このツールのように未署名の実行ファイルは悪意ある危険なプログラムとしてブロックされる可能性があります。その場合、セキュリティツールを一時的に無効化するか、[実行ファイルを使わない別の方法](#using-npm-package)を使う必要があります。
+
+
 そうしたら、「コマンド プロンプト」を起動してFirefoxのプロファイルディレクトリに移動します。位置は`about:support`で確認して下さい。移動したら、ダウンロードした実行ファイルをそのディレクトリに置き、`sessionstore.jsonlz4`および`sessionstore-backup`配下にある`jsonlz4`という拡張子のファイル全てに対して以下の要領で実行して下さい：
 
 ```
