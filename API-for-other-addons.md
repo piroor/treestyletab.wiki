@@ -73,6 +73,7 @@ Send a message with the type `register-self` to TST, like:
 
 ```javascript
 async function registerToTST() {
+  try {
   var success = await browser.runtime.sendMessage(kTST_ID, {
     type: 'register-self',
     // The name of your addon (string, optional)
@@ -84,6 +85,10 @@ async function registerToTST() {
       }
     `
   });
+  }
+  catch(e) {
+    // TST is not available
+  }
 }
 registerToTST();
 ```
@@ -176,7 +181,7 @@ await browser.menus.create(params);
 await browser.runtime.sendMessage(kTST_ID, {
   type: 'fake-contextMenu-create',
   params
-});
+}).catch(error => { /* TST is not available */ });
 ```
 
 Only following parameters are available:
@@ -206,7 +211,7 @@ await browser.menus.update(...params);
 await browser.runtime.sendMessage(kTST_ID, {
   type: 'fake-contextMenu-update',
   params
-});
+}).catch(error => { /* TST is not available */ });
 ```
 
 ### Remove existing item
@@ -222,7 +227,7 @@ await browser.menus.update(params);
 await browser.runtime.sendMessage(kTST_ID, {
   type: 'fake-contextMenu-remove',
   params
-});
+}).catch(error => { /* TST is not available */ });
 ```
 
 ### Remove all existing items
@@ -235,7 +240,7 @@ For example:
 await browser.menus.removeAll();
 await browser.runtime.sendMessage(kTST_ID, {
   type: 'fake-contextMenu-remove-all'
-});
+}).catch(error => { /* TST is not available */ });
 ```
 
 ### Handle click event on menu item
