@@ -17,6 +17,8 @@ Due to limitation of WebExtensions APIs, TST 2.x cannot migrate TST 0.19.x's tre
 
 [Download the `treestyletab-sessionstore-migrate.exe` command](https://github.com/piroor/treestyletab-sessionstore-migrate/releases/download/v1.0.2/treestyletab-sessionstore-migrate.exe) at first.
 
+Note: If you are using Norton or something other security tool, such a non-signed executable file can be blocked as a dangerous trojan. Then you'll need to disable your security tool or try [another way without executable file](#using-npm-package).
+
 Now you are ready to migrate. Start "command prompt" and go to the profile directory. You can see the path to the profile directory via `about:support`. Then, put the exe file to there and run it for `sessionstore.jsonlz4` and other `jsonlz4` files under `sessionstore-backup` directory, like:
 
 ```
