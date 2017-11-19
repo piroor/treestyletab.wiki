@@ -38,6 +38,7 @@ Go to TST's configuration and scroll down, then you'll see the field "Extra styl
 ```css
 :root.left #tabbar {
   direction: ltr;
+  overflow-x: hidden;
 }
 ```
 
