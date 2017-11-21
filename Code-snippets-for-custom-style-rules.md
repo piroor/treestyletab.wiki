@@ -1,17 +1,22 @@
 <!--ToC-->
 * [For version 2.x](#for-version-2x)
-  * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
   * [Show title of unread tabs in italic](#show-title-of-unread-tabs-in-italic)
-  * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
-  * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
-  * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
   * [Change tab height #236](#change-tab-height-236)
-  * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
-  * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
-  * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
-  * [Hide scrollbar #1507](#hide-scrollbar-1507)
-  * [Half width scrollbar](#half-width-scrollbar)
+  * [Active Tab](#active-tab)
+  * [Hovered Tab](#hovered-tab)
+  * [New Tab Button](#new-tab-button)
+    * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
+    * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
+    * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
+  * [Closebox](#closebox)
+    * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
+    * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
+    * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
+  * [Scrollbar](#scrollbar)
+    * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
+    * [Hide scrollbar #1507](#hide-scrollbar-1507)
+    * [Half width scrollbar](#half-width-scrollbar)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -32,16 +37,6 @@
 TST 2.x's configuration panel has a text field to put custom CSS codes.
 Go to TST's configuration and scroll down, then you'll see the field "Extra style rules for sidebar contents".
 
-
-## Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
-
-```css
-:root.left #tabbar {
-  direction: ltr;
-  overflow-x: hidden;
-}
-```
-
 ## Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
 
 ```css
@@ -57,7 +52,48 @@ Go to TST's configuration and scroll down, then you'll see the field "Extra styl
 }
 ```
 
-## Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236)
+
+```css
+:root {
+  --tab-height: 20px !important;
+}
+.tab {
+  height: var(--tab-height) !important;
+}
+```
+
+## Active tab
+This makes the active tab very noticeable increasing its height and modifying the color and font
+
+```css
+.tab.active {
+  height: 39px !important;
+  background-color: #193B99;
+}
+.tab.active .label {
+  font-weight: bold;
+  font-size: 14px;
+}
+.tab.active .twisty,
+.tab.active .label,
+.tab.active .counter {
+  color: #fff;
+}
+```
+
+## Hovered tab
+This makes the hovered tab noticeable by modifying the color and font
+
+```css
+.tab:hover {
+  background: #193B99 !important;
+  opacity: 1;
+}
+```
+## New Tab Button
+
+### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
 #all-tabs { order: 1000; }
@@ -81,7 +117,7 @@ or
 }
 ```
 
-## Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+### Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
 #tabbar:not(.overflow) .after-tabs {
@@ -92,7 +128,7 @@ or
 }
 ```
 
-## Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
+### Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
 #tabbar.overflow .after-tabs {
@@ -103,18 +139,9 @@ or
 }
 ```
 
-## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236)
+## Closebox
 
-```css
-:root {
-  --tab-height: 20px !important;
-}
-.tab {
-  height: var(--tab-height) !important;
-}
-```
-
-## Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
+### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
 
 ```css
 :root.right .tab .twisty {
@@ -125,7 +152,7 @@ or
 }
 ```
 
-## Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
+### Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
 
 ```css
 .tab .closebox {
@@ -133,15 +160,25 @@ or
 }
 ```
 
-## Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
+### Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
 
 ```css
 .tab:not(:hover) .closebox {
   display: none;
 }
 ```
+## Scrollbar
 
-## Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+### Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
+
+```css
+:root.left #tabbar {
+  direction: ltr;
+  overflow-x: hidden;
+}
+```
+
+### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
 
 Notes:
 - You may need to adjust the 15 pixel margin for your operating system.
@@ -162,7 +199,7 @@ Notes:
 }
 ```
 
-## Half width scrollbar
+### Half width scrollbar
 
 See also the [previous topic](#hide-scrollbar-1507).
 
