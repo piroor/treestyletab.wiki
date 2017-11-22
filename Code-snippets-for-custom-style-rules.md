@@ -3,8 +3,8 @@
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
   * [Show title of unread tabs in italic](#show-title-of-unread-tabs-in-italic)
   * [Change tab height #236](#change-tab-height-236)
-  * [Active Tab](#active-tab)
-  * [Hovered Tab](#hovered-tab)
+  * [Active tab](#active-tab)
+  * [Hovered tab](#hovered-tab)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
@@ -17,6 +17,7 @@
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Half width scrollbar](#half-width-scrollbar)
+  * [Numbering of tabs #1601](#numbering-of-tabs-1601)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -218,6 +219,28 @@ or to hide it completely
 ```css
 #tabbar { 
   overflow-x: hidden;
+}
+```
+
+## Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601)
+
+```css
+#tabbar {
+  counter-reset: tabs;
+}
+.tab:not(.collapsed) {
+  counter-increment: tabs;
+}
+.tab .active-marker::before {
+  background: Highlight;
+  color: HighlightText;
+  content: counter(tabs);
+  font-size: x-small;
+  right: 0.2em;
+  padding: 0.2em;
+  pointer-events none;
+  position: absolute;
+  bottom: 0.2em;
 }
 ```
 
