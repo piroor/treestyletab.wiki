@@ -467,6 +467,7 @@ Here is a list of major classes appeared in `states`:
  * `muted`: Same to `tabs.Tab.mutedInfo.muted`.
  * `pinned`: Same to `tabs.Tab.pinned`.
  * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
+ * `group-tab`: A special class on a dummy tab for grouping.
 
 
 ### APIs to get tree information
