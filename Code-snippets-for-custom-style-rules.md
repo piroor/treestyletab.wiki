@@ -1,5 +1,7 @@
 <!--ToC-->
 * [For version 2.x](#for-version-2x)
+  * [Change tab border](#change-tab-border)
+  * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
   * [Show title of unread tabs in italic](#show-title-of-unread-tabs-in-italic)
   * [Change tab height #236](#change-tab-height-236)
@@ -37,6 +39,28 @@
 
 TST 2.x's configuration panel has a text field to put custom CSS codes.
 Go to TST's configuration and scroll down, then you'll see the field "Extra style rules for sidebar contents".
+
+## Change tab border
+
+Make the dividing line less (or more) prominent.
+
+```css
+/* Less visible tab dividers. 
+   A black border with a very low alpha slightly darkens any color. */
+.tab {
+  border: solid 1px #00000012; 
+}
+```
+
+## Leave as little space before the tab name as possible
+
+```css
+/* As little space before the tab name as possible.
+   The fold/unfold icon is not affected. */
+.tab {
+  padding-left: 0px !important;
+}
+```
 
 ## Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
 
