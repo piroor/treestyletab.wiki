@@ -71,6 +71,13 @@ Make the dividing line less (or more) prominent.
 }
 ```
 
+Only favicon:
+```css
+.tab.discarded .favicon {
+  opacity: 0.5 !important;
+}
+```
+
 ## Show title of unread tabs in italic
 ```css
 .tab.unread .label {
