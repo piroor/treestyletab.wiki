@@ -15,6 +15,7 @@
     * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
     * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
     * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
+    * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
@@ -190,6 +191,29 @@ or
 ```css
 .tab:not(:hover) .closebox {
   display: none;
+}
+```
+
+### Colored background for closebox on hover
+
+```css
+.closebox {
+  border-radius: 10px; /* vary between 0 and 10 to make the background rounder */
+  height: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.closebox::before {
+  height: 1.1em;
+  font-size: 1.2em; /* personal preference, feel free to omit or change */
+}
+/* I find these work well on my monitor (slightly darker than the normal tab color) but YMMV */
+.closebox:hover {
+  background: #c8c8c8;
+}
+.active .closebox:hover {
+  background: #96afc8;
 }
 ```
 ## Scrollbar
