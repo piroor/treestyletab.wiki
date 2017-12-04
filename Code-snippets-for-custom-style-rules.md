@@ -58,7 +58,7 @@ Make the dividing line less (or more) prominent.
 ```css
 /* As little space before the tab name as possible.
    The fold/unfold icon is not affected. */
-.tab {
+.tab:not(.pinned) {
   padding-left: 0px !important;
 }
 ```
