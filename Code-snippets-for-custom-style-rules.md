@@ -5,7 +5,7 @@
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
   * [Show title of unread tabs in italic](#show-title-of-unread-tabs-in-italic)
   * [Change tab height #236](#change-tab-height-236)
-  * [Active tab](#active-tab)
+  * [Highlight active tab](#highlight-active-tab)
   * [Hovered tab](#hovered-tab)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
@@ -59,13 +59,14 @@ Make the dividing line less (or more) prominent.
 /* As little space before the tab name as possible.
    The fold/unfold icon is not affected. */
 .tab:not(.pinned) {
-  padding-left: 0px !important;
+  padding-left: 0px;
 }
 ```
 
 ## Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
 
 ```css
+/* Change styling of pending (unloaded) tabs */
 .tab.discarded {
   opacity: 0.75;
 }
@@ -73,6 +74,7 @@ Make the dividing line less (or more) prominent.
 
 Only favicon:
 ```css
+/* Change styling of the favicon of pending (unloaded) tabs */
 .tab.discarded .favicon {
   opacity: 0.5 !important;
 }
@@ -88,15 +90,12 @@ Only favicon:
 ## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236)
 
 ```css
-:root {
-  --tab-height: 20px !important;
-}
 .tab {
-  height: var(--tab-height) !important;
+  height: 25px;
 }
 ```
 
-## Active tab
+## Highligt active tab
 This makes the active tab very noticeable increasing its height and modifying the color and font
 
 ```css
