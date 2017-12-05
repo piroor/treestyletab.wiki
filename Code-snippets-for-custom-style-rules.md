@@ -171,6 +171,17 @@ or
 }
 ```
 
+### Hide the "new tab" button at the bottom edge of the tab bar [#1591](https://github.com/piroor/treestyletab/issues/1591)
+
+```css
+.newtab-button-box {
+  display: none;
+}
+#tabbar {
+  bottom: 0 !important; /* Eliminate dead space on bottom */
+}
+```
+
 ## Closebox
 
 ### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
