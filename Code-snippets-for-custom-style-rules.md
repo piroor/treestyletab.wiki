@@ -60,7 +60,7 @@ Make the dividing line less (or more) prominent.
 /* As little space before the tab name as possible.
    The fold/unfold icon is not affected. */
 .tab:not(.pinned) {
-  padding-left: 0px;
+  padding-left: 0px !important; /* !important is required when there are enough tabs to cause a scrollbar */
 }
 ```
 
