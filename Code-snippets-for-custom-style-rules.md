@@ -252,6 +252,7 @@ or
 ```
 
 ### Colored background for closebox on hover
+#### before version 2.4.0
 
 ```css
 .closebox {
@@ -270,6 +271,22 @@ or
   background: #c8c8c8;
 }
 .active .closebox:hover {
+  background: #96afc8;
+}
+```
+#### version 2.4.0+
+
+A background was added by default and the X was switched to an SVG.
+```css
+.tab .closebox::before {
+  border-radius: 10px; /* vary between 0 and 10 to make the background rounder */
+}
+/* I find these work well on my monitor (slightly darker than the normal tab color) but YMMV */
+.tab .closebox:hover::before {
+  background: #c8c8c8;
+  opacity: 1; /* defaults to 0.1 */
+}
+.tab.active .closebox:hover::before {
   background: #96afc8;
 }
 ```
