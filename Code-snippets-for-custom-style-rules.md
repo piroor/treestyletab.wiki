@@ -96,7 +96,7 @@ Only favicon:
 }
 ```
 
-## Highligt active tab
+## Highlight active tab
 This makes the active tab very noticeable increasing its height and modifying the color and font
 
 ```css
