@@ -71,6 +71,10 @@ Make the dividing line less (or more) prominent.
 .tab.discarded {
   opacity: 0.75;
 }
+
+.tab.discarded .label {
+  color: red;
+}
 ```
 
 Only favicon:
