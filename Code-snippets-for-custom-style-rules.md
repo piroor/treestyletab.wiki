@@ -376,6 +376,7 @@ or to hide it completely
 
 ## Numbering of tabs at the "New Tab" button [#1661](https://github.com/piroor/treestyletab/issues/1661)
 
+```css
 #tabbar {
   counter-reset: tabs;
 }
@@ -392,6 +393,7 @@ or to hide it completely
   background: transparent !important;
   mask: none !important;
 }
+```
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
