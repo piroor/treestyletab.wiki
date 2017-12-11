@@ -11,17 +11,21 @@
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
     * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
+    * [Hide the "new tab" button at the bottom edge of the tab bar #1591](#hide-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1591)
   * [Closebox](#closebox)
     * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
     * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
     * [Change close button style #1564](#change-close-button-style-1564)
     * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
     * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
+      * [before version 2.4.0](#before-version-240)
+      * [version 2.4.0+](#version-240)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Half width scrollbar](#half-width-scrollbar)
   * [Numbering of tabs #1601](#numbering-of-tabs-1601)
+  * [Numbering of tabs at the "New Tab" button #1661](#numbering-of-tabs-at-the-new-tab-button-1661)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -369,6 +373,25 @@ or to hide it completely
   bottom: 0.2em;
 }
 ```
+
+## Numbering of tabs at the "New Tab" button [#1661](https://github.com/piroor/treestyletab/issues/1661)
+
+#tabbar {
+  counter-reset: tabs;
+}
+.tab {
+  counter-increment: tabs;
+}
+.newtab-button::after {
+  content: counter(tabs) " tabs";
+  pointer-events: none;
+  position: absolute;
+  left: 0.2em;
+
+  /* TST 2.4.0 - Fix for Issue #1664 */
+  background: transparent !important;
+  mask: none !important;
+}
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
