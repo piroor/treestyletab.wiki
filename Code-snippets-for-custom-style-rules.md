@@ -35,6 +35,7 @@
   * [Reduce minimum width of the sidebar #1373](#reduce-minimum-width-of-the-sidebar-1373)
   * [Move sidebar to right side of browser](#move-sidebar-to-right-side-of-browser)
   * [Don't display tab title pop-up tooltips when hovering over tab](#dont-display-tab-title-pop-up-tooltips-when-hovering-over-tab)
+  * [Auto-show/hide sidebar by mouseover (hover)](#auto-showhide-sidebar-by-mouseover-hover)
 * [For userContent.css](#for-usercontentcss)
   * [Change background color of dummy (group) tabs #1494](#change-background-color-of-dummy-group-tabs-1494)
  
@@ -444,11 +445,7 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 
 ## Move sidebar to right side of browser
 
-```css
-#browser {
--moz-box-direction: reverse !important;
-}
-```
+You don't need any custom style rules. Click the header's dropdown menu and choose "Move Sidebar to Right".
 
 ## Don't display tab title pop-up tooltips when hovering over tab
 (Note: this will also hide link title tooltips in web pages on older versions of Firefox, and/or if e10s multiprocess is disabled.)
@@ -459,6 +456,37 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 }
 ```
 
+
+## Auto-show/hide sidebar by mouseover (hover)
+
+```css
+#sidebar-box {
+  --expanded-width: 300px;
+  --shrunken-width: 10px;
+  --auto-show-delay: 0.1s;
+  --auto-hide-delay: 0.3s;
+  min-width: var(--expanded-width) !important;
+  max-width: var(--expanded-width) !important;
+}
+
+#sidebar-box:not([positionend="true"]) {
+  margin-left: calc(var(--shrunken-width) - var(--expanded-width)) !important;
+  transition: margin-left 0s ease var(--auto-hide-delay) !important;
+}
+#sidebar-box:not([positionend="true"]):hover {
+  margin-left: 0 !important;
+  transition: margin-left 0s ease var(--auto-show-delay) !important;
+}
+
+#sidebar-box[positionend="true"] {
+  margin-right: calc(var(--shrunken-width) - var(--expanded-width)) !important;
+  transition: margin-right 0s ease var(--auto-hide-delay) !important;
+}
+#sidebar-box[positionend="true"]:hover {
+  margin-right: 0 !important;
+  transition: margin-right 0s ease var(--auto-show-delay) !important;
+}
+```
 
 # For [userContent.css](http://kb.mozillazine.org/index.php?title=userContent.css)
 
