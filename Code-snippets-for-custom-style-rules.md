@@ -133,6 +133,30 @@ This makes the hovered tab noticeable by modifying the color and font
   opacity: 1;
 }
 ```
+
+
+## Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601)
+
+```css
+#tabbar {
+  counter-reset: tabs;
+}
+.tab:not(.collapsed) {
+  counter-increment: tabs;
+}
+.tab .active-marker::before {
+  background: Highlight;
+  color: HighlightText;
+  content: counter(tabs);
+  font-size: x-small;
+  right: 0.2em;
+  padding: 0.2em;
+  pointer-events none;
+  position: absolute;
+  bottom: 0.2em;
+}
+```
+
 ## New Tab Button
 
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
@@ -191,6 +215,29 @@ or
   bottom: 0 !important; /* Eliminate dead space on bottom */
 }
 ```
+
+### Numbering of tabs at the "New Tab" button [#1661](https://github.com/piroor/treestyletab/issues/1661)
+
+```css
+#tabbar {
+  counter-reset: tabs;
+}
+.tab {
+  counter-increment: tabs;
+}
+.newtab-button::after {
+  content: counter(tabs) " tabs";
+  pointer-events: none;
+  position: absolute;
+  left: 0.2em;
+
+  /* TST 2.4.0 - Fix for Issue #1664 */
+  background: transparent !important;
+  mask: none !important;
+}
+```
+
+See also [#1661](https://github.com/piroor/treestyletab/issues/1661) for more hints.
 
 ## Closebox
 
@@ -350,49 +397,6 @@ or to hide it completely
 ```css
 #tabbar { 
   overflow-x: hidden;
-}
-```
-
-## Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601)
-
-```css
-#tabbar {
-  counter-reset: tabs;
-}
-.tab:not(.collapsed) {
-  counter-increment: tabs;
-}
-.tab .active-marker::before {
-  background: Highlight;
-  color: HighlightText;
-  content: counter(tabs);
-  font-size: x-small;
-  right: 0.2em;
-  padding: 0.2em;
-  pointer-events none;
-  position: absolute;
-  bottom: 0.2em;
-}
-```
-
-## Numbering of tabs at the "New Tab" button [#1661](https://github.com/piroor/treestyletab/issues/1661)
-
-```css
-#tabbar {
-  counter-reset: tabs;
-}
-.tab {
-  counter-increment: tabs;
-}
-.newtab-button::after {
-  content: counter(tabs) " tabs";
-  pointer-events: none;
-  position: absolute;
-  left: 0.2em;
-
-  /* TST 2.4.0 - Fix for Issue #1664 */
-  background: transparent !important;
-  mask: none !important;
 }
 ```
 
