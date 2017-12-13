@@ -358,25 +358,12 @@ A background was added by default and the X was switched to an SVG.
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
 
-Notes:
-- You may need to adjust the 15 pixel margin for your operating system. It's also possible to show only a narrower part of the scroll bar rather than hide it completely.
-- On macOS, this requires "Show scroll bars: Always" in System Preferences - General, or use `defaults write org.mozilla.firefox AppleShowScrollBars -string Always` to set it only for Firefox.
+There is now a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
 
-```css
-#tabbar { 
-  overflow-y: scroll;
-}
-
-:root.left #tabbar,
-#tabContextMenu,
-#tabContextMenu ul {
-  margin-left: -15px;
-}
-
-:root.right #tabbar {
-  margin-right: -15px;
-}
-```
+To use it on macOS, you must set "Show scroll bars: Always" in System Preferences / General, or use this command in Terminal to set it only for Firefox:
+`defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
+To remove the setting from Firefox, use:
+`defaults delete org.mozilla.firefox AppleShowScrollBars`
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
