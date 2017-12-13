@@ -25,7 +25,6 @@
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
-    * [Half width scrollbar](#half-width-scrollbar)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
