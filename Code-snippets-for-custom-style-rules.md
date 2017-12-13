@@ -393,12 +393,6 @@ See also the [previous topic](#hide-scrollbar-1507).
   margin-right: -8px;
 }
 ```
-or to hide it completely
-```css
-#tabbar { 
-  overflow-x: hidden;
-}
-```
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
