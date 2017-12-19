@@ -466,31 +466,21 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 ## Auto-show/hide sidebar by mouseover (hover)
 
 ```css
-#sidebar-box {
-  --expanded-width: 300px;
-  --shrunken-width: 10px;
-  --auto-show-delay: 0.1s;
-  --auto-hide-delay: 0.3s;
-  min-width: var(--expanded-width) !important;
-  max-width: var(--expanded-width) !important;
+/*Collapse in default state and add transition*/
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
+  overflow: hidden;
+  min-width: 40px;
+  max-width: 40px;
+  transition: all 0.2s ease;
+  border-right: 1px solid #0c0c0d;
+  z-index: 2;
 }
 
-#sidebar-box:not([positionend="true"]) {
-  margin-left: calc(var(--shrunken-width) - var(--expanded-width)) !important;
-  transition: margin-left 0s ease var(--auto-hide-delay) !important;
-}
-#sidebar-box:not([positionend="true"]):hover {
-  margin-left: 0 !important;
-  transition: margin-left 0s ease var(--auto-show-delay) !important;
-}
-
-#sidebar-box[positionend="true"] {
-  margin-right: calc(var(--shrunken-width) - var(--expanded-width)) !important;
-  transition: margin-right 0s ease var(--auto-hide-delay) !important;
-}
-#sidebar-box[positionend="true"]:hover {
-  margin-right: 0 !important;
-  transition: margin-right 0s ease var(--auto-show-delay) !important;
+/*Expand to 260px on hover*/
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover,
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar {
+  min-width: 260px !important;
+  max-width: 260px !important;
 }
 ```
 
