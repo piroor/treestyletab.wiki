@@ -277,6 +277,17 @@ or
 
 ## Closebox
 
+### Put closebox left side, even if I choose "Left side" style
+
+```css
+:root.left .tab .twisty {
+  order: 10000;
+}
+:root.left .tab .closebox {
+  order: -1;
+}
+```
+
 ### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
 
 ```css
