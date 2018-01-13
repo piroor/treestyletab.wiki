@@ -13,6 +13,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Remove all existing items](#remove-all-existing-items)
   * [Handle click event on menu item](#handle-click-event-on-menu-item)
 * [Manipulate tree of tabs](#manipulate-tree-of-tabs)
+  * [Basics to specify tabs](#basics-to-specify-tabs)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
   * [Attach existing tab to another as a child](#attach-existing-tab-to-another-as-a-child)
   * [Detach existing child tab from its parent](#detach-existing-child-tab-from-its-parent)
@@ -275,6 +276,16 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
 
 ## Manipulate tree of tabs
 
+### Basics to specify tabs
+
+Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target tabs. Available aliases are:
+
+ * `current` / `active`: the active tab in the last focused window.
+ * `next`: the next tab of the active tab.
+ * `nextSibling`: the next sibling tab of the active tab.
+ * `previous` / `prev`: the previous tab of the active tab.
+ * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
+
 ### Open new child tab from a specific tab
 
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
@@ -298,10 +309,10 @@ For example:
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:         'attach',
-  parent:       6, // required, tabs.Tab.id
-  child:        9, // required, tabs.Tab.id
-  insertBefore: 8, // optional, tabs.Tab.id
-  insertAfter:  7, // optional, tabs.Tab.id
+  parent:       6, // required, tabs.Tab.id or alias
+  child:        9, // required, tabs.Tab.id or alias
+  insertBefore: 8, // optional, tabs.Tab.id or alias
+  insertAfter:  7, // optional, tabs.Tab.id or alias
 });
 ```
 
@@ -318,7 +329,7 @@ For example:
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'detach',
-  tab:  9 // required, tabs.Tab.id
+  tab:  9 // required, tabs.Tab.id or alias
 });
 ```
 
@@ -332,7 +343,7 @@ In other words, if you detach a child tab from a tree, you must move detached ta
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'collapse-tree',
-  tab:  2 // required, tabs.Tab.id
+  tab:  2 // required, tabs.Tab.id or alias
 });
 ```
 
@@ -345,7 +356,7 @@ It always succeeds if the tab has no child or it is already collapsed.
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'expand-tree',
-  tab:  2 // required, tabs.Tab.id
+  tab:  2 // required, tabs.Tab.id or alias
 });
 ```
 
@@ -698,7 +709,7 @@ A message with the type `add-tab-state` adds given states to specified tabs as t
 ```javascript
 browser.runtime.sendMessage(kTST_ID, {
   type:  'add-tab-state',
-  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id
+  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
   state: 'selected' // required, a state string or an array of state strings
 });
 ```
@@ -720,7 +731,7 @@ A message with the type `remove-tab-state` removes given states from specified t
 ```javascript
 browser.runtime.sendMessage(kTST_ID, {
   type:  'remove-tab-state',
-  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id
+  tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
   state: 'selected' // required, a state string or an array of state strings
 });
 ```
