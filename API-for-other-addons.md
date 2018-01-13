@@ -286,6 +286,8 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target t
  * `previous` / `prev`: the previous tab of the active tab.
  * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
 
+Note: alias names are available on the version 2.4.4 and later.
+
 ### Open new child tab from a specific tab
 
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
