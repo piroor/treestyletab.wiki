@@ -15,6 +15,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 * [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Basics to specify tabs](#basics-to-specify-tabs)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
+  * [Indent (demote) tab](#indent-demote-tab)
+  * [Outdent (promote) tab](#outdent-promote-tab)
   * [Attach existing tab to another as a child](#attach-existing-tab-to-another-as-a-child)
   * [Detach existing child tab from its parent](#detach-existing-child-tab-from-its-parent)
   * [Collapse expanded tree](#collapse-expanded-tree)
@@ -303,6 +305,42 @@ browser.tabs.create({
 });
 ```
 
+### Indent (demote) tab
+
+This API is available on TST 2.4.4 or later.
+
+`indent` (and `demote`) message attaches the specified tab to its previous sibling tab.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:           'indent', // or 'demote'
+  tab:            2, // required, tabs.Tab.id or alias
+  followChildren: false // optional, boolean (default=false)
+});
+```
+
+If you specify an option `followChildren:true`, all of descendants are indented together.
+Otherwise descendants are detached from the specified tab and only the tab is indented.
+
+### Outdent (promote) tab
+
+This API is available on TST 2.4.4 or later.
+
+`outdent` (and `promote`) message attaches the specified tab to its grand-parent tab.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:           'outdent', // or 'promote'
+  tab:            2, // required, tabs.Tab.id or alias
+  followChildren: false // optional, boolean (default=false)
+});
+```
+
+If you specify an option `followChildren:true`, all of descendants are outdented together.
+Otherwise descendants are detached from the specified tab and only the tab is outdented.
+
 ### Attach existing tab to another as a child
 
 `attach` message attaches an existing tab to different tab as its child.
@@ -372,6 +410,23 @@ Please use `browser.tabs.move()` simply to move tree of tabs.
  * When a parent tab is moved in same window, all descendant tabs are also moved together automatically.
  * When a parent tab is moved across windows, all descendant tabs are left in the source window.
    In this case, if you hope that a whole tree is moved to different window, then you need to move descendant tabs to the destination window and restructure tree manually.
+
+On TST 2.4.4 and later, there are more special APIs to move tabs on the tree: `move-up` and `move-down`.
+These APIs accept an optional parameter `followChildren` (it's `false` by default) so they will help you to move a parent tab without its children, like:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:           'move-up',
+  tab:            2, // required, tabs.Tab.id or alias
+  followChildren: false // optional, boolean (default=false)
+});
+
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:           'move-down',
+  tab:            2, // required, tabs.Tab.id or alias
+  followChildren: false // optional, boolean (default=false)
+});
+```
 
 ### Close whole tree
 
