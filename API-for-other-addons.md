@@ -23,6 +23,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Expand collapsed tree](#expand-collapsed-tree)
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
+  * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
   * [Close whole tree](#close-whole-tree)
   * [Scroll the tab bar](#scroll-the-tab-bar)
 * [Get tree information](#get-tree-information)
@@ -448,6 +449,28 @@ The `tab` parameter accepts [alias name of tabs](#basics-to-specify-tabs), so `n
 
 If you specify an option `silently:true`, children of focused tab will be kept collapsed.
 Otherwise TST expands the tree of focused tab automatically.
+
+### Duplicate tab as child/sibling tab
+
+This API is available on TST 2.4.4 or later.
+
+`duplicate` message duplicates the specified tab at the specified position.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'duplicate',
+  tab:  'current', // required, tabs.Tab.id or alias
+  as:   'child' // optional, string
+});
+```
+
+Here is the list of available value for the `as` option:
+
+ * `sibling`: duplicated tab will be placed just next to the source tab.
+ * `nextSibling`: duplicated tab will be placed as the next sibling of the source tab.
+ * `child`: duplicated tab will be placed as a child of the source tab.
+ * `orphan` (default): duplicated tab will be placed at the end of the tab bar.
 
 ### Close whole tree
 
