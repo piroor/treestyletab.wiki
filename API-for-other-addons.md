@@ -22,6 +22,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Collapse expanded tree](#collapse-expanded-tree)
   * [Expand collapsed tree](#expand-collapsed-tree)
   * [Move tree to different position](#move-tree-to-different-position)
+  * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Close whole tree](#close-whole-tree)
   * [Scroll the tab bar](#scroll-the-tab-bar)
 * [Get tree information](#get-tree-information)
@@ -315,7 +316,7 @@ For example:
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:           'indent', // or 'demote'
-  tab:            2, // required, tabs.Tab.id or alias
+  tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
 });
 ```
@@ -333,7 +334,7 @@ For example:
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:           'outdent', // or 'promote'
-  tab:            2, // required, tabs.Tab.id or alias
+  tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
 });
 ```
@@ -417,16 +418,36 @@ These APIs accept an optional parameter `followChildren` (it's `false` by defaul
 ```javascript
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:           'move-up',
-  tab:            2, // required, tabs.Tab.id or alias
+  tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
 });
 
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type:           'move-down',
-  tab:            2, // required, tabs.Tab.id or alias
+  tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
 });
 ```
+
+### Focus to the next/previous sibling tab
+
+This API is available on TST 2.4.4 or later.
+
+`focus` message focuses to the specified tab.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type:     'focus',
+  tab:      'nextSibling', // required, tabs.Tab.id or alias
+  silently: false // optional, boolean (default=false)
+});
+```
+
+The `tab` parameter accepts [alias name of tabs](#basics-to-specify-tabs), so `nextSibling` will focus to the next sibling tab, `previousSibling` will focus to the previous sibling tab.
+
+If you specify an option `silently:true`, children of focused tab will be kept collapsed.
+Otherwise TST expands the tree of focused tab automatically.
 
 ### Close whole tree
 
