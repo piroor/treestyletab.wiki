@@ -24,6 +24,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
+  * [Create new group from given tabs](#create-new-group-from-given-tabs)
   * [Close whole tree](#close-whole-tree)
   * [Scroll the tab bar](#scroll-the-tab-bar)
 * [Get tree information](#get-tree-information)
@@ -471,6 +472,22 @@ Here is the list of available value for the `as` option:
  * `nextSibling`: duplicated tab will be placed as the next sibling of the source tab.
  * `child`: duplicated tab will be placed as a child of the source tab.
  * `orphan` (default): duplicated tab will be placed at the end of the tab bar.
+
+
+### Create new group from given tabs
+
+This API is available on TST 2.4.4 or later.
+
+`group-tabs` message creates a new tree from specified tabs.
+Tabs will be grouped under a dummy parent tab.
+For example:
+
+```javascript
+var parentTab = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'group-tabs',
+  tabs: [1, 2, 3] // required, array of tabs.Tab.id or alias
+});
+```
 
 ### Close whole tree
 
