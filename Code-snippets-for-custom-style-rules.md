@@ -39,6 +39,7 @@
   * [Move sidebar to right side of browser](#move-sidebar-to-right-side-of-browser)
   * [Don't display tab title pop-up tooltips when hovering over tab](#dont-display-tab-title-pop-up-tooltips-when-hovering-over-tab)
   * [Auto-show/hide sidebar by mouseover (hover)](#auto-showhide-sidebar-by-mouseover-hover)
+  * [Full Auto-show/hide Theme](#full-auto-showhide-theme)
 * [For userContent.css](#for-usercontentcss)
   * [Change background color of dummy (group) tabs #1494](#change-background-color-of-dummy-group-tabs-1494)
  
@@ -498,6 +499,125 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
   max-width: 260px !important;
 }
 ```
+
+## Full Auto-show/hide Theme
+```css
+/* Hide main tabs toolbar */
+#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar {
+  opacity: 0;
+  pointer-events: none;
+}
+#main-window:not([tabsintitlebar="true"]) #TabsToolbar {
+    visibility: collapse !important;
+}
+
+/* Sidebar min and max width removal */
+#sidebar {
+    max-width: none !important;
+    min-width: 0px !important;
+}
+/* Hide splitter, when using Tree Style Tab. */
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] + #sidebar-splitter {
+    display: none !important;
+}
+/* Hide sidebar header, when using Tree Style Tab. */
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
+    visibility: collapse;
+}
+
+/* Shrink sidebar until hovered, when using Tree Style Tab. */
+:root {
+    --thin-tab-width: 30px;
+    --wide-tab-width: 200px;
+}
+#sidebar-box:not([sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]) {
+    min-width: var(--wide-tab-width) !important;
+    max-width: none !important;
+}
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
+    position: relative !important;
+  transition: margin 150ms !important,
+			     width: 150ms !important;
+    min-width: var(--thin-tab-width) !important;
+    max-width: var(--thin-tab-width) !important;
+}
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
+    transition: margin 150ms !important,
+					 width: 150ms !important;
+    min-width: var(--wide-tab-width) !important;
+    max-width: var(--wide-tab-width) !important;
+    margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
+}
+```
+And the associated tab theme:
+```
+
+/* Hide border on tab bar, force its state to 'scroll', adjust margin-left for width of scrollbar. */ 
+#tabbar { border: 0; overflow-y: scroll !important; margin-left: -18px !important; }
+
+/* Hide .twisty and adjust margins so favicons have 7px on left. */
+.tab .twisty {
+    visibility: hidden;
+    margin-left: -12px;
+}
+
+/* Push tab labels slightly to the right so they're completely hidden in collapsed state */
+.tab .label {
+    margin-left: 7px;
+}
+
+/* Hide close buttons on tabs. */
+.tab .closebox {
+    visibility: collapse;
+}
+
+.tab:hover .closebox {
+    visibility: initial;
+}
+
+/* Hide sound playing/muted button. */
+.sound-button::before {
+    display: none !important;
+}
+
+/* ################################################ */
+/* ##### COLOR THEME ############################## */
+/* ################################################ */
+
+:root {
+    background-color: #383838;
+}
+#tabbar {
+    border-right: 1px solid #1d1d1d;
+    box-shadow: none !important;
+}
+.tab {
+    box-shadow: none !important;
+}
+.tab:hover {
+   filter: opacity(80%) drop-shadow(0px 0px 0px #3498DB);
+}
+
+/* Adjust style for tab that has sound playing. */
+.tab.sound-playing .favicon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background: #FFFFFF;
+    animation: pulse 2s ease-out 0s infinite;
+    z-index: -1;
+    opacity: 0;
+}
+
+/* Adjust style for tab that is muted. */
+.tab.muted {
+    opacity: 0.5;
+}
+```
+
+Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compact_treestyletab_css_and_sidebar_hover) and tweaked
 
 # For [userContent.css](http://kb.mozillazine.org/index.php?title=userContent.css)
 
