@@ -28,6 +28,20 @@ C:...> move C:\Users\(username)\Downloads\treestyletab-sessionstore-migrate.exe 
 C:...> treestyletab-sessionstore-migrate.exe sessionstore.jsonlz4.bak sessionstore.jsonlz4
 ```
 
+...or from backups in folder "sessionstore-backups", e.g.
+
+```
+C:\>cd C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\xxxxx.default
+
+C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\xxxxx.default>copy sessionstore-backups\previous.jsonlz4 sessionstore.jsonlz4.bak
+
+C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\xxxxx.default>rename previous.jsonlz4 sessionstore.jsonlz4.bak
+
+C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\xxxxx.default>treestyletab-sessionstore-migrate.exe sessionstore.jsonlz4.bak sessionstore.jsonlz4
+
+```
+
+
 ### Using npm package
 
 Install [Node.js 8.6.0 or later](http://nodejs.org/) at first.
