@@ -422,7 +422,11 @@ Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's
 ## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
 
 ```css
-#TabsToolbar {
+#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar {
+  opacity: 0;
+  pointer-events: none;
+}
+#main-window:not([tabsintitlebar="true"]) #TabsToolbar {
     visibility: collapse !important;
 }
 ```
