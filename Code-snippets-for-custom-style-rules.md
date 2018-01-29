@@ -12,6 +12,7 @@
     * [Tab Counts in New Tab button #1661](#tab-counts-in-new-tab-button-1661)
       * [Total Tab count](#total-tab-count)
       * [Combined Active and Total Tab count](#combined-active-and-total-tab-count)
+  * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
@@ -214,6 +215,17 @@ To show both the Active Tab and Total count, use this CSS:
 ```css
 .newtab-button {
   --tab-count-text: counter(atabs) "/" counter(tabs) " tabs";
+}
+```
+
+## Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
+
+```css
+.tab .twisty {
+  margin-right: -1.5em;
+  opacity: 0;
+  position: relative;
+  z-index: 10000;
 }
 ```
 
