@@ -553,8 +553,9 @@ TST API provides ability to get tree information.
 Tree of tabs are presented as a form of extended `tabs.Tab`.
 Each tab has two extra properties `states` and `children`.
 
- * `states` is a list of class names applied to the tab.
- * `children` is a list of child tabs with same format (extended `tabs.Tab`) recursively.
+ * `states` is an array of class names applied to the tab.
+ * `indent` is the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
+ * `children` is an array of child tabs with same format (extended `tabs.Tab`) recursively.
 
 For example:
 
@@ -564,21 +565,26 @@ For example:
   url: "...",
   ...
   states: ["active", "complete"],
+  indent: 0,
   children: [
     { id: 3,
       title: "Tab B-a",
       ...
       states: ["complete"],
+      indent: 1,
       children: [] },
     { id: 4,
       title: "Tab B-b",
       ...
       states: ["subtree-collapsed", "complete"],
+      states: ["complete"],
+      indent: 1,
       children: [
         { id: 5,
           title: "Tab B-b-1",
           ...
           states: ["collapsed", "complete"],
+          indent: 2,
           children: [] }
       ] }
   ] }
