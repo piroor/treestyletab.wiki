@@ -290,7 +290,7 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target t
  * `nextSibling`: the next sibling tab of the active tab.
  * `previous` / `prev`: the previous tab of the active tab.
  * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
- * `senderTab`: the tab containing the content script which calls the API.
+ * `senderTab`: the tab containing the content script which calls the API. (available on TST 2.4.9 and later)
 
 Note: alias names are available on TST 2.4.4 and later.
 
