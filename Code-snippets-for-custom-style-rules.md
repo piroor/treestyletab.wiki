@@ -559,7 +559,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
     margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
 }
 ```
-And the associated tab theme:
+And the associated tab theme to put into TST Addon preferences "Extra style rules for sidebar contents":
 ```
 
 /* Hide border on tab bar, force its state to 'scroll', adjust margin-left for width of scrollbar. */ 
