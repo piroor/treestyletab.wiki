@@ -323,7 +323,7 @@ or
 ### Change close button style [#1564](https://github.com/piroor/treestyletab/issues/1564)
 
 ```css
-.closebox::before {
+.closebox::after {
   /*
     There are some possible characters for this purpose:
     https://en.wikipedia.org/wiki/X_mark
