@@ -557,6 +557,7 @@ Each tab has two extra properties `states` and `children`.
  * `states` is an array of class names applied to the tab.
  * `indent` is the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children` is an array of child tabs with same format (extended `tabs.Tab`) recursively.
+ * `ancestorTabIds` is an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
 
 For example:
 
