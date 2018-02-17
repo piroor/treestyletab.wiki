@@ -634,6 +634,16 @@ And the associated tab theme to put into TST Addon preferences "Extra style rule
 
 Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compact_treestyletab_css_and_sidebar_hover) and tweaked
 
+## Auto-hide sidebar in windows with only one tab (requires another extension) [#1768](https://github.com/piroor/treestyletab/issues/1768)
+
+It is possible to only apply some code when a certain [title preface](https://developer.mozilla.org/Add-ons/WebExtensions/API/windows/update) is set by a WebExtension. The title preface can be set to a windows' tab count with an extension like [Tab Count in Window Title](https://addons.mozilla.org/firefox/addon/tab-count-in-window-title) and when that extension is installed the following code will hide the sidebar for windows with one tab:
+
+```css
+#main-window[titlepreface="[1] "] #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
+  visibility: collapse !important;
+}
+```
+
 # For [userContent.css](http://kb.mozillazine.org/index.php?title=userContent.css)
 
 ## Change background color of dummy (group) tabs [#1494](https://github.com/piroor/treestyletab/issues/1494)
