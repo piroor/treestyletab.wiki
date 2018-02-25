@@ -63,7 +63,8 @@ For example:
 const kTST_ID = 'treestyletab@piro.sakura.ne.jp';
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'register-self',
-  name: 'My Addon'
+  name: 'My Addon',
+  listeningTypes: ['tab-mousedown', 'tab-mouseup']
 });
 ```
 
