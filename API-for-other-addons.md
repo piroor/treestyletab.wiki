@@ -84,10 +84,8 @@ async function registerToTST() {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
-    // The list of listening message types (array of string), or
-    // "*" for all message types (string).
-    // This parameter is optional, and "*" is the default value.
-    listeningEvents: ['tab-mousedown', 'tab-mouseup'],
+    // The list of listening message types (array of string, optional)
+    listeningTypes: ['tab-mousedown', 'tab-mouseup'],
     // Extra style rules applied in the sidebar (string, optional)
     style: `
       .tab.unread {
@@ -131,7 +129,7 @@ registerToTST(); // aggressive registration on initial installation
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
 
-**Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningEvents` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. A special value `"*"` means that all type messages are delivered to your addon, and it is the default value for the backward compatibility.
+**Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all type messages will be delivered to your addon if you omit this parameter.
 
 To unlisten events, you need to send `unregister-self` message from your addon:
 
@@ -284,6 +282,8 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   }
 });
 ```
+
+This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
 
 ## Manipulate tree of tabs
 
@@ -921,6 +921,8 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
 ### When any context menu item is clicked
 
 When a context menu item [added by your addon](#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](#handle-click-event-on-menu-item).
+
+This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
 
 ### When a tab is clicked
 
