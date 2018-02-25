@@ -131,7 +131,7 @@ registerToTST(); // aggressive registration on initial installation
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
 
-Note for Tree Style Tab 2.4.17 and later: You should list of message types only your addon really requires, via the `listeningEvents` parameter. A special value `"*"` means that all type messages are delivered to your addon. For the backward compatibility, it will be treated as `listeningEvents:"*"` if you don't specify the parameter `listeningEvents`.
+**Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningEvents` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. A special value `"*"` means that all type messages are delivered to your addon, and it is the default value for the backward compatibility.
 
 To unlisten events, you need to send `unregister-self` message from your addon:
 
