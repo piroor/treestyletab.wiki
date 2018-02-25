@@ -85,7 +85,7 @@ async function registerToTST() {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
-    // The list of listening message types (array of string, optional)
+    // The list of listening message types (array of string)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
     // Extra style rules applied in the sidebar (string, optional)
     style: `
