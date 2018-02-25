@@ -84,6 +84,10 @@ async function registerToTST() {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
+    // The list of listening message types (array of string), or
+    // "*" for all message types (string).
+    // This parameter is optional, and "*" is the default value.
+    listeningEvents: ['tab-mousedown', 'tab-mouseup'],
     // Extra style rules applied in the sidebar (string, optional)
     style: `
       .tab.unread {
@@ -126,6 +130,8 @@ registerToTST(); // aggressive registration on initial installation
 ```
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
+
+Note for Tree Style Tab 2.4.17 and later: You should list of message types only your addon really requires, via the `listeningEvents` parameter. A special value `"*"` means that all type messages are delivered to your addon. For the backward compatibility, it will be treated as `listeningEvents:"*"` if you don't specify the parameter `listeningEvents`.
 
 To unlisten events, you need to send `unregister-self` message from your addon:
 
