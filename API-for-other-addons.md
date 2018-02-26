@@ -128,7 +128,7 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
 registerToTST(); // aggressive registration on initial installation
 ```
 
-After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`.
+After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`. Note that you should keep listening the `ready` message from TST even if you successfully registered your addon, because you need to re-register your addon again when TST is reloaded after your addon is working.
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
 
