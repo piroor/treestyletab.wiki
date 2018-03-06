@@ -581,7 +581,8 @@ For example:
       ...
       states: ["complete"],
       indent: 1,
-      children: [] },
+      children: [],
+      ancestorTabIds: [2] },
     { id: 4,
       title: "Tab B-b",
       ...
@@ -594,9 +595,12 @@ For example:
           ...
           states: ["collapsed", "complete"],
           indent: 2,
-          children: [] }
-      ] }
-  ] }
+          children: [],
+          ancestorTabIds: [2, 4] }
+      ],
+      ancestorTabIds: [2] }
+  ],
+  ancestorTabIds: [] }
 ```
 
 Here is a list of major classes appeared in `states`:
@@ -644,15 +648,19 @@ var tab = await browser.runtime.sendMessage(kTST_ID, {
   children: [
     { id: 3, ...
       states: ["complete"],
-      children: [] },
+      children: [],
+      ancestorTabIds: [2] },
     { id: 4, ...
       states: ["subtree-collapsed", "complete"],
       children: [
         { id: 5, ...
           states: ["collapsed", "complete"],
-          children: [] }
-      ] }
-  ] }
+          children: [],
+          ancestorTabIds: [2, 4] }
+      ],
+      ancestorTabIds: [2] }
+  ],
+  ancestorTabIds: [] }
 */
 ```
 
