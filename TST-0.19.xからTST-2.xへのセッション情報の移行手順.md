@@ -1,5 +1,5 @@
 <!--ToC-->
-* [移行の準備](#%E7%A7%BB%E8%A1%8C%E3%81%AE%E6%BA%96%E5%82%99)
+* [Firefox ESR52などの、Firefox 57よりも古いバージョンから移行する場合の事前準備](#firefox-esr52%E3%81%AA%E3%81%A9%E3%81%AEfirefox-57%E3%82%88%E3%82%8A%E3%82%82%E5%8F%A4%E3%81%84%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%81%8B%E3%82%89%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E4%BA%8B%E5%89%8D%E6%BA%96%E5%82%99)
 * [Windowsの場合](#windows%E3%81%AE%E5%A0%B4%E5%90%88)
   * [ビルド済みバイナリを使う](#%E3%83%93%E3%83%AB%E3%83%89%E6%B8%88%E3%81%BF%E3%83%90%E3%82%A4%E3%83%8A%E3%83%AA%E3%82%92%E4%BD%BF%E3%81%86)
   * [npmパッケージを使う](#npm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%BF%E3%81%86)
@@ -10,7 +10,7 @@
 
 WebExtensions APIの制限のため、TST 2.xはFirefoxのセッション情報に埋め込まれたTST 0.19.xのツリー構造の情報を自動的には移行できません。[`treestyletab-sessionstore-migrate`](https://www.npmjs.com/package/treestyletab-sessionstore-migrate)を使って手動でデータを移行する必要があります。
 
-## 移行の準備
+## Firefox ESR52などの、Firefox 57よりも古いバージョンから移行する場合の事前準備
 
  1. まず最初にFirefoxをFirefox 57以降のバージョンに更新します。
  2. Firefox自体のセッション情報を移行させるために、Firefox 57（またはそれ以降）を起動して、セッションを復元します。
