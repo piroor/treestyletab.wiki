@@ -1,5 +1,5 @@
 <!--ToC-->
-* [Before migration](#before-migration)
+* [Before migration from Firefox ESR52 or some versions older than Firefox 57](#before-migration-from-firefox-esr52-or-some-versions-older-than-firefox-57)
 * [On Windows](#on-windows)
   * [Using pre-built binary](#using-pre-built-binary)
   * [Using npm package](#using-npm-package)
