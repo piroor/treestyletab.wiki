@@ -1,4 +1,5 @@
 <!--ToC-->
+* [Before migration](#before-migration)
 * [On Windows](#on-windows)
   * [Using pre-built binary](#using-pre-built-binary)
   * [Using npm package](#using-npm-package)
