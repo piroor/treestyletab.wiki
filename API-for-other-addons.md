@@ -63,7 +63,8 @@ For example:
 const kTST_ID = 'treestyletab@piro.sakura.ne.jp';
 var success = await browser.runtime.sendMessage(kTST_ID, {
   type: 'register-self',
-  name: 'My Addon',
+  name: 'My Addon',1
+  icons: browser.runtime.getManifest().icons,
   listeningTypes: ['tab-mousedown', 'tab-mouseup']
 });
 ```
@@ -85,6 +86,8 @@ async function registerToTST() {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
+    // Icons (used for extra context menu items)
+    icons: browser.runtime.getManifest().icons, // { '16': '/path/to/icon.png', 24: '...', ... }
     // The list of listening message types (array of string)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
     // Extra style rules applied in the sidebar (string, optional)
@@ -129,6 +132,8 @@ registerToTST(); // aggressive registration on initial installation
 ```
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`. Note that you should keep listening the `ready` message from TST even if you successfully registered your addon, because you need to re-register your addon again when TST is reloaded while your addon is working.
+
+The `icons` parameter works only on Tree Style Tab 2.4.18 or later.
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
 
@@ -203,6 +208,8 @@ Only following parameters are available:
  * `parentId`
  * `title`
  * `type` (`normal` or `separator`)
+ * `enabled` (on Tree Style Tab 2.4.18 or later)
+ * `icons` (on Tree Style Tab 2.4.18 or later)
 
 Both `command` and `onclick` are not supported by TST, so [you need to use another API similar to  `browser.menus.onClicked` to do something for clicked menu items](#handle-click-event-on-menu-item).
 
