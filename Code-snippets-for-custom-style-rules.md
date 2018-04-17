@@ -7,11 +7,12 @@
   * [Change tab height #236](#change-tab-height-236)
   * [Highlight active tab](#highlight-active-tab)
   * [Hovered tab](#hovered-tab)
-  * [Tab Numbering/Counting](#tab-numberingcounting)
+  * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601](#numbering-of-tabs-1601)
-    * [Tab Counts in New Tab button #1661](#tab-counts-in-new-tab-button-1661)
-      * [Total Tab count](#total-tab-count)
-      * [Combined Active and Total Tab count](#combined-active-and-total-tab-count)
+    * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
+      * [Total tab count](#total-tab-count)
+      * [Combined active and total tab count](#combined-active-and-total-tab-count)
+  * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
@@ -140,7 +141,7 @@ This makes the hovered tab noticeable by modifying the color and font
 }
 ```
 
-## Tab Numbering/Counting
+## Tab numbering and counting
 
 All of the options in this section need the raw count of tabs available. This is done using CSS counters:
 ```css
@@ -181,7 +182,7 @@ This displays the number of each visible tab along side each tab.
 }
 ```
 
-### Tab Counts in New Tab button [#1661](https://github.com/piroor/treestyletab/issues/1661)
+### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661)
 
 Both of the options in this section use the following block of CSS to position some text in the New Tab button. The text that is displayed is specified in each option below.
 
@@ -199,23 +200,41 @@ Both of the options in this section use the following block of CSS to position s
 }
 ```
 
-#### Total Tab count
+#### Total tab count
 > Note: this requires the counting CSS block listed [here](#tab-numberingcounting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
-To show only the Total Tab count, use this CSS:
+To show only the total tab count, use this CSS:
 ```css
 .newtab-button {
   --tab-count-text: counter(tabs) " tabs";
 }
 ```
 
-#### Combined Active and Total Tab count
+#### Combined active and total tab count
 > Note: this requires the counting CSS block listed [here](#tab-numberingcounting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
-To show both the Active Tab and Total count, use this CSS:
+To show both the active tab and total count, use this CSS:
 ```css
 .newtab-button {
   --tab-count-text: counter(atabs) "/" counter(tabs) " tabs";
+}
+```
+
+## Hide active and total tab count
+
+Hide but still take up space:
+
+```css
+.tab .counter {
+  opacity: 0;
+}
+```
+
+Hide and don't take up any space:
+
+```css
+.tab .counter {
+  display: none;
 }
 ```
 
@@ -230,7 +249,7 @@ To show both the Active Tab and Total count, use this CSS:
 }
 ```
 
-## New Tab Button
+## New tab button
 
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
