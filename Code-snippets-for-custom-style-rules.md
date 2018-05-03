@@ -7,7 +7,7 @@
   * [Change tab height #236](#change-tab-height-236)
   * [Highlight active tab](#highlight-active-tab)
   * [Hovered tab](#hovered-tab)
-  * [Container colored background for tab](#container-colored-background-for-tab)
+  * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601](#numbering-of-tabs-1601)
     * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
@@ -143,7 +143,7 @@ This makes the hovered tab noticeable by modifying the color and font
 }
 ```
 
-## Container colored background for tab
+## Container colored background for tab [#1879](https://github.com/piroor/treestyletab/issues/1879)
 This colors a tab based on its container's color.
 
 ```css
