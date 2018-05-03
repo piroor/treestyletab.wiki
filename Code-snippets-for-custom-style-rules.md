@@ -15,6 +15,7 @@
       * [Combined active and total tab count](#combined-active-and-total-tab-count)
   * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
+  * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
@@ -268,6 +269,30 @@ Hide and don't take up any space:
   opacity: 0;
   position: relative;
   z-index: 10000;
+}
+```
+
+## Pre-Photon "no favicon" tab icon [#1822](https://github.com/piroor/treestyletab/issues/1822)
+
+```css
+/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed new tab favicon */
+#tabbar .tab:not(.loading) .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] {
+  display: none;
+}
+#tabbar .tab:not(.loading) .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+  display: inline-block !important;
+
+  background: url("chrome://branding/content/icon32.png") no-repeat center / 100% !important;
+  mask: none !important;
+}
+
+
+
+/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed default favicon */
+.tab:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-uri^="about:addons"]):not([data-current-uri^="about:preferences"]) 
+.favicon .favicon-default::before {
+  background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
+  mask: none !important;
 }
 ```
 
