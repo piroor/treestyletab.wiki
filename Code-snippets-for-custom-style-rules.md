@@ -7,6 +7,7 @@
   * [Change tab height #236](#change-tab-height-236)
   * [Highlight active tab](#highlight-active-tab)
   * [Hovered tab](#hovered-tab)
+  * [Container colored background for tab](#container-colored-background-for-tab)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601](#numbering-of-tabs-1601)
     * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
@@ -138,6 +139,27 @@ This makes the hovered tab noticeable by modifying the color and font
 .tab:hover {
   background: #193B99 !important;
   opacity: 1;
+}
+```
+
+## Container colored background for tab
+This colors a tab based on its container's color.
+
+```css
+.contextual-identity-marker {
+  position: absolute !important;
+  pointer-events: none;
+  z-index: 0;
+  
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  
+  width: unset !important;
+  height: unset !important;  
+    
+  opacity: 0.5;
 }
 ```
 
