@@ -998,4 +998,14 @@ Following type messages can be delivered to your addon by moving pointer over ta
  * `tab-mouseover` corresponds to `mouseover` event on tabs. This won't be delivered again and again for same tab.
  * `tab-mouseout` corresponds to `mouseout` event on tabs. This won't be delivered again and again for same tab.
 
+Here is a list of properties these type message objects commonly have:
+
+ * `window`: An integer, the owner window's ID.
+ * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
+ * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
+ * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
+ * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
+ * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+ * `dragging`:  A boolean, a dragging operation (started by long-press) is in progress or not.
+
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
