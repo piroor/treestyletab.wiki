@@ -285,6 +285,9 @@ Hide and don't take up any space:
   background: url("chrome://branding/content/icon32.png") no-repeat center / 100% !important;
   mask: none !important;
 }
+#tabbar .tab:not(.loading)[data-current-uri="about:privatebrowsing"] .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+  background: url("chrome://browser/skin/privatebrowsing/favicon.svg") no-repeat center / 100% !important;
+}
 
 
 
