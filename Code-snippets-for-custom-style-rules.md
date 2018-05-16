@@ -16,6 +16,7 @@
   * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
   * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
+  * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
   * [New Tab Button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
@@ -296,6 +297,15 @@ Hide and don't take up any space:
 .favicon .favicon-default::before {
   background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
   mask: none !important;
+}
+```
+
+## Hide the favicon on new tabs [#1890](https://github.com/piroor/treestyletab/issues/1890)
+
+```css
+/* Hide the favicon on new tabs. */
+.tab:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) .favicon {
+  visibility: hidden;
 }
 ```
 
