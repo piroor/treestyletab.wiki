@@ -516,6 +516,9 @@ To remove the setting from Firefox, use:
 
 For Japanese people: [userChrome.cssの説明の日本語訳](https://developer.mozilla.org/ja/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#userChrome.css_.E3.81.AB.E3.82.88.E3.82.8B.E3.82.AB.E3.82.B9.E3.82.BF.E3.83.9E.E3.82.A4.E3.82.BA)
 
+**Note**: According to: https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin
+> This documentation has not been updated for Firefox Quantum. Support for the userChrome.css file and any of its elements described below are not guaranteed in future versions of Firefox. Using it may lead to hard-to-diagnose bugs or crashes. Use at your own risk!
+
 Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's control, because TST is now just a sidebar panel and there is no WebExtensions API to control them. However there are some workarounds based on custom stylesheet. *Please note that there is no guarantee in future versions of Firefox.*
 
 ## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
