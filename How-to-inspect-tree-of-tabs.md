@@ -49,3 +49,5 @@ Then please post the captured HTML as extra detailed information for an [issue](
  3. Choose the "Console" tab.
  4. Click the dustbox icon to clear old logs.
  5. Run steps to reproduce the problem you met.
+
+On TST 2.4.22 or later, you can collect recent 1000 logs after things happened. It will help us to collect logs appearing only on the startup process of the browser itself. In the remote debugger's console, please run: `log.logs.join('\n')`
