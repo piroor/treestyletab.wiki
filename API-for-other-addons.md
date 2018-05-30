@@ -42,6 +42,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Remove state(s)](#remove-states)
 * [Notification messages from TST](#notification-messages-from-tst)
   * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
+  * [When the TST sidebar is shown/hidden](#when-the-tst-sidebar-is-shownhidden)
   * [When the current tab is closed](#when-the-current-tab-is-closed)
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When a tab is clicked](#when-a-tab-is-clicked)
@@ -904,6 +905,19 @@ To receive these messages, you need to register your addon at first.
 
 A message with the type `ready` will be notified, when the TST itself is initialized.
 For more details, see another section: [how to register your addon](#register-and-unregister-your-addon-to-tst).
+
+### When the TST sidebar is shown/hidden
+
+This API is available on TST 2.4.23 or later.
+
+There are two notification message types: `sidebar-show` and `sidebar-hide`.
+
+ * A message with the type `sidebar-show` will be notified when the TST sidebar is shown.
+ * A message with the type `sidebar-hide` will be notified when the TST sidebar is hidden.
+
+Here is a list of properties these type message objects commonly have:
+
+ * `window`: An integer, the owner window's ID for the sidebar.
 
 ### When the current tab is closed
 
