@@ -17,7 +17,7 @@
   * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
   * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
   * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
-  * [New Tab Button](#new-tab-button)
+  * [New tab button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
     * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
@@ -34,6 +34,7 @@
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
+    * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
 * [For userChrome.css](#for-userchromecss)
   * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -511,6 +512,33 @@ To use it on macOS, you must set "Show scroll bars: Always" in System Preference
 `defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
 To remove the setting from Firefox, use:
 `defaults delete org.mozilla.firefox AppleShowScrollBars`
+
+### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
+
+```css
+:root.left-scrollbar #tabbar.overflow {
+  margin-left: calc(0px - var(--scrollbar-size));
+  transition: margin-left ease 0.25s 0.4s;
+}
+:root.right-scrollbar #tabbar.overflow {
+  margin-right: calc(0px - var(--scrollbar-size));
+  transition: margin-right ease 0.25s 0.4s;
+}
+
+:root.left-scrollbar #tabbar.overflow:hover {
+  margin-left: 0;
+}
+:root.right-scrollbar #tabbar.overflow:hover {
+  margin-right: 0;
+}
+
+:root.left-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-left: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
+}
+:root.right-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-right: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
+}
+```
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
