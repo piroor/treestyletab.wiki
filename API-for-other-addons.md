@@ -249,7 +249,7 @@ var onMenuShown = (aInfo, aTab) => {
     params
   }).catch(error => { /* TST is not available */ });
 };
-browser.contextMenus.onShown.addListener(onMenuShown );
+browser.menus.onShown.addListener(onMenuShown );
 browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   switch (aSender.id) {
     case kTST_ID:
@@ -308,7 +308,7 @@ var onMenuItemClick = (aInfo, aTab) => {
       break;
   }
 };
-browser.contextMenus.onClicked.addListener(onMenuItemClick);
+browser.menus.onClicked.addListener(onMenuItemClick);
 browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
   switch (aSender.id) {
     case kTST_ID:
