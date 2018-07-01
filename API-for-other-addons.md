@@ -235,7 +235,35 @@ await browser.runtime.sendMessage(kTST_ID, {
 }).catch(error => { /* TST is not available */ });
 ```
 
-On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message.
+On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message. Here is an example:
+
+```javascript
+var onMenuShown = (aInfo, aTab) => {
+  let params = [
+    'togglePinned',
+    { checked: aTab.pinned }
+  ];
+  await browser.menus.update(...params);
+  await browser.runtime.sendMessage(kTST_ID, {
+    type: 'fake-contextMenu-update',
+    params
+  }).catch(error => { /* TST is not available */ });
+};
+browser.contextMenus.onShown.addListener(onMenuShown );
+browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
+  switch (aSender.id) {
+    case kTST_ID:
+      switch (aMessage.type) {
+        ...
+        case 'fake-contextMenu-shown':
+          onMenuShown(aMessage.info, aMessage.tab);
+          break;
+        ...
+      }
+      break;
+  }
+});
+```
 
 ### Remove existing item
 
@@ -962,7 +990,7 @@ This message will be delivered to your addon even if you don't list this at the 
 
 This API is available on TST 2.4.25 or later.
 
-A message with the type `fake-contextMenu-shown` will be notified, when the context menu is going to be opened. It corresponds to the [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown).
+A message with the type `fake-contextMenu-shown` will be notified, when the context menu is going to be opened. It corresponds to the [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown). See [another section](#update-existing-item) for more details.
 
 And, another message with the type `fake-contextMenu-hidden` will be notified, when the context menu is closed. It corresponds to the [`browser.menus.onHidden`](onHidden).
 
