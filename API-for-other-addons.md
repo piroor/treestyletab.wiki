@@ -209,7 +209,7 @@ Only following parameters are available:
  * `id`
  * `parentId`
  * `title`
- * `type` (`normal` or `separator`)
+ * `type` (`normal`, `checkbox`, `radio` or `separator`. `checkbox` and `radio` are available on TST 2.4.25 or later.)
  * `enabled` (on Tree Style Tab 2.4.18 or later)
  * `icons` (on Tree Style Tab 2.4.18 or later)
 
