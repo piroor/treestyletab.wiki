@@ -45,6 +45,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the TST sidebar is shown/hidden](#when-the-tst-sidebar-is-shownhidden)
   * [When the current tab is closed](#when-the-current-tab-is-closed)
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
+  * [When the context menu is opened and closed](#when-the-context-menu-is-opened-and-closed)
   * [When a tab is clicked](#when-a-tab-is-clicked)
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
   * [When the pointer is moved over tabs](#when-the-pointer-is-moved-over-tabs)
@@ -233,6 +234,8 @@ await browser.runtime.sendMessage(kTST_ID, {
   params
 }).catch(error => { /* TST is not available */ });
 ```
+
+On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message.
 
 ### Remove existing item
 
@@ -954,6 +957,16 @@ browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
 When a context menu item [added by your addon](#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](#handle-click-event-on-menu-item).
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
+
+### When the context menu is opened and closed
+
+This API is available on TST 2.4.25 or later.
+
+A message with the type `fake-contextMenu-shown` will be notified, when the context menu is going to be opened. It corresponds to the [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown).
+
+And, another message with the type `fake-contextMenu-hidden` will be notified, when the context menu is closed. It corresponds to the [`browser.menus.onHidden`](onHidden).
+
+These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
 
 ### When a tab is clicked
 
