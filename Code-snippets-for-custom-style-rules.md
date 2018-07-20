@@ -564,7 +564,7 @@ If you don't have title bar on mac OS you will also need to choose _Customize_ f
 
 ### Show title of current tab at the top of the window instead
 
-In about:config, set ``browser.tabs.drawInTitlebar`` to ``true``.
+In about:config, set ``browser.tabs.drawInTitlebar`` to ``false``.
 
 or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 
