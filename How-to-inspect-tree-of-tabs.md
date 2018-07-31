@@ -21,6 +21,7 @@
 
  1. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. On the top-right corner of the debugger window, there are some buttons, so click the `Select an iframe as the currently targeted document ` button.
+    ![image](https://user-images.githubusercontent.com/70062/43442717-bbeeb2b8-94d9-11e8-96bd-17d001c8387c.png)
  3. Choose `/background/background.html` from the list.
  4. Choose the `Inspector` tab.
 
@@ -45,6 +46,7 @@ Then please post the captured HTML as extra detailed information for an [issue](
 # How to collect debug logs of TST?
 
  1. Go to TST's configurations and turn the checkbox "Development" => "Debug mode" on.
+    ![image](https://user-images.githubusercontent.com/70062/43442649-8ca422fe-94d9-11e8-900e-9f98a112b555.png)
  2. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  3. Choose the "Console" tab.
  4. Click the dustbox icon to clear old logs.
