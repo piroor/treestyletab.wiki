@@ -998,7 +998,7 @@ These type messages won't be delivered to your addon implicitly. You need to lis
 
 ### When a tab is clicked
 
-A message with the type `tab-clicked` will be notified, when any tab is clicked.
+Messages with `tab-mousedown`, `tab-mouseup` and `tab-clicked` types will be notified, when any tab is clicked.
 Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
@@ -1008,6 +1008,8 @@ Here is a list of properties the message object has:
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+ * `closebox`: A boolean, the event happens on the closebox or not.
+ * `soundButton`: A boolean, the event happens on the mute/unmute button or not. (This property is available on TST 2.5.3 or later.)
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the tab) will be canceled.
 For example:
