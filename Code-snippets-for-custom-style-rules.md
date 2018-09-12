@@ -189,7 +189,7 @@ All of the options in this section need the raw count of tabs available. This is
 ```
 
 ### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601)
-> Note: this requires the counting CSS block listed [here](#tab-numberingcounting).
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting).
 
 This displays the number of each visible tab along side each tab.
 
@@ -201,7 +201,7 @@ This displays the number of each visible tab along side each tab.
   font-size: x-small;
   right: 0.2em;
   padding: 0.2em;
-  pointer-events none;
+  pointer-events: none;
   position: absolute;
   bottom: 0.2em;
 }
@@ -226,7 +226,7 @@ Both of the options in this section use the following block of CSS to position s
 ```
 
 #### Total tab count
-> Note: this requires the counting CSS block listed [here](#tab-numberingcounting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
 To show only the total tab count, use this CSS:
 ```css
@@ -236,7 +236,7 @@ To show only the total tab count, use this CSS:
 ```
 
 #### Combined active and total tab count
-> Note: this requires the counting CSS block listed [here](#tab-numberingcounting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
 To show both the active tab and total count, use this CSS:
 ```css
