@@ -315,12 +315,6 @@ Hide and don't take up any space:
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
-#all-tabs { order: 1000; }
-```
-
-or
-
-```css
 .newtab-button-box {
   position: fixed;
   top: 0;
@@ -330,6 +324,7 @@ or
 }
 #tabbar {
   top: 20px !important;
+  bottom: 0 !important;
 }
 .tab.pinned {
   margin-top: 20px;
