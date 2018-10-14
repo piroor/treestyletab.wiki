@@ -46,6 +46,7 @@
   * [Don't display tab title pop-up tooltips when hovering over tab](#dont-display-tab-title-pop-up-tooltips-when-hovering-over-tab)
   * [Auto-show/hide sidebar by mouseover (hover)](#auto-showhide-sidebar-by-mouseover-hover)
   * [Full Auto-show/hide Theme](#full-auto-showhide-theme)
+  * [Auto-hide sidebar when fullscreen #1548](#auto-hide-sidebar-when-fullscreen-1548)
   * [Auto-hide sidebar in windows with only one tab (requires another extension) #1768](#auto-hide-sidebar-in-windows-with-only-one-tab-requires-another-extension-1768)
 * [For userContent.css](#for-usercontentcss)
   * [Change background color of dummy (group) tabs #1494](#change-background-color-of-dummy-group-tabs-1494)
@@ -745,8 +746,8 @@ Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compa
 ```css
 #main-window[inFullscreen] #sidebar-box,
 #main-window[inFullscreen] #sidebar-splitter {
-	display: none !important;
-	width: 0px !important;
+  display: none !important;
+  width: 0px !important;
 }
 ```
 
