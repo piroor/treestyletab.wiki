@@ -174,7 +174,9 @@ checkTSTAvailability.timer = setInterval(checkTSTAvailability, 10000);
 
 ## Extra context menu items on tabs
 
-Due to limitations of WebExtensions APIs, context menu on tabs is not available on custom tab bar in the sidebar panel.
+On Firefox 64 and later, extra commands in the native tab context menu added by other addons are automatically imported to the tab context menu of TST's sidebar. There is [a blog post describing technical details](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-10-14_override-context-on-fx64.htm#topic2018-10-14_override-context-on-fx64).
+
+On Firefox 63 and older, due to limitations of WebExtensions APIs, context menu on tabs is not available on custom tab bar in the sidebar panel.
 (See also [bug 1280347](https://bugzilla.mozilla.org/show_bug.cgi?id=1280347 "1280347 - Add ability to provide custom HTML elements working as alias of existing Firefox UI items, especially tabs"), 
 [bug 1376251](https://bugzilla.mozilla.org/show_bug.cgi?id=1376251 "1376251 - Allow sidebar extensions access to native tab context menu"), and [bug 1396031](https://bugzilla.mozilla.org/show_bug.cgi?id=1396031 "1396031 - Create browser.menus.show(contextType, parameters, contextParameters);").)
 Thus TST 2.0 provides its custom context menu in the sidebar.
