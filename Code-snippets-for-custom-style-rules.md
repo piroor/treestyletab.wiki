@@ -152,7 +152,7 @@ This colors a tab based on its container's color.
 ```css
 .contextual-identity-marker {
   position: absolute !important;
-  pointer-events: none;
+  pointer-events: none;Full Auto-show/hide Theme
   z-index: 0;
   
   bottom: 0 !important;
@@ -736,6 +736,32 @@ And the associated tab theme to put into TST Addon preferences "Extra style rule
 /* Adjust style for tab that is muted. */
 .tab.muted {
     opacity: 0.5;
+}
+
+/* Better alignment of Favicons when collapsed */
+.tab[data-level][data-level="0"] {
+  margin-left: 2% !important;
+}
+.tab[data-level][data-level="1"] {
+  margin-left: 4% !important;
+}
+.tab[data-level][data-level="2"] {
+  margin-left: 6% !important;
+}
+.tab[data-level][data-level="3"] {
+  margin-left: 8% !important;
+}
+.tab[data-level][data-level="4"] {
+  margin-left: 10% !important;
+}
+.tab[data-level][data-level="5"] {
+  margin-left: 12% !important;
+}
+.tab[data-level][data-level="6"] {
+  margin-left: 14% !important;
+}
+.tab[data-level][data-level="6"] {
+  margin-left: 16% !important;
 }
 ```
 
