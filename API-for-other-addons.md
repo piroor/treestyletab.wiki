@@ -245,8 +245,9 @@ var onMenuShown = (aInfo, aTab) => {
     'togglePinned',
     { checked: aTab.pinned }
   ];
-  await browser.menus.update(...params);
-  await browser.runtime.sendMessage(kTST_ID, {
+  browser.menus.update(...params);
+  browser.menus.refresh();
+  browser.runtime.sendMessage(kTST_ID, {
     type: 'fake-contextMenu-update',
     params
   }).catch(error => { /* TST is not available */ });
