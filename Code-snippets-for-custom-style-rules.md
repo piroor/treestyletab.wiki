@@ -675,7 +675,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 }
 ```
 And the associated tab theme to put into TST Addon preferences "Extra style rules for sidebar contents":
-```
+```css
 /* Hide border on tab bar, force its state to 'scroll', adjust margin-left for width of scrollbar. */ 
 #tabbar { border: 0; overflow-y: scroll !important; margin-left: -18px !important; }
 
