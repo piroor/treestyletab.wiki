@@ -955,6 +955,8 @@ Here is a list of properties these type message objects commonly have:
 
 ### When the current tab is closed
 
+**Note: this API is obsolete and unavailable on TST 2.6.9 and later on Firefox 65 and newer versions. Instead you should use [WebExtensions's successor tabs API](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-12-03_successor-tabs-api.htm).**
+
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
 
