@@ -89,7 +89,7 @@ Make the dividing line less (or more) prominent.
   opacity: 0.75;
 }
 
-.tab.discarded .label {
+.tab.discarded .label-content {
   color: red;
 }
 ```
@@ -102,9 +102,9 @@ Only favicon:
 }
 ```
 
-## Show title of unread tabs in italic
+## Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
 ```css
-.tab.unread .label {
+.tab.unread .label-content {
   font-style: italic;
 }
 ```
