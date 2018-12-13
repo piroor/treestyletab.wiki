@@ -635,7 +635,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
   pointer-events: none;
 }
 #main-window:not([tabsintitlebar="true"]) #TabsToolbar {
-    visibility: collapse !important;
+  visibility: collapse !important;
 }
 
 /* Sidebar min and max width removal */
