@@ -862,6 +862,7 @@ Here is a list of properties notified message have:
  * `tab`: [An extended `tabs.Tab`](#data-format) for the tab you rotated the mouse wheel on.
  * `tabs`: A flatten array of [extended `tabs.Tab`](#data-format)s in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
  * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
  * `deltaMode`: An integer, the value of [`WheelEvent#deltaMode`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode).
  * `scrollTop`: An integer, the current scroll position of the tab bar.
@@ -952,6 +953,7 @@ There are two notification message types: `sidebar-show` and `sidebar-hide`.
 Here is a list of properties these type message objects commonly have:
 
  * `window`: An integer, the owner window's ID for the sidebar.
+ * `windowId`: An integer, the owner window's ID for the sidebar. (available on TST 2.6.9 and later)
 
 ### When the current tab is closed
 
@@ -965,6 +967,7 @@ Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
  * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the next sibling or the parent tab) will be canceled.
 For example:
@@ -1008,6 +1011,7 @@ Here is a list of properties the message object has:
 
  * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
  * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
@@ -1041,6 +1045,7 @@ A message with the type `tabbar-clicked` will be notified, when the non-tab area
 Here is a list of properties the message object has:
 
  * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
  * `isMiddleClick`: A boolean indicating if a middle click was performed.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
@@ -1063,6 +1068,7 @@ Following type messages can be delivered to your addon by moving pointer over ta
 Here is a list of properties these type message objects commonly have:
 
  * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
