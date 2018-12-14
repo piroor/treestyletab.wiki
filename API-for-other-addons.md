@@ -24,6 +24,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
+  * [Move tabs to a new window (opening new window from tabs)](#move-tabs-to-a-new-window-opening-new-window-from-tabs)
+  * [Reopen tabs in a container](#reopen-tabs-in-a-container)
   * [Create new group from given tabs](#create-new-group-from-given-tabs)
   * [Close whole tree](#close-whole-tree)
   * [Scroll the tab bar](#scroll-the-tab-bar)
@@ -341,6 +343,7 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target t
  * `previous` / `prev`: the previous tab of the active tab.
  * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
  * `senderTab`: the tab containing the content script which calls the API. (available on TST 2.4.9 and later)
+ * `highlighted` / `multiselected`: multiselected tabs in the last focused window. (available on TST 2.6.9 and later, with Firefox 63 or later)
 
 Note: alias names are available on TST 2.4.4 and later.
 
@@ -465,7 +468,7 @@ Please use `browser.tabs.move()` simply to move tree of tabs.
  * When a parent tab is moved across windows, all descendant tabs are left in the source window.
    In this case, if you hope that a whole tree is moved to different window, then you need to move descendant tabs to the destination window and restructure tree manually.
 
-On TST 2.4.4 and later, there are more special APIs to move tabs on the tree: `move-up` and `move-down`.
+On TST 2.4.4 and later, there are specific APIs to move tabs on the tree: `move-up` and `move-down`.
 These APIs accept an optional parameter `followChildren` (it's `false` by default) so they will help you to move a parent tab without its children, like:
 
 ```javascript
@@ -479,6 +482,21 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
   type:           'move-down',
   tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
+});
+```
+
+On TST 2.6.9 and later, there are more APIs `move-to-start` and `move-to-end`.
+They will help you to simulate "Move Tabs" => "Move to Start" and "Move to End" commands of the tab context menu, safely with tree structure, like:
+
+```javascript
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'move-to-start',
+  tab:  'highlighted', // required, tabs.Tab.id or alias
+});
+
+var success = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'move-to-end',
+  tab:  'highlighted', // required, tabs.Tab.id or alias
 });
 ```
 
@@ -525,6 +543,46 @@ Here is the list of available value for the `as` option:
  * `orphan` (default on TST 2.6.8 or olders): duplicated tab will be placed at the end of the tab bar.
 
 On TST 2.6.9 or later, the default behavior of the `as` option respects TST's configuration for duplicated tabs.
+
+
+### Move tabs to a new window (opening new window from tabs)
+
+This API is available on TST 2.6.9 or later.
+
+`open-in-new-window` type message moves specified tabs to a new window.
+For example:
+
+```javascript
+var windowId = await browser.runtime.sendMessage(kTST_ID, {
+  type: 'open-in-new-window',
+  tab:  'highlighted', // required, tabs.Tab.id or alias
+});
+```
+
+The result is the ID of the newly opened window.
+It will help you to simulate "Move Tabs" => "Move Tabs to New Window" command of the tab context menu, safely with tree structure.
+
+
+### Reopen tabs in a container
+
+This API is available on TST 2.6.9 or later.
+
+`reopen-in-container` type message reopens specified tabs with the container.
+For example:
+
+```javascript
+var reopenedTabs = await browser.runtime.sendMessage(kTST_ID, {
+  type:        'reopen-in-container',
+  tab:         'highlighted', // required, tabs.Tab.id or alias
+  containerId: 'firefox-container-1' // optional, 'firefox-default' by default
+});
+```
+
+The parameter `containerId` is a valid ID of a contextual identity, appearing as `tabs.Tab.cookieStoreId`.
+
+The result is the new tabs reopened in the container.
+It will help you to simulate "Reopen in Container" command of the tab context menu, safely with tree structure.
+
 
 ### Create new group from given tabs
 
