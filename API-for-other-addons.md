@@ -522,8 +522,9 @@ Here is the list of available value for the `as` option:
  * `sibling`: duplicated tab will be placed just next to the source tab.
  * `nextSibling`: duplicated tab will be placed as the next sibling of the source tab.
  * `child`: duplicated tab will be placed as a child of the source tab.
- * `orphan` (default): duplicated tab will be placed at the end of the tab bar.
+ * `orphan` (default on TST 2.6.8 or olders): duplicated tab will be placed at the end of the tab bar.
 
+On TST 2.6.9 or later, the default behavior of the `as` option respects TST's configuration for duplicated tabs.
 
 ### Create new group from given tabs
 
