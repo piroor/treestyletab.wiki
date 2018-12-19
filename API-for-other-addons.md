@@ -42,6 +42,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 * [APIs to set custom state for tabs](#apis-to-set-custom-state-for-tabs)
   * [Add state(s)](#add-states)
   * [Remove state(s)](#remove-states)
+  * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [Notification messages from TST](#notification-messages-from-tst)
   * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
   * [When the TST sidebar is shown/hidden](#when-the-tst-sidebar-is-shownhidden)
@@ -989,6 +990,21 @@ browser.runtime.sendMessage(kTST_ID, {
   state: ['selected', 'custom-status']
 });
 ```
+
+### Suppress the "Are you sure you want to continue?" for closing multiple tabs
+
+This API is available on TST 2.7.3 or later.
+
+TST shows a confirmation dialog when you close multiple tabs at a time by default. If your addon already provides similar dialog and you want to suppress TST's dialog, you can do that by a `grant-to-remove-tabs` type message like:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, {
+  type:  'grant-to-remove-tabs',
+  tabs:  [1, 2, 3] // required, an array of tabs.Tab.id or alias
+});
+```
+
+After that TST won't show the confirmation dialog for specified tabs.
 
 ## Notification messages from TST
 
