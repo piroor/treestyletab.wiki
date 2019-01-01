@@ -195,7 +195,7 @@ All of the options in this section need the raw count of tabs available. This is
 This displays the number of each visible tab along side each tab.
 
 ```css
-.tab .active-marker::before {
+.tab .active-marker::after {
   background: Highlight;
   color: HighlightText;
   content: counter(vtabs);
