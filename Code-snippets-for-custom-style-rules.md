@@ -10,6 +10,7 @@
   * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601](#numbering-of-tabs-1601)
+      * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
     * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
       * [Total tab count](#total-tab-count)
       * [Combined active and total tab count](#combined-active-and-total-tab-count)
@@ -205,6 +206,20 @@ This displays the number of each visible tab along side each tab.
   pointer-events: none;
   position: absolute;
   bottom: 0.2em;
+}
+```
+
+#### Tab numbering on hovered tabs
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601).
+
+To show tab numbering only on hovered tabs, use this CSS:
+```css
+.tab .active-marker::after {
+  opacity: 0;
+  transition: 0.2s;
+}
+.tab:hover .active-marker::after {
+  opacity: 1;
 }
 ```
 
