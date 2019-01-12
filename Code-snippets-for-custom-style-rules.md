@@ -196,7 +196,7 @@ All of the options in this section need the raw count of tabs available. This is
 This displays the number of each visible tab along side each tab.
 
 ```css
-.tab .extra-items-container::after {
+.tab .burster::after {
   background: Highlight;
   color: HighlightText;
   content: counter(vtabs);
@@ -214,11 +214,11 @@ This displays the number of each visible tab along side each tab.
 
 To show tab numbering only on hovered tabs, use this CSS:
 ```css
-.tab .extra-items-container::after {
+.tab .burster::after {
   opacity: 0;
   transition: 0.2s;
 }
-.tab:hover .extra-items-container::after {
+.tab:hover .burster::after {
   opacity: 1;
 }
 ```
