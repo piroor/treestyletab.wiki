@@ -6,6 +6,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 * [Register and unregister your addon to TST](#register-and-unregister-your-addon-to-tst)
   * [Register and unregister](#register-and-unregister)
   * [Uninit special features for TST when TST is going to be disabled](#uninit-special-features-for-tst-when-tst-is-going-to-be-disabled)
+    * [wait-for-shutdown type message](#wait-for-shutdown-type-message)
+    * [ping type message](#ping-type-message)
 * [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
   * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
   * [Update existing item](#update-existing-item)
@@ -153,11 +155,53 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 
 ### Uninit special features for TST when TST is going to be disabled
 
-This API is available on TST 2.0.3 or later.
-
 By limitations of WebExtensions APIs, TST cannot send something messages like "shutdown" to listeners when it is going to be disabled (and uninstalled). If your addon provides something special feature for TST, it won't work after TST is disabled dynamically. Thus you'll need something way to know that TST is still alive or not.
 
-`ping` is available for this purpose. If you send a message with the type `ping`, TST simply returns `true` as the result. On the other hand, if TST is not available, `browser.runtime.sendMessage()` will report an error. By these difference you can know TST's living status. For example:
+There are two APIs available for such a case:
+
+ * `wait-for-shutdown` type message
+ * `ping` type message
+
+#### `wait-for-shutdown` type message
+
+This is available on TST 2.7.17 or later.
+
+If you send a message with the type `wait-for-shutdown`, TST simply returns a promised value it will be resolved after TST is disabled. However, please note that *the promise is never been resolved*. The promise will be *rejected* when TST becomes disabled or uninstalled. So you can do uninitialize your addon when the promise is rejected. For example:
+
+```javascript
+browser.runtime.sendMessage(kTST_ID, { type: 'wait-for-shutdown' })
+  .finally(uninitFeaturesForTST);
+```
+
+More rich example:
+
+```javascript
+async function waitForTSTShutdown() {
+  try {
+    // This message should always throw an error:
+    await browser.runtime.sendMessage(kTST_ID, { type: 'wait-for-shutdown' });
+    return false;
+  } catch (error) {
+    // Extension was disabled before message was sent:
+    if (error.message.startsWith("Could not establish connection. Receiving end does not exist."))
+      throw error;
+    // Extension was disabled while we waited:
+    if (error.message.startsWith("Message manager disconnected"))
+      throw error;
+  }
+  // Error probably thrown by the tracked extension's event listener:
+  return;
+}
+waitForTSTShutdown().then(uninitFeaturesForTST);
+```
+
+You'll see the reason why the API has such an odd style at [the issue 2128](https://github.com/piroor/treestyletab/issues/2128).
+
+#### `ping` type message
+
+This is available on TST 2.0.3 or later.
+
+If you send a message with the type `ping`, TST simply returns `true` as the result. On the other hand, if TST is not available, `browser.runtime.sendMessage()` will report an error. By these difference you can know TST's living status. For example:
 
 ```javascript
 function checkTSTAvailability() {
