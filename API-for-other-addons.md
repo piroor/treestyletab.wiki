@@ -180,17 +180,20 @@ async function waitForTSTShutdown() {
   try {
     // This message should always throw an error:
     await browser.runtime.sendMessage(kTST_ID, { type: 'wait-for-shutdown' });
+
+    // Will happen if message is not supported (TST 2.7.16 and earlier):
     return false;
   } catch (error) {
     // Extension was disabled before message was sent:
     if (error.message.startsWith("Could not establish connection. Receiving end does not exist."))
-      throw error;
+      return true;
     // Extension was disabled while we waited:
     if (error.message.startsWith("Message manager disconnected"))
-      throw error;
+      return true;
+
+    // Probably an internal Tree Style Tab error:
+    throw error;
   }
-  // Error probably thrown by the tracked extension's event listener:
-  return;
 }
 waitForTSTShutdown().then(uninitFeaturesForTST);
 ```
