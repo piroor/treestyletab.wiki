@@ -71,7 +71,7 @@ For example:
 const TST_ID = 'treestyletab@piro.sakura.ne.jp';
 let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'register-self',
-  name: 'My Addon',1
+  name: 'My Addon',
   icons: browser.runtime.getManifest().icons,
   listeningTypes: ['tab-mousedown', 'tab-mouseup']
 });
