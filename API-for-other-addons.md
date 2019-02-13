@@ -68,8 +68,8 @@ Any API message for TST is an object with a string property named `type`, which 
 For example:
 
 ```javascript
-const kTST_ID = 'treestyletab@piro.sakura.ne.jp';
-var success = await browser.runtime.sendMessage(kTST_ID, {
+const TST_ID = 'treestyletab@piro.sakura.ne.jp';
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'register-self',
   name: 'My Addon',1
   icons: browser.runtime.getManifest().icons,
@@ -90,7 +90,7 @@ Send a message with the type `register-self` to TST, like:
 ```javascript
 async function registerToTST() {
   try {
-  var success = await browser.runtime.sendMessage(kTST_ID, {
+  let success = await browser.runtime.sendMessage(TST_ID, {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
@@ -123,10 +123,10 @@ TST caches IDs of known registered addons and sends a message `ready` to them wh
 For secondary and after startup cases, you should listen the message to re-register your addon safely, like:
 
 ```javascript
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'ready':
           registerToTST(); // passive registration for secondary (or after) startup
@@ -148,7 +148,7 @@ The `icons` parameter works only on Tree Style Tab 2.4.18 or later.
 To unlisten events, you need to send `unregister-self` message from your addon:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'unregister-self'
 });
 ```
@@ -169,7 +169,7 @@ This is available on TST 2.7.17 or later.
 If you send a message with the type `wait-for-shutdown`, TST simply returns a promised value it will be resolved after TST is disabled. However, please note that *the promise is never been resolved*. The promise will be *rejected* when TST becomes disabled or uninstalled. So you can do uninitialize your addon when the promise is rejected. For example:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, { type: 'wait-for-shutdown' })
+browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' })
   .finally(uninitFeaturesForTST);
 ```
 
@@ -179,7 +179,7 @@ More rich example:
 async function waitForTSTShutdown() {
   try {
     // This message should always throw an error:
-    await browser.runtime.sendMessage(kTST_ID, { type: 'wait-for-shutdown' });
+    await browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' });
 
     // Will happen if message is not supported (TST 2.7.16 and earlier):
     return false;
@@ -209,7 +209,7 @@ If you send a message with the type `ping`, TST simply returns `true` as the res
 ```javascript
 function checkTSTAvailability() {
   try {
-    await browser.runtime.sendMessage(kTST_ID, {
+    await browser.runtime.sendMessage(TST_ID, {
       type: 'ping'
     });
   }
@@ -249,7 +249,7 @@ let params = {
   contexts: ['page', 'tab']
 };
 await browser.menus.create(params);
-await browser.runtime.sendMessage(kTST_ID, {
+await browser.runtime.sendMessage(TST_ID, {
   type: 'fake-contextMenu-create',
   params
 }).catch(error => { /* TST is not available */ });
@@ -281,7 +281,7 @@ let params = [
   { title: "Updated Title" }
 ];
 await browser.menus.update(...params);
-await browser.runtime.sendMessage(kTST_ID, {
+await browser.runtime.sendMessage(TST_ID, {
   type: 'fake-contextMenu-update',
   params
 }).catch(error => { /* TST is not available */ });
@@ -290,26 +290,26 @@ await browser.runtime.sendMessage(kTST_ID, {
 On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message. Here is an example:
 
 ```javascript
-var onMenuShown = (aInfo, aTab) => {
+let onMenuShown = (info, tab) => {
   let params = [
     'togglePinned',
-    { checked: aTab.pinned }
+    { checked: tab.pinned }
   ];
   browser.menus.update(...params);
   browser.menus.refresh();
-  browser.runtime.sendMessage(kTST_ID, {
+  browser.runtime.sendMessage(TST_ID, {
     type: 'fake-contextMenu-update',
     params
   }).catch(error => { /* TST is not available */ });
 };
 browser.menus.onShown.addListener(onMenuShown );
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'fake-contextMenu-shown':
-          onMenuShown(aMessage.info, aMessage.tab);
+          onMenuShown(message.info, message.tab);
           break;
         ...
       }
@@ -328,7 +328,7 @@ For example:
 ```javascript
 let params = 'command-for-inactive-tab';
 await browser.menus.update(params);
-await browser.runtime.sendMessage(kTST_ID, {
+await browser.runtime.sendMessage(TST_ID, {
   type: 'fake-contextMenu-remove',
   params
 }).catch(error => { /* TST is not available */ });
@@ -342,7 +342,7 @@ For example:
 
 ```javascript
 await browser.menus.removeAll();
-await browser.runtime.sendMessage(kTST_ID, {
+await browser.runtime.sendMessage(TST_ID, {
   type: 'fake-contextMenu-remove-all'
 }).catch(error => { /* TST is not available */ });
 ```
@@ -354,21 +354,21 @@ The message has two properties `info` (same to the first argument `info` given t
 For example:
 
 ```javascript
-var onMenuItemClick = (aInfo, aTab) => {
-  switch (aInfo.menuItemId) {
+let onMenuItemClick = (info, tab) => {
+  switch (info.menuItemId) {
     case 'my-command':
       // do something;
       break;
   }
 };
 browser.menus.onClicked.addListener(onMenuItemClick);
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'fake-contextMenu-click':
-          onMenuItemClick(aMessage.info, aMessage.tab);
+          onMenuItemClick(message.info, message.tab);
           break;
         ...
       }
@@ -400,7 +400,7 @@ Note: alias names are available on TST 2.4.4 and later.
 To open new child tab from any existing tab, you just need to specify `openerTabId` option (available at Firefox 57 and later) for `browser.tabs.create()`. For example:
 
 ```javascript
-var [activeTab, ] = await browser.tabs.query({
+let [activeTab, ] = await browser.tabs.query({
   active: true,
   currentWindow: true
 });
@@ -418,7 +418,7 @@ This API is available on TST 2.4.4 or later.
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:           'indent', // or 'demote'
   tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
@@ -436,7 +436,7 @@ This API is available on TST 2.4.4 or later.
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:           'outdent', // or 'promote'
   tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
@@ -452,7 +452,7 @@ Otherwise descendants are detached from the specified tab and only the tab is ou
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:         'attach',
   parent:       6, // required, tabs.Tab.id or alias
   child:        9, // required, tabs.Tab.id or alias
@@ -472,7 +472,7 @@ Otherwise the attached tab will be placed at top or bottom of existing children.
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'detach',
   tab:  9 // required, tabs.Tab.id or alias
 });
@@ -486,7 +486,7 @@ In other words, if you detach a child tab from a tree, you must move detached ta
 `collapse-tree` message collapses an existing tree.
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'collapse-tree',
   tab:  2 // required, tabs.Tab.id or alias
 });
@@ -499,7 +499,7 @@ It always succeeds if the tab has no child or it is already collapsed.
 `expand-tree` message expands an existing tree.
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'expand-tree',
   tab:  2 // required, tabs.Tab.id or alias
 });
@@ -520,13 +520,13 @@ On TST 2.4.4 and later, there are specific APIs to move tabs on the tree: `move-
 These APIs accept an optional parameter `followChildren` (it's `false` by default) so they will help you to move a parent tab without its children, like:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:           'move-up',
   tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
 });
 
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:           'move-down',
   tab:            'current', // required, tabs.Tab.id or alias
   followChildren: false // optional, boolean (default=false)
@@ -537,12 +537,12 @@ On TST 2.6.9 and later, there are more APIs `move-to-start` and `move-to-end`.
 They will help you to simulate "Move Tabs" => "Move to Start" and "Move to End" commands of the tab context menu, safely with tree structure, like:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'move-to-start',
   tab:  'highlighted', // required, tabs.Tab.id or alias
 });
 
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'move-to-end',
   tab:  'highlighted', // required, tabs.Tab.id or alias
 });
@@ -556,7 +556,7 @@ This API is available on TST 2.4.4 or later.
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type:     'focus',
   tab:      'nextSibling', // required, tabs.Tab.id or alias
   silently: false // optional, boolean (default=false)
@@ -576,7 +576,7 @@ This API is available on TST 2.4.4 or later.
 For example:
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'duplicate',
   tab:  'current', // required, tabs.Tab.id or alias
   as:   'child' // optional, string
@@ -601,7 +601,7 @@ This API is available on TST 2.6.9 or later.
 For example:
 
 ```javascript
-var windowId = await browser.runtime.sendMessage(kTST_ID, {
+let windowId = await browser.runtime.sendMessage(TST_ID, {
   type: 'open-in-new-window',
   tab:  'highlighted', // required, tabs.Tab.id or alias
 });
@@ -619,7 +619,7 @@ This API is available on TST 2.6.9 or later.
 For example:
 
 ```javascript
-var reopenedTabs = await browser.runtime.sendMessage(kTST_ID, {
+let reopenedTabs = await browser.runtime.sendMessage(TST_ID, {
   type:        'reopen-in-container',
   tab:         'highlighted', // required, tabs.Tab.id or alias
   containerId: 'firefox-container-1' // optional, 'firefox-default' by default
@@ -641,7 +641,7 @@ Tabs will be grouped under a dummy parent tab.
 For example:
 
 ```javascript
-var parentTab = await browser.runtime.sendMessage(kTST_ID, {
+let parentTab = await browser.runtime.sendMessage(TST_ID, {
   type: 'group-tabs',
   tabs: [1, 2, 3] // required, array of tabs.Tab.id or alias
 });
@@ -663,7 +663,7 @@ This API is available on TST 2.0.2 or later.
 `scroll` message scrolls the tab bar.
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'scroll',
   ...
 });
@@ -675,7 +675,7 @@ There are three forms of its usage:
    In this form, you must specify an ID of a tab, like:
    
    ```javascript
-   var success = await browser.runtime.sendMessage(kTST_ID, {
+   let success = await browser.runtime.sendMessage(TST_ID, {
      type: 'scroll',
      tab:  2 // integer, an ID of a tab
    });
@@ -686,7 +686,7 @@ There are three forms of its usage:
    In this form, you must specify an ID of a window and absolute position, like:
    
    ```javascript
-   var success = await browser.runtime.sendMessage(kTST_ID, {
+   let success = await browser.runtime.sendMessage(TST_ID, {
      type:     'scroll',
      window:   3,  // integer, an ID of a window
      position: 250 // integer, an absolute scroll position in pixels
@@ -696,7 +696,7 @@ There are three forms of its usage:
    In this form, you must specify an ID of a window and delta, like:
    
    ```javascript
-   var success = await browser.runtime.sendMessage(kTST_ID, {
+   let success = await browser.runtime.sendMessage(TST_ID, {
      type:   'scroll',
      window: 3,  // integer, an ID of a window
      delta:  -20 // integer, a relative scroll in pixels
@@ -788,7 +788,7 @@ You should give the ID of a tab via the `tab` parameter, to get tree information
 For example:
 
 ```javascript
-var tab = await browser.runtime.sendMessage(kTST_ID, {
+let tab = await browser.runtime.sendMessage(TST_ID, {
   type: 'get-tree',
   tab:  2
 });
@@ -820,7 +820,7 @@ You should give an array of IDs of tabs via the `tabs` parameter, to get tree in
 For example:
 
 ```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
+let tabs = await browser.runtime.sendMessage(TST_ID, {
   type: 'get-tree',
   tabs:  [1, 2]
 });
@@ -842,7 +842,7 @@ You should give an window ID via the `window` parameter, to get clear tree infor
 For example:
 
 ```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
+let tabs = await browser.runtime.sendMessage(TST_ID, {
   type:   'get-tree',
   window: 1
 });
@@ -875,7 +875,7 @@ You should give a string `*` via `tab` or `tabs` parameter, to get tree informat
 For example:
 
 ```javascript
-var tabs = await browser.runtime.sendMessage(kTST_ID, {
+let tabs = await browser.runtime.sendMessage(TST_ID, {
   type:   'get-tree',
   window: 1,
   tabs:   '*'
@@ -924,7 +924,7 @@ This API is available on TST 2.0.2 or later.
 `scroll-lock` message disables the default scrolling behavior.
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'scroll-lock'
 });
 ```
@@ -932,7 +932,7 @@ var success = await browser.runtime.sendMessage(kTST_ID, {
 On the other hand, `scroll-unlock` message enables the default scrolling behavior again.
 
 ```javascript
-var success = await browser.runtime.sendMessage(kTST_ID, {
+let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'scroll-unlock'
 });
 ```
@@ -947,14 +947,14 @@ This API is available on TST 2.0.2 or later.
 While your addon locks the scrolling, TST notifies `scroll` message to your addon.
 
 ```javascript
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'scrolled':
           // do something here. for example:
-          let tab = getNextFocusedTab(aMessage.tabs);
+          let tab = getNextFocusedTab(message.tabs);
           browser.tabs.update(tab.id, { active: true });
           return Promise.resolve(true); // you must return any non-undefined value.
         ...
@@ -999,7 +999,7 @@ Note that all built-in states and custom states are mixed into the same namespac
 A message with the type `add-tab-state` adds given states to specified tabs as their classes. For example:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, {
+browser.runtime.sendMessage(TST_ID, {
   type:  'add-tab-state',
   tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
   state: 'selected' // required, a state string or an array of state strings
@@ -1009,7 +1009,7 @@ browser.runtime.sendMessage(kTST_ID, {
 You can specify multiple states at a time:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, {
+browser.runtime.sendMessage(TST_ID, {
   type:  'add-tab-state',
   tabs:  [1, 2, 3],
   state: ['selected', 'custom-status']
@@ -1021,7 +1021,7 @@ browser.runtime.sendMessage(kTST_ID, {
 A message with the type `remove-tab-state` removes given states from specified tabs. For example:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, {
+browser.runtime.sendMessage(TST_ID, {
   type:  'remove-tab-state',
   tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
   state: 'selected' // required, a state string or an array of state strings
@@ -1031,7 +1031,7 @@ browser.runtime.sendMessage(kTST_ID, {
 You can specify multiple states at a time:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, {
+browser.runtime.sendMessage(TST_ID, {
   type:  'remove-tab-state',
   tabs:  [1, 2, 3],
   state: ['selected', 'custom-status']
@@ -1080,10 +1080,10 @@ If any addon responds to the message with a boolean value `true`, TST's default 
 For example:
 
 ```javascript
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'try-move-focus-from-closing-current-tab':
           let focusChanged = ...; // you'll do something here
@@ -1133,10 +1133,10 @@ If any addon responds to the message with a boolean value `true`, TST's default 
 For example:
 
 ```javascript
-browser.runtime.onMessageExternal.addListener((aMessage, aSender) => {
-  switch (aSender.id) {
-    case kTST_ID:
-      switch (aMessage.type) {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
         ...
         case 'tab-clicked':
           let focusChanged = ...; // you'll do something here
@@ -1194,7 +1194,7 @@ This API is available on TST 2.7.3 or later.
 TST shows a confirmation dialog when you close multiple tabs at a time by default. If your addon already provides similar dialog and you want to suppress TST's dialog, you can do that by a `grant-to-remove-tabs` type message like:
 
 ```javascript
-browser.runtime.sendMessage(kTST_ID, {
+browser.runtime.sendMessage(TST_ID, {
   type:  'grant-to-remove-tabs',
   tabs:  [1, 2, 3] // required, an array of tabs.Tab.id or alias
 });
