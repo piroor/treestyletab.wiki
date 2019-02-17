@@ -562,10 +562,10 @@ Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's
 
 (And please remember that @piroor the original author of TST does not using any customization described in this section, to avoid such risk.)
 
-## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349)
+## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349), [#1672](https://github.com/piroor/treestyletab/issues/1672#issuecomment-350940946), [#2147](https://github.com/piroor/treestyletab/issues/2147)
 
 ```css
-#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar {
+#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar > .toolbar-items {
   opacity: 0;
   pointer-events: none;
 }
@@ -573,6 +573,8 @@ Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's
     visibility: collapse !important;
 }
 ```
+You can view your tabs again without changing userChrome.css by enabling the "Drag Space" option in the Customize settings.
+
 If you don't have title bar on mac OS you will also need to choose _Customize_ from hamburger menu and insert _Flexible Space_  in the top left corner so that  close, minimize, etc. dot controls do not overlap other Firefox controls.
 
 ### Show title of current tab at the top of the window instead
