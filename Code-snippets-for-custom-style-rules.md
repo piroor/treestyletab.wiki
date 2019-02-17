@@ -37,7 +37,7 @@
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
 * [For userChrome.css](#for-userchromecss)
-  * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349)
+  * [Hide horizontal tabs at the top of the window #1349](#hide-horizontal-tabs-at-the-top-of-the-window-1349-1672-2147)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
   * [Hide the "Tree Style Tab" header at the top of the sidebar](#hide-the-tree-style-tab-header-at-the-top-of-the-sidebar)
     * [For only Tree Style Tab sidebar #1397](#for-only-tree-style-tab-sidebar-1397)
