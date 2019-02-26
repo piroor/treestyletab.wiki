@@ -801,7 +801,7 @@ Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compa
 It is possible to only apply some code when a certain [title preface](https://developer.mozilla.org/Add-ons/WebExtensions/API/windows/update) is set by a WebExtension. The title preface can be set to a windows' tab count with an extension like [Tab Count in Window Title](https://addons.mozilla.org/firefox/addon/tab-count-in-window-title) and when that extension is installed the following code will hide the sidebar for windows with one tab:
 
 ```css
-#main-window[titlepreface="[1] "] #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
+#main-window[titlepreface^="[1] "] #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   visibility: collapse !important;
 }
 ```
