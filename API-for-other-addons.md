@@ -533,6 +533,27 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
+On TST 2.8.0 and later, there are more variations: `move-before` and `move-after`.
+These APIs similar to `move-up` and `move-down`, except they require one more parameter `referenceTabId` to specify the "reference tab". They will help you to move multiple tabs safely, for example:
+
+```javascript
+// move the current tab before (above) the tab 4
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type:           'move-before',
+  tab:            'current', // required, tabs.Tab.id or alias
+  referenceTabId: 4, // required, tabs.Tab.id
+  followChildren: false // optional, boolean (default=false)
+});
+
+// move the current tab after (below) the tab 8
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type:           'move-after',
+  tab:            'current', // required, tabs.Tab.id or alias
+  referenceTabId: 8, // required, tabs.Tab.id
+  followChildren: false // optional, boolean (default=false)
+});
+```
+
 On TST 2.6.9 and later, there are more APIs `move-to-start` and `move-to-end`.
 They will help you to simulate "Move Tabs" => "Move to Start" and "Move to End" commands of the tab context menu, safely with tree structure, like:
 
