@@ -647,12 +647,12 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 ## Full Auto-show/hide Theme
 ```css
 /* Hide main tabs toolbar */
-#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar {
-  opacity: 0;
-  pointer-events: none;
+#main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar > .toolbar-items {
+    opacity: 0;
+    pointer-events: none;
 }
 #main-window:not([tabsintitlebar="true"]) #TabsToolbar {
-  visibility: collapse !important;
+    visibility: collapse !important;
 }
 
 /* Sidebar min and max width removal */
