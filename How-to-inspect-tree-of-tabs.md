@@ -24,7 +24,8 @@
  2. On the top-right corner of the debugger window, there are some buttons, so click the `Select an iframe as the currently targeted document ` button.
     ![image](https://user-images.githubusercontent.com/70062/43442717-bbeeb2b8-94d9-11e8-96bd-17d001c8387c.png)
  3. Choose `/background/background.html` from the list.
- 4. Choose the `Inspector` tab.
+
+If you see any fatal problem around TST's startup process (in such cases the sidebar may show only a throbber and get stuck), run `gMetricsData.toString()` in the `Console` tab of the debugger. It reports detailed report of the startup process, and the report may help debugging.
 
 # How to inspect the sidebar?
 
@@ -34,6 +35,8 @@
     * If you are opening multiple browser windows with their sidebar, you'll see multiple entries in the list.
     * `/sidebar/sidebar.html` items are sorted by the order they are initialized. If you hope to inspect the sidebar in the first browser window, you should choose first `/sidebar/sidebar.html` item in the list.
  4. Choose the `Inspector` tab.
+
+If you see any fatal problem around TST's startup process (in such cases the sidebar may show only a throbber and get stuck), run `gMetricsData.toString()` in the `Console` tab of the debugger. It reports detailed report of the startup process, and the report may help debugging.
 
 # How to capture tabs?
 
@@ -55,7 +58,7 @@ Then please post the captured HTML as extra detailed information for an [issue](
 
 On TST 2.4.22 or later, you can collect recent 1000 logs after things happened. It will help us to collect logs appearing only on the startup process of the browser itself. In the remote debugger's console, please run: `log.logs.join('\n')`
 
-# How to collect performance profile?
+# How to collect a performance profile?
 
  1. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. Choose the "Performance" tab. If there is no such tab, you'll activate the panel by these steps: click the three dots at the top-right edge of the debugger, choose "Settings", and activate "Performance" listed in the "Default Developer Tools".
