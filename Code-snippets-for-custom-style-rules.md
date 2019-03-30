@@ -577,6 +577,16 @@ You can view your tabs again without changing userChrome.css by enabling the "Dr
 
 If you don't have title bar on mac OS you will also need to choose _Customize_ from hamburger menu and insert _Flexible Space_  in the top left corner so that  close, minimize, etc. dot controls do not overlap other Firefox controls.
 
+### slightly better/worse option for hiding tabs, depending on what you want.
+If you place buttons in the tab bar, before you execute this code, the bar and buttons remain, but the tabs vanish.
+
+```
+/* Hide horizontal tabs at the top of the window */
+#tabbrowser-tabs {
+  visibility: collapse !important;
+}
+```
+
 ### Show title of current tab at the top of the window instead
 
 In about:config, set ``browser.tabs.drawInTitlebar`` to ``false``.
