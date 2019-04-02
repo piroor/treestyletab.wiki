@@ -6,6 +6,7 @@ Welcome to the treestyletab wiki!
    * [[TST 0.19.xからTST 2.xへのセッション情報の移行手順]] - Japanese translation
  * [[How to inspect tree of tabs]]
  * [[How to run Firefox with a clean profile]]
+ * [[Module Design]]
 
 Obsolete documents for version 0.19.x and older
 
