@@ -5,3 +5,15 @@
 3. At the linked location field, add parameters `-no-remote -profile "(path to a blank folder)"`. For example, it will be `"C:\Program Files\Mozilla Firefox\firefox.exe" -no-remote -profile "%temp%\fxprofile"`
    - The parameter `-profile` allows you to specify the location of the profile to be used. Even if there is no such folder, Firefox automatically creates it.
    - The parameter `-no-remote` allows you to start the Firefox separately from the running Firefox with your default profile.
+
+# On Linux
+
+1. Open a terminal window.
+2. Create a blank directory, like: `mkdir -p /tmp/fxprofile`
+3. Run Firefox with options `-no-remote -profile "(path to a blank folder)"`. For example, the command line will be `firefox -no-remote -profile /tmp/fxprofile`.
+
+# On macOS
+
+1. Open a terminal window.
+2. Create a blank directory, like: `mkdir -p /tmp/fxprofile`
+3. Run Firefox with options `-no-remote -profile "(path to a blank folder)"`. For example, the command line will be `/Applications/Firefox.app/Contents/MacOS/firefox -no-remote -profile /tmp/fxprofile`.
