@@ -529,12 +529,20 @@ To remove the setting from Firefox, use:
 TST 3.0.5 and later
 
 ```css
+/* please update sizes for your environment. */
+:root {
+  --scrollbar-size: 16px;
+}
+:root.narrow-scrollbar {
+  --scrollbar-size: 8px;
+}
+
 :root.left-scrollbar #tabbar.overflow {
-  margin-left: -16px;
+  margin-left: calc(0px - var(--scrollbar-size));
   transition: margin-left ease 0.25s 0.4s;
 }
 :root.right-scrollbar #tabbar.overflow {
-  margin-right: -16px;
+  margin-right: calc(0px - var(--scrollbar-size));
   transition: margin-right ease 0.25s 0.4s;
 }
 
@@ -543,13 +551,6 @@ TST 3.0.5 and later
 }
 :root.right-scrollbar #tabbar.overflow:hover {
   margin-right: 0;
-}
-
-:root.left-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
-  margin-left: -8px;
-}
-:root.right-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
-  margin-right: -8px;
 }
 ```
 
