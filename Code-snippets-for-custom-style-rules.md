@@ -526,6 +526,35 @@ To remove the setting from Firefox, use:
 
 ### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
 
+TST 3.0.5 and later
+
+```css
+:root.left-scrollbar #tabbar.overflow {
+  margin-left: -16px;
+  transition: margin-left ease 0.25s 0.4s;
+}
+:root.right-scrollbar #tabbar.overflow {
+  margin-right: -16px;
+  transition: margin-right ease 0.25s 0.4s;
+}
+
+:root.left-scrollbar #tabbar.overflow:hover {
+  margin-left: 0;
+}
+:root.right-scrollbar #tabbar.overflow:hover {
+  margin-right: 0;
+}
+
+:root.left-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-left: -8px;
+}
+:root.right-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-right: -8px;
+}
+```
+
+TST 3.0.4 and older
+
 ```css
 :root.left-scrollbar #tabbar.overflow {
   margin-left: calc(0px - var(--scrollbar-size));
