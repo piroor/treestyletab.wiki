@@ -42,10 +42,11 @@ If you see any fatal problem around TST's startup process (in such cases the sid
 
 If you see odd behavior around tabs (broken order, invisible tabs, etc.) captured tabs will help debugging. You can capture tabs as HTML by these steps:
 
- 1. [Start remote debugger for TST](#how-to-start-debugger-for-tree-style-tab) and start inspector for the window you want to capture.
+ 1. [Start remote debugger for TST](#how-to-start-debugger-for-tree-style-tab) and choose the sidebar you want to inspect.
  2. Right-click on the node `<div id="tabbar" ...>` (sidebar) or `<div id="all-tabs">` (background page) in the tree, and choose `Copy` => `Outer HTML`.
+ 3. Switch to the `Console` tab and run `JSON.stringify(Array.from(TabsStore.windows.values(), window => { return { id: window.id, tabs: window.export(true).map(tab => Object.assign({}, tab, { favIconUrl: null })) }; }))`.
 
-Then please post the captured HTML as extra detailed information for an [issue](https://github.com/piroor/treestyletab/issues). If there are some sensitive information, instead please e-mail it to `piro.outsider.reflex@gmail.com`.
+Then please post the captured HTML (at the step 2) and JSON (at the step 3) as extra detailed information for an [issue](https://github.com/piroor/treestyletab/issues). If there are some sensitive information, instead please e-mail it to `piro.outsider.reflex@gmail.com`.
 
 # How to collect debug logs of TST?
 
