@@ -9,7 +9,7 @@
   * [Hovered tab](#hovered-tab)
   * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
   * [Tab numbering and counting](#tab-numbering-and-counting)
-    * [Numbering of tabs #1601](#numbering-of-tabs-1601)
+    * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
     * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
       * [Total tab count](#total-tab-count)
@@ -190,13 +190,13 @@ All of the options in this section need the raw count of tabs available. This is
 }
 ```
 
-### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601)
+### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601), [#2220](https://github.com/piroor/treestyletab/issues/2220)
 > Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting).
 
 This displays the number of each visible tab along side each tab.
 
 ```css
-.tab .burster::after {
+.tab::after {
   background: Highlight;
   color: HighlightText;
   content: counter(vtabs);
@@ -206,19 +206,21 @@ This displays the number of each visible tab along side each tab.
   pointer-events: none;
   position: absolute;
   bottom: 0.2em;
+
+  z-index: 100;
 }
 ```
 
 #### Tab numbering on hovered tabs
-> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601).
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601-2220).
 
 To show tab numbering only on hovered tabs, use this CSS:
 ```css
-.tab .burster::after {
+.tab::after {
   opacity: 0;
   transition: 0.2s;
 }
-.tab:hover .burster::after {
+.tab:hover::after {
   opacity: 1;
 }
 ```
