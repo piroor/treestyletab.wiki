@@ -210,7 +210,7 @@ This displays the number of each visible tab along side each tab.
   position: absolute;
   bottom: 0.2em;
 
-  z-index: 100;
+  z-index: 1000;
 }
 ```
 
