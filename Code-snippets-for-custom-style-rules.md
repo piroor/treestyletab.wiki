@@ -63,6 +63,8 @@ TST's options page has a text field "Extra style rules for sidebar contents" to 
 
 ## Disable all animation
 
+The "Disable animation effect" option just controls animation of opening/closing/collapsing/expanding tabs. You need to custom css to deactivate other all animations as:
+
 ```css
 @keyframes throbber {}
 @keyframes tab-burst-animation {}
