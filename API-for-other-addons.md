@@ -775,27 +775,22 @@ For example:
 
 ```javascript
 { id: 2,
-  title: "Tab B",
-  url: "...",
   ...
   states: [],
   indent: 0,
   children: [
     { id: 3,
-      title: "Tab B-a",
       ...
       states: [],
       indent: 1,
       children: [],
       ancestorTabIds: [2] },
     { id: 4,
-      title: "Tab B-b",
       ...
       states: ["subtree-collapsed"],
       indent: 1,
       children: [
         { id: 5,
-          title: "Tab B-b-1",
           ...
           states: ["collapsed"],
           indent: 2,
@@ -807,7 +802,7 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra propertie may not be exposed, due to security reasons. You need to [request permissions](#register-and-unregister) if you want to receive those properties together, otherwise you need to call `tabs.get()` or other WebExtensions APIs parallelly.
+On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra properties may not be exposed, due to security reasons. In other words, only these properties are guaranteed to be exposed always: In other words, only these properties are guaranteed to be exposed always: `id`, `states`, `children`, and `ancestorTabIds`. You need to call `tabs.get()` or other WebExtensions APIs parallelly, or [request permissions](#register-and-unregister).
 
 TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed for security reasons.
 
