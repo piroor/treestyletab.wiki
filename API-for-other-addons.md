@@ -805,17 +805,17 @@ let tab = await browser.runtime.sendMessage(TST_ID, {
 });
 /* tab =>
 { id: 2, ...
-  states: ["active", "complete"],
+  states: [],
   children: [
     { id: 3, ...
-      states: ["complete"],
+      states: [],
       children: [],
       ancestorTabIds: [2] },
     { id: 4, ...
-      states: ["subtree-collapsed", "complete"],
+      states: ["subtree-collapsed"],
       children: [
         { id: 5, ...
-          states: ["collapsed", "complete"],
+          states: ["collapsed"],
           children: [],
           ancestorTabIds: [2, 4] }
       ],
@@ -838,10 +838,8 @@ let tabs = await browser.runtime.sendMessage(TST_ID, {
 /* tabs =>
 [
   { id: 1, ...
-    states: ["pinned", "complete"],
     children: [] },
   { id: 2, ...
-    states: ["active", "complete"],
     children: [...] }
 ]
 */
@@ -1005,6 +1003,8 @@ Custom classes will appear as classes of tab elements like `<li class="tab activ
 
 Note that all built-in states and custom states are mixed into the same namespace, so you can break TST's functions easily if you modify [TST's built-in states](#data-format). For safety, prefixed names like `myaddon-marked` instead of simple names like `marked` are recommended.
 
+And, please note that custom states won't be exposed via the `states` property of [TST's extended `tabs.Tab` objects](#data-format) for security reasons, on TST 3.0.12 or later. (On TST 3.0.11 or older versions all extra stats and built-in states were exposed, but now they are unavailable.)
+
 ### Add state(s)
 
 A message with the type `add-tab-state` adds given states to specified tabs as their classes. For example:
@@ -1013,7 +1013,7 @@ A message with the type `add-tab-state` adds given states to specified tabs as t
 browser.runtime.sendMessage(TST_ID, {
   type:  'add-tab-state',
   tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
-  state: 'selected' // required, a state string or an array of state strings
+  state: 'my-selected' // required, a state string or an array of state strings
 });
 ```
 
@@ -1023,7 +1023,7 @@ You can specify multiple states at a time:
 browser.runtime.sendMessage(TST_ID, {
   type:  'add-tab-state',
   tabs:  [1, 2, 3],
-  state: ['selected', 'custom-status']
+  state: ['my-selected', 'my-another-custom-status']
 });
 ```
 
@@ -1035,7 +1035,7 @@ A message with the type `remove-tab-state` removes given states from specified t
 browser.runtime.sendMessage(TST_ID, {
   type:  'remove-tab-state',
   tabs:  [1, 2, 3], // required, an array of tabs.Tab.id or alias
-  state: 'selected' // required, a state string or an array of state strings
+  state: 'my-selected' // required, a state string or an array of state strings
 });
 ```
 
@@ -1045,7 +1045,7 @@ You can specify multiple states at a time:
 browser.runtime.sendMessage(TST_ID, {
   type:  'remove-tab-state',
   tabs:  [1, 2, 3],
-  state: ['selected', 'custom-status']
+  state: ['my-selected', 'my-another-custom-status']
 });
 ```
 
