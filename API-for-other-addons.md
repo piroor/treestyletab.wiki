@@ -802,9 +802,9 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra properties may not be exposed, due to security reasons. In other words, only these properties are guaranteed visible always: `id`, `states`, `children`, and `ancestorTabIds`. To get full information of tabs, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs parallelly, otherwise you need to [request permissions](#register-and-unregister).
+On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra properties may not be exposed, due to security reasons. In other words, only these properties are guaranteed visible always: `id`, `states`, `children`, and `ancestorTabIds`. To get full information of tabs, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs parallelly, otherwise you need to [request permissions](#permissions).
 
-TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed for security reasons.
+TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed.
 
 ### APIs to get tree information
 
