@@ -167,7 +167,9 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 #### Permissions
 
-Some TST APIs return or notify [related tab information](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get more tab information you need. However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs).
+Some TST APIs return or notify [related tab information](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get more tab information you need.
+
+However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs).
 
 For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
 
@@ -175,6 +177,8 @@ For such special cases, TST provides its own permission system. You can add an o
 * `tabs`: exposes `title`, `url` and `favIconUrl` for all tabs, except tabs in private browsing windows.
 * `cookies`: exposes `cookieStoreId` for all tabs, except tabs in private browsing windows.
 * `incognito`: exposes tab information in private browsing windows.
+
+The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
 Information of tabs in provate browsing windows won't be provided if TST itself is not granted to be activated on private browsing windows.
 
