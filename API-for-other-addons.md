@@ -762,7 +762,6 @@ For example:
       title: "Tab B-b",
       ...
       states: ["subtree-collapsed"],
-      states: [],
       indent: 1,
       children: [
         { id: 5,
