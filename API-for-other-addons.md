@@ -74,7 +74,8 @@ let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'register-self',
   name: 'My Addon',
   icons: browser.runtime.getManifest().icons,
-  listeningTypes: ['tab-mousedown', 'tab-mouseup']
+  listeningTypes: ['tab-mousedown', 'tab-mouseup'],
+  permissions: ['tabs']
 });
 ```
 
@@ -84,6 +85,8 @@ You'll receive returned value from TST APIs as a promise.
 ## Register and unregister your addon to TST
 
 ### Register and unregister
+
+#### Basics
 
 *You need to register your addon to TST, to receive [notification messages from TST](#notification-messages-from-tst).*
 Send a message with the type `register-self` to TST, like:
@@ -95,7 +98,7 @@ async function registerToTST() {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
-    // Icons (used for extra context menu items)
+    // Icons (used for extra context menu items, works on TST 2.4.18 and later)
     icons: browser.runtime.getManifest().icons, // { '16': '/path/to/icon.png', 24: '...', ... }
     // The list of listening message types (array of string)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
@@ -104,7 +107,9 @@ async function registerToTST() {
       .tab.unread {
         color: red;
       }
-    `
+    `,
+    // Extra permissions to receive tab information via TST's API (works on TST 3.0.12 and later)
+    permissions: ['tabs']
   });
   }
   catch(e) {
@@ -115,6 +120,8 @@ registerToTST();
 ```
 
 The returned promise will be filled with a boolean value `true`, when TST successfully process the message.
+
+#### Auto re-registering on the startup of TST
 
 When you addon is loaded and initialized before TST is initialized, no one responds to the message and you'll fail to register your addon.
 Because TST cannot broadcast any message to unknown addons, your addon won't receive any message from TST until it is successfully registered.
@@ -142,7 +149,7 @@ registerToTST(); // aggressive registration on initial installation
 
 After your addon is successfully registered, it will receive messages from TST via the event listener registered to `browser.runtime.onMessageExternal`. Note that you should keep listening the `ready` message from TST even if you successfully registered your addon, because you need to re-register your addon again when TST is reloaded while your addon is working.
 
-The `icons` parameter works only on Tree Style Tab 2.4.18 or later.
+#### Listening of notification messages
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
 
@@ -153,6 +160,20 @@ let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'unregister-self'
 });
 ```
+
+#### Permissions
+
+Some TST APIs return or notify [related tab information](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get more tab information you need. However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs).
+
+For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
+
+* `activeTab`: exposes `title`, `url` and `favIconUrl` only for the active tab or the context tab for the fake context menu, except tabs in private browsing windows.
+* `tabs`: exposes `title`, `url` and `favIconUrl` for all tabs, except tabs in private browsing windows.
+* `cookies`: exposes `cookieStoreId` for all tabs, except tabs in private browsing windows.
+* `incognito`: exposes tab information in private browsing windows.
+
+Information of tabs in provate browsing windows won't be provided if TST itself is not granted to be activated on private browsing windows.
+
 
 ### Uninit special features for TST when TST is going to be disabled
 
@@ -777,7 +798,7 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra propertie) may not be exposed, due to security reasons. You need to request permissions if you want to receive those properties together, otherwise you need to call `tabs.get()` or other WebExtensions APIs parallelly.
+On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra propertie) may not be exposed, due to security reasons. You need to [request permissions](#register-and-unregister) if you want to receive those properties together, otherwise you need to call `tabs.get()` or other WebExtensions APIs parallelly.
 
 TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed for security reasons.
 
