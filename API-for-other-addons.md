@@ -733,7 +733,10 @@ TST API provides ability to get tree information.
 Tree of tabs are presented as a form of extended `tabs.Tab`.
 Each tab has two extra properties `states` and `children`.
 
- * `states` is an array of class names applied to the tab.
+ * `states` is an array of TST-specific states applied to the tab. Possible values are:
+   * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
+   * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
+   * `group-tab`: A special class on a dummy tab for grouping.
  * `indent` is the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children` is an array of child tabs with same format (extended `tabs.Tab`) recursively.
  * `ancestorTabIds` is an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
@@ -745,27 +748,27 @@ For example:
   title: "Tab B",
   url: "...",
   ...
-  states: ["active", "complete"],
+  states: [],
   indent: 0,
   children: [
     { id: 3,
       title: "Tab B-a",
       ...
-      states: ["complete"],
+      states: [],
       indent: 1,
       children: [],
       ancestorTabIds: [2] },
     { id: 4,
       title: "Tab B-b",
       ...
-      states: ["subtree-collapsed", "complete"],
-      states: ["complete"],
+      states: ["subtree-collapsed"],
+      states: [],
       indent: 1,
       children: [
         { id: 5,
           title: "Tab B-b-1",
           ...
-          states: ["collapsed", "complete"],
+          states: ["collapsed"],
           indent: 2,
           children: [],
           ancestorTabIds: [2, 4] }
@@ -775,20 +778,7 @@ For example:
   ancestorTabIds: [] }
 ```
 
-Here is a list of major classes appeared in `states`:
-
- * `active`: Same to `tabs.Tab.active`.
- * `audible`: Same to `tabs.Tab.audible`.
- * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
- * `complete`: Same to `tabs.Tab.status == "complete"`.
- * `discarded`: Same to `tabs.Tab.discarded`.
- * `incognito`: Same to `tabs.Tab.incognito`.
- * `loading`: Same to `tabs.Tab.status == "loading"`.
- * `muted`: Same to `tabs.Tab.mutedInfo.muted`.
- * `pinned`: Same to `tabs.Tab.pinned`.
- * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
- * `group-tab`: A special class on a dummy tab for grouping.
-
+TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed for security reasons.
 
 ### APIs to get tree information
 
