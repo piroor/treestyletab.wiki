@@ -763,13 +763,13 @@ TST API provides ability to get tree information.
 Tree of tabs are presented as a form of extended `tabs.Tab`.
 Each tab has these extra properties:
 
- * `states` is an array of TST-specific states applied to the tab. Possible values are:
+ * `states`: an array of TST-specific states applied to the tab. Possible values are:
    * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
    * `group-tab`: A special class on a dummy tab for grouping.
- * `indent` is the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
- * `children` is an array of child tabs with same format (extended `tabs.Tab`) recursively.
- * `ancestorTabIds` is an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
+ * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
+ * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
+ * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
 
 For example:
 
@@ -807,7 +807,7 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra propertie) may not be exposed, due to security reasons. You need to [request permissions](#register-and-unregister) if you want to receive those properties together, otherwise you need to call `tabs.get()` or other WebExtensions APIs parallelly.
+On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra propertie may not be exposed, due to security reasons. You need to [request permissions](#register-and-unregister) if you want to receive those properties together, otherwise you need to call `tabs.get()` or other WebExtensions APIs parallelly.
 
 TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed for security reasons.
 
