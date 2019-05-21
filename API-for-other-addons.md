@@ -178,7 +178,7 @@ For such special cases, TST provides its own permission system. You can add an o
 * `cookies`: exposes `cookieStoreId` for all tabs, except tabs in private browsing windows.
 * `incognito`: exposes tab information in private browsing windows.
 
-The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
+A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
 Information of tabs in provate browsing windows won't be provided if TST itself is not granted to be activated on private browsing windows.
 
@@ -1249,6 +1249,15 @@ Here is a list of properties these type message objects commonly have:
 On the other hand, `tree-detached` type messages specially have more properties:
 
  * `oldParent`: [An extended `tabs.Tab`](#data-format) for the "parent" tab, the child tab is detached from.
+
+### When permissions for your addon are changed
+
+This API is available on TST 3.0.12 or later.
+
+A message with the type `permissions-changed` will be notified, when the [requested permissions](#permissions) are granted or deprived.
+Here is a list of properties the message object has:
+
+ * `grantedPermissions`: An array of strings, currently granted permissions.
 
 
 ## Suppress the "Are you sure you want to continue?" for closing multiple tabs
