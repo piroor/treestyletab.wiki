@@ -169,11 +169,9 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 #### Permissions
 
-Some TST APIs return or notify [related tab information](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get more tab information you need.
+Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information you need.
 
-However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs).
-
-For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
+However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs). For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
 
 * `activeTab`: exposes `title`, `url` and `favIconUrl` only for the active tab or the context tab for the fake context menu, except tabs in private windows.
 * `tabs`: exposes `title`, `url` and `favIconUrl` for all tabs, except tabs in private windows.
@@ -769,9 +767,9 @@ There are three forms of its usage:
 ### Data format
 
 TST API provides ability to get tree information.
-Tree of tabs are presented as a form of extended `tabs.Tab`.
-Each tab has these extra properties:
+Each tree item is presented as an object with following properties:
 
+ * `id`: an integer, the `id` of the tab.
  * `states`: an array of TST-specific states applied to the tab. Possible values are:
    * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
@@ -784,23 +782,19 @@ For example:
 
 ```javascript
 { id: 2,
-  ...
   states: [],
   indent: 0,
   children: [
     { id: 3,
-      ...
       states: [],
       indent: 1,
       children: [],
       ancestorTabIds: [2] },
     { id: 4,
-      ...
       states: ["subtree-collapsed"],
       indent: 1,
       children: [
         { id: 5,
-          ...
           states: ["collapsed"],
           indent: 2,
           children: [],
@@ -811,9 +805,9 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, please note that properties of `tabs.Tab` except `id` and TST specific extra properties may not be exposed, due to security reasons. In other words, only these properties are guaranteed visible always: `id`, `states`, `children`, and `ancestorTabIds`. To get full information of tabs, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs parallelly, otherwise you need to [request permissions](#permissions).
+On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs to get full tab information of tree items. However, if your addon has [special permissions](#permissions), each tree item will have more properties inherited from the `tabs.Tab` object corresponding to it.
 
-TST 3.0.11 or older versions exposed more information via the `states` property, but they are now removed.
+(In other words, on TST 3.0.11 or older versions, each tree item always had properties inherited from `tabs.Tab` object corresponding to it, and more information was exposed via its `states` property. This spec violated WebExtensions's security model, so now they are hidden by default.)
 
 ### APIs to get tree information
 
@@ -1011,8 +1005,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 Here is a list of properties notified message have:
 
- * `tab`: [An extended `tabs.Tab`](#data-format) for the tab you rotated the mouse wheel on.
- * `tabs`: A flatten array of [extended `tabs.Tab`](#data-format)s in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
+ * `tab`: [A tree item](#data-format) for the tab you rotated the mouse wheel on.
+ * `tabs`: A flatten array of [a tree item](#data-format)s in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
@@ -1039,7 +1033,7 @@ Custom classes will appear as classes of tab elements like `<li class="tab activ
 
 Note that all built-in states and custom states are mixed into the same namespace, so you can break TST's functions easily if you modify [TST's built-in states](#data-format). For safety, prefixed names like `myaddon-marked` instead of simple names like `marked` are recommended.
 
-And, please note that custom states won't be exposed via the `states` property of [TST's extended `tabs.Tab` objects](#data-format) for security reasons, on TST 3.0.12 or later. (On TST 3.0.11 or older versions all extra stats and built-in states were exposed, but now they are unavailable.)
+And, please note that custom states won't be exposed via the `states` property of [any tree item](#data-format) for security reasons, on TST 3.0.12 or later. (On TST 3.0.11 or older versions all extra stats and built-in states were exposed, but now they are unavailable.)
 
 ### Add state(s)
 
@@ -1121,7 +1115,7 @@ In other words, if no one prevents TST's behavior, TST will switch tab focus to 
 A message with the type `try-move-focus-from-closing-current-tab` will be notified, when the current tab is going to be closed.
 Here is a list of properties the message object has:
 
- * `tab`: [An extended `tabs.Tab`](#data-format) for the closing tab.
+ * `tab`: [A tree item](#data-format) for the closing tab.
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
 
@@ -1171,7 +1165,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 Messages with `tab-mousedown`, `tab-mouseup` and `tab-clicked` types will be notified, when any tab is clicked.
 Here is a list of properties the message object has:
 
- * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
+ * `tab`: [A tree item](#data-format) for the clicked tab.
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
@@ -1237,7 +1231,7 @@ Here is a list of properties these type message objects commonly have:
 
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
- * `tab`: [An extended `tabs.Tab`](#data-format) for the clicked tab.
+ * `tab`: [A tree item](#data-format) for the clicked tab.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
@@ -1259,15 +1253,15 @@ There are two notification message types `tree-attached` and `tree-detached` to 
 
 Here is a list of properties these type message objects commonly have:
 
- * `tab`: [An extended `tabs.Tab`](#data-format) for the "child" tab, attached or detached.
+ * `tab`: [A tree item](#data-format) for the "child" tab, attached or detached.
 
 `tree-attached` type messages specially have more properties:
 
- * `parent`: [An extended `tabs.Tab`](#data-format) for the "parent" tab, the child tab is attached to. Its `children` may have the `tab` itself.
+ * `parent`: [A tree item](#data-format) for the "parent" tab, the child tab is attached to. Its `children` may have the `tab` itself.
 
 On the other hand, `tree-detached` type messages specially have more properties:
 
- * `oldParent`: [An extended `tabs.Tab`](#data-format) for the "parent" tab, the child tab is detached from.
+ * `oldParent`: [A tree item](#data-format) for the "parent" tab, the child tab is detached from.
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
 
