@@ -299,6 +299,8 @@ Only following parameters are available:
 
 Both `command` and `onclick` are not supported by TST, so [you need to use another API similar to  `browser.menus.onClicked` to do something for clicked menu items](#handle-click-event-on-menu-item).
 
+On TST 3.0.12 and later, added menu items won't be shown on a private browsing window if [your addon has no `incognito` permission](#permissions).
+
 ### Update existing item
 
 An existing (already created) menu item can be updated by a `fake-contextMenu-update` message.
@@ -348,6 +350,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
   }
 });
 ```
+
+On TST 3.0.12 and later, `fake-contextMenu-shown` and `fake-contextMenu-hidden` notifications won't be delivered if they happen on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ### Remove existing item
 
@@ -409,6 +413,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 ```
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
+
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ## Manipulate tree of tabs
 
@@ -1100,6 +1106,8 @@ Here is a list of properties these type message objects commonly have:
  * `window`: An integer, the owner window's ID for the sidebar.
  * `windowId`: An integer, the owner window's ID for the sidebar. (available on TST 2.6.9 and later)
 
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
+
 ### When the current tab is closed
 
 **Note: this API is obsolete and unavailable on TST 2.6.9 and later on Firefox 65 and newer versions. Instead you should use [WebExtensions's successor tabs API](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-12-03_successor-tabs-api.htm).**
@@ -1133,11 +1141,15 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
+
 ### When any context menu item is clicked
 
 When a context menu item [added by your addon](#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](#handle-click-event-on-menu-item).
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
+
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ### When the context menu is opened and closed
 
@@ -1148,6 +1160,8 @@ A message with the type `fake-contextMenu-shown` will be notified, when the cont
 And, another message with the type `fake-contextMenu-hidden` will be notified, when the context menu is closed. It corresponds to the [`browser.menus.onHidden`](onHidden).
 
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
+
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ### When a tab is clicked
 
@@ -1186,6 +1200,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
+
 ### When the non-tab area is clicked
 
 A message with the type `tabbar-clicked` will be notified, when the non-tab area is clicked.
@@ -1201,6 +1217,8 @@ Here is a list of properties the message object has:
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (add new tab) will be canceled. (TST 2.0.5 or later)
+
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ### When the pointer is moved over tabs
 
@@ -1225,6 +1243,8 @@ Here is a list of properties these type message objects commonly have:
 
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
 
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
+
 ### When tree structure is modified
 
 This API is available on TST 3.0.12 or later.
@@ -1245,6 +1265,8 @@ Here is a list of properties these type message objects commonly have:
 On the other hand, `tree-detached` type messages specially have more properties:
 
  * `oldParent`: [An extended `tabs.Tab`](#data-format) for the "parent" tab, the child tab is detached from.
+
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private browsing window and [your addon has no `incognito` permission](#permissions).
 
 ### When permissions for your addon are changed
 
