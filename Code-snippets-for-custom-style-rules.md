@@ -7,6 +7,7 @@
   * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
   * [Change tab height #236](#change-tab-height-236)
   * [Highlight active tab](#highlight-active-tab)
+  * [Color tabs from specific domain](#color-tabs-from-specific-domain)
   * [Hovered tab](#hovered-tab)
   * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
   * [Tab numbering and counting](#tab-numbering-and-counting)
@@ -146,6 +147,14 @@ This makes the active tab very noticeable increasing its height and modifying th
 .tab.active .label,
 .tab.active .counter {
   color: #fff;
+}
+```
+## Color tabs from specific domain
+This snippet changes the color for all tabs from a given domain
+
+```css
+.tab[data-current-uri^="https://github.com"] {
+  background-color: hsl(300, 30%, 75%);
 }
 ```
 
