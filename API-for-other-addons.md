@@ -180,7 +180,10 @@ For such special cases, TST provides its own permission system. You can add an o
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
-Tab information and notification messages in private windows won't be provided if TST itself is not granted to be activated on private windows.
+Tab information and notification messages in private windows won't be provided if any of following cases:
+
+* TST itself is not granted to be activated on private windows.
+* Notifying of messages from private windows is not allowed for the addon, on TST's options.
 
 
 ### Uninit special features for TST when TST is going to be disabled
