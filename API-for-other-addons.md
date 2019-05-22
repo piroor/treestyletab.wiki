@@ -8,7 +8,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [Basics](#basics)
     * [Auto re-registering on the startup of TST](#auto-re-registering-on-the-startup-of-tst)
     * [Listening of notification messages](#listening-of-notification-messages)
-    * [Permissions](#permissions)
+    * [Information in private windows](#information-in-private-windows)
+    * [Extra permissions](#extra-permissions)
   * [Uninit special features for TST when TST is going to be disabled](#uninit-special-features-for-tst-when-tst-is-going-to-be-disabled)
     * [wait-for-shutdown type message](#wait-for-shutdown-type-message)
     * [ping type message](#ping-type-message)
@@ -167,7 +168,17 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
-#### Permissions
+#### Information in private windows
+
+On TST 3.0.12 and later, [tree item information](#data-format) and [notification messages](#notification-messages-from-tst) in private windows won't be provided if any of following cases:
+
+* TST itself is not granted to be activated on private windows.
+* Notifying of messages from private windows is not allowed for the addon, on TST's options.
+
+A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) accessing to information in private windows for your addon.
+
+
+#### Extra permissions
 
 Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, they are not same to `tabs.Tab` on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information you need.
 
@@ -178,11 +189,6 @@ However, sometimes you may want to get event information and full tab informatio
 * `cookies`: exposes `cookieStoreId` for all tabs, except tabs in private windows.
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
-
-Tab information and notification messages in private windows won't be provided if any of following cases:
-
-* TST itself is not granted to be activated on private windows.
-* Notifying of messages from private windows is not allowed for the addon, on TST's options.
 
 
 ### Uninit special features for TST when TST is going to be disabled
@@ -300,7 +306,7 @@ Only following parameters are available:
 
 Both `command` and `onclick` are not supported by TST, so [you need to use another API similar to  `browser.menus.onClicked` to do something for clicked menu items](#handle-click-event-on-menu-item).
 
-On TST 3.0.12 and later, added menu items won't be shown on a private window if [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, added menu items won't be shown on a private window if [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### Update existing item
 
@@ -357,7 +363,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
-On TST 3.0.12 and later, `fake-contextMenu-shown` and `fake-contextMenu-hidden` notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, `fake-contextMenu-shown` and `fake-contextMenu-hidden` notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### Remove existing item
 
@@ -422,7 +428,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ## Manipulate tree of tabs
 
@@ -812,7 +818,7 @@ For example:
   ancestorTabIds: [] }
 ```
 
-On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs to get full tab information of tree items. However, if your addon has [special permissions](#permissions), each tree item will have more properties inherited from the `tabs.Tab` object corresponding to it.
+On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs to get full tab information of tree items. However, if your addon has [special permissions](#extra-permissions), each tree item will have more properties inherited from the `tabs.Tab` object corresponding to it.
 
 (In other words, on TST 3.0.11 or older versions, each tree item always had properties inherited from `tabs.Tab` object corresponding to it, and more information was exposed via its `states` property. This spec violated WebExtensions's security model, so now they are hidden by default.)
 
@@ -1110,7 +1116,7 @@ Here is a list of properties these type message objects commonly have:
  * `window`: An integer, the owner window's ID for the sidebar.
  * `windowId`: An integer, the owner window's ID for the sidebar. (available on TST 2.6.9 and later)
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When the current tab is closed
 
@@ -1145,7 +1151,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When any context menu item is clicked
 
@@ -1153,7 +1159,7 @@ When a context menu item [added by your addon](#add-new-item-to-the-context-menu
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When the context menu is opened and closed
 
@@ -1165,7 +1171,7 @@ And, another message with the type `fake-contextMenu-hidden` will be notified, w
 
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When a tab is clicked
 
@@ -1204,7 +1210,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When the non-tab area is clicked
 
@@ -1222,7 +1228,7 @@ Here is a list of properties the message object has:
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (add new tab) will be canceled. (TST 2.0.5 or later)
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When the pointer is moved over tabs
 
@@ -1247,7 +1253,7 @@ Here is a list of properties these type message objects commonly have:
 
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When tree structure is modified
 
@@ -1270,13 +1276,13 @@ On the other hand, `tree-detached` type messages specially have more properties:
 
  * `oldParent`: [A tree item](#data-format) corresponding to the "parent" tab, the child tab is detached from.
 
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
+On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When permissions for your addon are changed
 
 This API is available on TST 3.0.12 or later.
 
-A message with the type `permissions-changed` will be notified, when the [requested permissions](#permissions) are granted or deprived.
+A message with the type `permissions-changed` will be notified, when the [requested permissions](#extra-permissions) are granted/deprived, or the user [allowed/disalloed to access information in private windows](#information-in-private-windows).
 Here is a list of properties the message object has:
 
  * `grantedPermissions`: An array of strings, currently granted permissions.
