@@ -142,6 +142,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
       switch (message.type) {
         ...
         case 'ready':
+        case 'permissions-changed':
           registerToTST(); // passive registration for secondary (or after) startup
           break;
         ...
@@ -1280,6 +1281,24 @@ Here is a list of properties the message object has:
  * `grantedPermissions`: An array of strings, currently granted permissions.
  * `privateWindowAllowed`: A boolean, indicating allowed (or not) to be notified messages from private windows.
 
+If your addon injects additional style rules to TST's sidebar, you may need to re-inject it when permissions are changed, like:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'ready': // for restart
+        case 'permissions-changed': // for permission changes
+          registerToTST();
+          break;
+        ...
+      }
+      break;
+  }
+});
+```
 
 ## Suppress the "Are you sure you want to continue?" for closing multiple tabs
 
