@@ -185,12 +185,12 @@ A [`permissions-changed` notification message](#when-permissions-for-your-addon-
 
 #### Extra permissions
 
-Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, they are not same to `tabs.Tab` on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information you need.
+Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, they are not same to `tabs.Tab` on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information on demand.
 
 However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs). For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
 
-* `activeTab`: exposes `title`, `url`, `favIconUrl`, and other `tabs.Tab` properties of the tab corresponding to the tree item, only for the active tab or the context tab for the fake context menu.
-* `tabs`: exposes `title`, `url`, `favIconUrl`, and other `tabs.Tab` properties for all tabs corresponding to tree items.
+* `activeTab`: exposes `title`, `url`, and `favIconUrl` of the tab corresponding to the tree item, only for the active tab or the context tab for the fake context menu.
+* `tabs`: exposes `title`, `url`, and `favIconUrl` for all tabs corresponding to tree items.
 * `cookies`: exposes `cookieStoreId` for all tabs corresponding to tree items.
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
@@ -795,24 +795,29 @@ Each tree item is presented as an object with following properties:
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
  * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
+ * Properties of corresponding `tabs.Tab` object except `title`, `url`, `favIconUrl`, and `cookieStoreId`.
 
 For example:
 
 ```javascript
 { id: 2,
+  ...
   states: [],
   indent: 0,
   children: [
     { id: 3,
+      ...
       states: [],
       indent: 1,
       children: [],
       ancestorTabIds: [2] },
     { id: 4,
+      ...
       states: ["subtree-collapsed"],
       indent: 1,
       children: [
         { id: 5,
+          ...
           states: ["collapsed"],
           indent: 2,
           children: [],
@@ -827,7 +832,7 @@ On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other 
 
 (In other words, on TST 3.0.11 or older versions, each tree item always had properties inherited from `tabs.Tab` object corresponding to it, and more information was exposed via its `states` property. This spec violated WebExtensions's security model, so now they are hidden by default.)
 
-Here is an example implementation to resolve tree items to tabs:
+Here is an example implementation to resolve tree items to tabs without [special permissions](#extra-permissions):
 
 ```javascript
 async function resolveTreeItemToTab(treeItem, windowId) {
