@@ -321,13 +321,15 @@ await browser.runtime.sendMessage(TST_ID, {
 }).catch(error => { /* TST is not available */ });
 ```
 
-On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message. Here is an example:
+On TST 2.4.25 or later, you can listen `fake-contextMenu-shown` and `fake-contextMenu-hidden` messages coressponding to [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown) and [`browser.menus.onHidden`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onHidden), if you list them at the `listeningTypes` parameter for the `register-self` message. Please note that there is a difference: `tab`s delivered to listeners are [tree items](#data-format), not `tabs.Tab` objects. Here is an example:
 
 ```javascript
-let onMenuShown = (info, tab) => {
+let onMenuShown = async (info, tab) => {
+  // The `tab` is just a tree item, so you need to get full tab information manually.
+  tab = tab && await browser.tabs.get(tab.id);
   let params = [
     'togglePinned',
-    { checked: tab.pinned }
+    { checked: tab && tab.pinned }
   ];
   browser.menus.update(...params);
   browser.menus.refresh();
@@ -343,7 +345,10 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
       switch (message.type) {
         ...
         case 'fake-contextMenu-shown':
-          onMenuShown(message.info, message.tab);
+          // The `tab` is just a tree item, so you need to get full tab information manually.
+          browser.tabs.get(message.tab.id).then(tab => {
+            onMenuShown(message.info, tab);
+          });
           break;
         ...
       }
@@ -386,11 +391,13 @@ await browser.runtime.sendMessage(TST_ID, {
 ### Handle click event on menu item
 
 When any added context menu is clicked, a `fake-contextMenu-click` message is [notified](#register-and-unregister-your-addon-to-tst) to your addon via `browser.runtime.onMessageExternal`.
-The message has two properties `info` (same to the first argument `info` given to the listener of the `browser.menus.onClicked`) and `tab` (same to the second argument `tab`) so you can process it by a common listener for `browser.menus.onClicked`.
+The message has two properties `info` (same to the first argument `info` given to the listener of the `browser.menus.onClicked`) and `tab` (a [tree items](#data-format) corresponding to the context tab) so you can process it by a common listener for `browser.menus.onClicked`.
 For example:
 
 ```javascript
-let onMenuItemClick = (info, tab) => {
+let onMenuItemClick = async (info, tab) => {
+  // The `tab` is just a tree item, so you need to get full tab information manually.
+  tab = tab && await browser.tabs.get(tab.id);
   switch (info.menuItemId) {
     case 'my-command':
       // do something;
@@ -1005,8 +1012,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 Here is a list of properties notified message have:
 
- * `tab`: [A tree item](#data-format) for the tab you rotated the mouse wheel on.
- * `tabs`: A flatten array of [a tree item](#data-format)s in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
+ * `tab`: [A tree item](#data-format) corresponding to the tab you rotated the mouse wheel on.
+ * `tabs`: A flatten array of [tree items](#data-format) corresponding to tabs in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
@@ -1115,7 +1122,7 @@ In other words, if no one prevents TST's behavior, TST will switch tab focus to 
 A message with the type `try-move-focus-from-closing-current-tab` will be notified, when the current tab is going to be closed.
 Here is a list of properties the message object has:
 
- * `tab`: [A tree item](#data-format) for the closing tab.
+ * `tab`: [A tree item](#data-format) corresponding to the closing tab.
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
 
@@ -1165,7 +1172,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 Messages with `tab-mousedown`, `tab-mouseup` and `tab-clicked` types will be notified, when any tab is clicked.
 Here is a list of properties the message object has:
 
- * `tab`: [A tree item](#data-format) for the clicked tab.
+ * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
@@ -1231,7 +1238,7 @@ Here is a list of properties these type message objects commonly have:
 
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
- * `tab`: [A tree item](#data-format) for the clicked tab.
+ * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
@@ -1253,15 +1260,15 @@ There are two notification message types `tree-attached` and `tree-detached` to 
 
 Here is a list of properties these type message objects commonly have:
 
- * `tab`: [A tree item](#data-format) for the "child" tab, attached or detached.
+ * `tab`: [A tree item](#data-format) corresponding to the "child" tab, attached or detached.
 
 `tree-attached` type messages specially have more properties:
 
- * `parent`: [A tree item](#data-format) for the "parent" tab, the child tab is attached to. Its `children` may have the `tab` itself.
+ * `parent`: [A tree item](#data-format) corresponding to the "parent" tab, the child tab is attached to. Its `children` may have the `tab` itself.
 
 On the other hand, `tree-detached` type messages specially have more properties:
 
- * `oldParent`: [A tree item](#data-format) for the "parent" tab, the child tab is detached from.
+ * `oldParent`: [A tree item](#data-format) corresponding to the "parent" tab, the child tab is detached from.
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#permissions).
 
