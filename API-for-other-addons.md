@@ -184,9 +184,9 @@ Some TST APIs return or notify [information of related tree items](#data-format)
 
 However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs). For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
 
-* `activeTab`: exposes `title`, `url` and `favIconUrl` only for the active tab or the context tab for the fake context menu, except tabs in private windows.
-* `tabs`: exposes `title`, `url` and `favIconUrl` for all tabs, except tabs in private windows.
-* `cookies`: exposes `cookieStoreId` for all tabs, except tabs in private windows.
+* `activeTab`: exposes `title`, `url`, `favIconUrl`, and other `tabs.Tab` properties of the tab corresponding to the tree item, only for the active tab or the context tab for the fake context menu.
+* `tabs`: exposes `title`, `url`, `favIconUrl`, and other `tabs.Tab` properties for all tabs corresponding to tree items.
+* `cookies`: exposes `cookieStoreId` for all tabs corresponding to tree items.
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
