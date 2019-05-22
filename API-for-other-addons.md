@@ -100,7 +100,7 @@ Send a message with the type `register-self` to TST, like:
 ```javascript
 async function registerToTST() {
   try {
-  let success = await browser.runtime.sendMessage(TST_ID, {
+  let result = await browser.runtime.sendMessage(TST_ID, {
     type: 'register-self',
     // The name of your addon (string, optional)
     name: browser.i18n.getMessage('extensionName'),
@@ -125,7 +125,12 @@ async function registerToTST() {
 registerToTST();
 ```
 
-The returned promise will be filled with a boolean value `true`, when TST successfully process the message.
+On TST 3.0.12 and later, the returned promise will be filled with an object with following properties, when TST successfully process the message:
+
+ * `grantedPermissions`: An array of strings, currently granted [permissions](#extra-permissions).
+ * `privateWindowAllowed`: A boolean, indicating [allowed (or not) to be notified messages from private windows](#information-in-private-windows).
+
+On TST 3.0.11 and older, the promise is filled with just a boolean value `true`.
 
 #### Auto re-registering on the startup of TST
 
