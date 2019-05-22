@@ -150,7 +150,7 @@ This makes the active tab very noticeable increasing its height and modifying th
 }
 ```
 ## Color tabs from specific domain
-This snippet changes the color for all tabs from a given domain
+This snippet changes the color for all tabs from a given domain (`https://github.com` in the example)
 
 ```css
 .tab[data-current-uri^="https://github.com"] {
