@@ -822,6 +822,26 @@ On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other 
 
 (In other words, on TST 3.0.11 or older versions, each tree item always had properties inherited from `tabs.Tab` object corresponding to it, and more information was exposed via its `states` property. This spec violated WebExtensions's security model, so now they are hidden by default.)
 
+Here is an example implementation to resolve tree items to tabs:
+
+```javascript
+async function resolveTreeItemToTab(treeItem, windowId) {
+  if (!treeItem)
+    return treeItem;
+  const tabs = await browser.tabs.query({ windowId });
+  const tabsById = new Map();
+  for (const tab of tabs) {
+    tabsById.set(tab.id, tab);
+  }
+  const resolve = (tab) => {
+    if (tab.children)
+      tab.children = tab.children.map(resolve);
+    return Object.assign(tabsById.get(tab.id), tab);
+  };
+  return resolve(treeItem);
+}
+```
+
 ### APIs to get tree information
 
 There are an API `get-tree`, to collect tab information with their tree structure.
