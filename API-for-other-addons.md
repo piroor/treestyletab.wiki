@@ -169,7 +169,7 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 #### Permissions
 
-Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, some properties of tab objects may be hidden on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information you need.
+Some TST APIs return or notify [information of related tree items](#data-format). Due to security reasons, they are not same to `tabs.Tab` on TST 3.0.12 and later, so you may need to use `tabs.get()` or `tabs.query()` parallelly to get full tab information you need.
 
 However, sometimes you may want to get event information and full tab information related to the event together, for example [mouse events on tabs](#when-the-pointer-is-moved-over-tabs). For such special cases, TST provides its own permission system. You can add an optional parameter named `permissions` for the `register-self` type message. It should be an array of strings indicating requesting permissions. Possible values are:
 
