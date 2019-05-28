@@ -36,6 +36,7 @@
       * [version 2.4.0+](#version-240)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
+    * Show scrollbar with regular width
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
 * [For userChrome.css](#for-userchromecss)
@@ -540,10 +541,20 @@ A background was added by default and the X was switched to an SVG.
   overflow-x: hidden;
 }
 ```
+### Show scrollbar with regular width
+#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+```css
+#tabbar { scrollbar-width: auto; }
+```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+```css
+#tabbar { scrollbar-width: none; }
+```
 
-There is now a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
+#### Before TST 3.0.15
+There was a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
 
 To use it on macOS, you must set "Show scroll bars: Always" in System Preferences / General, or use this command in Terminal to set it only for Firefox:
 `defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
@@ -552,7 +563,7 @@ To remove the setting from Firefox, use:
 
 ### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
 
-TST 3.0.5 and later
+#### TST 3.0.5 and later
 
 ```css
 /* please update sizes for your environment. */
@@ -580,7 +591,7 @@ TST 3.0.5 and later
 }
 ```
 
-TST 3.0.4 and older
+#### TST 3.0.4 and older
 
 ```css
 :root.left-scrollbar #tabbar.overflow {
