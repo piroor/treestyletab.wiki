@@ -36,7 +36,7 @@
       * [version 2.4.0+](#version-240)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
-    * Show scrollbar with regular width
+    * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
 * [For userChrome.css](#for-userchromecss)
