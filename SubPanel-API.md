@@ -11,7 +11,7 @@
 
 # Abstract
 
-Tree Style Tab 3.0.18 and later has a new API to embed arbitrary contents into TST's sidebar.
+You cannot show multiple sidebar panels on Firefox 57 and later. (See also: [1328776 - Provide ability to show multiple sidebar contents parallelly](https://bugzilla.mozilla.org/show_bug.cgi?id=1328776)) This is a largely known "regression" of TST2 from legacy versions. A new TST API "SubPanel API" is a workaround to solve this problem. With this feature, you can embed arbitrary contents into TST's sidebar on Tree Style Tab 3.0.18 and later.
 
 There is a reference implementation of a subpanel: [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel). It is a clone of Firefox's bookmarks sidebar for Tree Style Tab's subpanel.
 
