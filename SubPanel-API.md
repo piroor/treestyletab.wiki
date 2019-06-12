@@ -1,4 +1,5 @@
 <!--ToC-->
+* [Abstract](#abstract)
 * [How to register a subpanel](#how-to-register-a-subpanel)
 * [How to implement a subpanel](#how-to-implement-a-subpanel)
   * [Messaging from a subpanel page to the background page](#messaging-from-a-subpanel-page-to-the-background-page)
