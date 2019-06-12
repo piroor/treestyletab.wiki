@@ -137,3 +137,12 @@ connection.onMessage.addListener(message => {
   //...
 });
 ```
+
+
+# Known restrictions
+
+Due to security reasons or limitations of WebExtensions API itself, there are some restrictions in your subpanel page:
+
+* Impossible to drag anything from elsewhere to your subpanel page. `event.dataTransfer.getData()` may return nothing in your subpanel page.
+* Impossible to drag anything from your subpanel page to TST's sidebar. Even if you set data via `event.dataTransfer.setData()` in your subpanel page, TST cannot read them.
+* Impossible to open native context menu for bookmarks and tabs, because [`menus.overrideContext()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()) is unavailable on your subpanel page.
