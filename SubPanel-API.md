@@ -12,7 +12,7 @@
 
 Tree Style Tab 3.0.18 and later has a new API to embed arbitrary contents into TST's sidebar.
 
-There is a reference implementation of a subpanel: [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel). It is a cloned of Firefox's bookmarks sidebar for Tree Style Tab's subpanel.
+There is a reference implementation of a subpanel: [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel). It is a clone of Firefox's bookmarks sidebar for Tree Style Tab's subpanel.
 
 
 # How to register a subpanel
