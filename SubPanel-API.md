@@ -11,8 +11,8 @@ async function registerToTST() {
       name: browser.i18n.getMessage('extensionName'),
       icons: browser.runtime.getManifest().icons,
       subPanel: {
-        title: 'Bookmarks',
-        url:   `moz-extension://${location.host}/panel/panel.html`
+        title: 'Panel Name',
+        url:   `moz-extension://${location.host}/path/to/panel.html`
       }
     });
   }
@@ -35,3 +35,5 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 registerToTST(); // Your addon is initialized after TST.
 ```
+
+There is a reference implementation of a subpanel: [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel). It is a cloned of Firefox's bookmarks sidebar for Tree Style Tab's subpanel.
