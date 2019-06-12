@@ -2,6 +2,7 @@ Welcome to the treestyletab wiki!
 
  * [[Code snippets for custom style rules]]
  * [[API for other addons]]
+   * [[SubPanel API]]
  * [[How to convert session information from old TST 0.19.x to new TST 2.x]]
    * [[TST 0.19.xからTST 2.xへのセッション情報の移行手順]] - Japanese translation
  * [[How to inspect tree of tabs]]
