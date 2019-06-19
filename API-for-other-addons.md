@@ -8,6 +8,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [Basics](#basics)
     * [Auto re-registering on the startup of TST](#auto-re-registering-on-the-startup-of-tst)
     * [Listening of notification messages](#listening-of-notification-messages)
+    * [Unregister from TST](#Unregister from TST)
     * [Information in private windows](#information-in-private-windows)
     * [Extra permissions](#extra-permissions)
   * [Uninit special features for TST when TST is going to be disabled](#uninit-special-features-for-tst-when-tst-is-going-to-be-disabled)
@@ -165,13 +166,50 @@ After your addon is successfully registered, it will receive messages from TST v
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
 
-To unlisten events, you need to send `unregister-self` message from your addon:
+#### Unregister from TST
+
+You can unregister from TST to stop listening to events. This will also remove any extra style rules that you applied to TST's sidebar and remove any [sub panel that was reigstered](https://github.com/piroor/treestyletab/wiki/SubPanel-API).
+
+To unregister from TST you need to send the `unregister-self` message from your addon:
 
 ```javascript
 let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'unregister-self'
 });
 ```
+
+If your extension is disabled or uninstalled you don't get enough time to send the `unregister-self` message. Therefore TST provides another way to unregister that detects when your extension is no longer available. This method is similair to how the [`wait-for-shutdown` message that can be sent to TST works](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#wait-for-shutdown-type-message). Your extension needs to add the `wait-for-shutdown` listeningType and respond to that event with a message that is not resolved/rejected until your extension is disabled:
+
+```javascript
+const waitForShutdownPromise = new Promise((resolve, reject) => {
+  // If this promise doesn't do anything then there seems to be a timeout
+  // so it only works if the tracked extension (this extension) is disabled
+  // within about 10 seconds after this promise is used as a response to a
+  // message. After that it will not throw an error for the waiting extension.
+  // See also: https://github.com/piroor/treestyletab/issues/2313
+
+  // If we use the following then the returned promise will be rejected when
+  // the extension is disabled even for longer times:
+  window.addEventListener('beforeunload', () => resolve(true));
+});
+
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'wait-for-shutdown':
+          return waitForShutdownPromise;
+        ...
+      }
+      break;
+  }
+});
+```
+
+If the wait promise is resolved with a `true` value or if it is rjeceted  with an error then the extension will be unregistered but if the promise is resolved with a `false` value then TST will not unregister the extension. 
+
+The `wait-for-shutdown` event is available on TST 3.1.2 or later.
 
 #### Information in private windows
 
