@@ -168,9 +168,12 @@ After your addon is successfully registered, it will receive messages from TST v
 
 #### Unregister from TST
 
-You can unregister from TST to stop listening to events. This will also remove any extra style rules that you applied to TST's sidebar and remove any [sub panel that was reigstered](https://github.com/piroor/treestyletab/wiki/SubPanel-API).
+You can unregister your addon from TST, to stop listening of notification messages. This will also remove all of following:
 
-To unregister from TST you need to send the `unregister-self` message from your addon:
+* The extra style rules that you applied to TST's sidebar.
+* The [sub panel that was reigstered](https://github.com/piroor/treestyletab/wiki/SubPanel-API).
+
+For unregisteration you need to send a `unregister-self` message from your addon:
 
 ```javascript
 let success = await browser.runtime.sendMessage(TST_ID, {
@@ -178,18 +181,33 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
-If your extension is disabled or uninstalled you don't get enough time to send the `unregister-self` message. Therefore TST provides another way to unregister that detects when your extension is no longer available. This method is similair to how the [`wait-for-shutdown` message that can be sent to TST works](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#wait-for-shutdown-type-message). Your extension needs to add the `wait-for-shutdown` listeningType and respond to that event with a message that is not resolved/rejected until your extension is disabled:
+But actually you may not send such a message effectively, because [`beforeunload`, `unload` and any other DOM event, or `runtime.connect()` way is not available to detect unloading of your addon](https://github.com/piroor/treestyletab/issues/2313).
+Therefore TST provides another way for unregisteration that detects when your extension is no longer available: a `wait-for-shutdown` type notification, on Tree Style Tab 3.1.2 and later.
+
+This method is similair to how the [`wait-for-shutdown` message that can be sent to TST works](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#wait-for-shutdown-type-message). Your extension needs to add the value `wait-for-shutdown` to `listeningTypes` of the 'register-self' message, and respond to the notification with a message that is not resolved/rejected until your extension is unloaded:
 
 ```javascript
-const waitForShutdownPromise = new Promise((resolve, reject) => {
+async function registerToTST() {
+  try {
+    let result = await browser.runtime.sendMessage(TST_ID, {
+      type: 'register-self',
+      name: browser.i18n.getMessage('extensionName'),
+      listeningTypes: ['wait-for-shutdown'] // IMPORTANT!
+    });
+  }
+  catch(e) {
+    // TST is not available
+  }
+}
+
+const promisedShutdown = new Promise((resolve, reject) => {
   // If this promise doesn't do anything then there seems to be a timeout
   // so it only works if the tracked extension (this extension) is disabled
   // within about 10 seconds after this promise is used as a response to a
   // message. After that it will not throw an error for the waiting extension.
-  // See also: https://github.com/piroor/treestyletab/issues/2313
 
   // If we use the following then the returned promise will be rejected when
-  // the extension is disabled even for longer times:
+  // this extension is disabled even for longer times:
   window.addEventListener('beforeunload', () => resolve(true));
 });
 
@@ -198,18 +216,21 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
     case TST_ID:
       switch (message.type) {
         ...
-        case 'wait-for-shutdown':
-          return waitForShutdownPromise;
+        case 'wait-for-shutdown': // IMPORTANT!
+          return promisedShutdown;
         ...
       }
       break;
   }
 });
+
+registerToTST();
 ```
 
-If the wait promise is resolved with a `true` value or if it is rjeceted  with an error then the extension will be unregistered but if the promise is resolved with a `false` value then TST will not unregister the extension. 
+* If the promise is resolved with a `true` value or if it is rejected with an error, then TST will unregister your extension automatically.
+* If the promise is resolved with a `false` value, then TST will not unregister your extension, so this way will effective for reloading or other cases.
+* Please note that any `wait-for-shutdown` notification won't be sent on TST 3.1.1 and older.
 
-The `wait-for-shutdown` event is available on TST 3.1.2 or later.
 
 #### Information in private windows
 
