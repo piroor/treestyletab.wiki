@@ -36,7 +36,8 @@ async function registerToTST() {
       subPanel: {
         title: 'Panel Name',
         url:   `moz-extension://${location.host}/path/to/panel.html`
-      }
+      },
+      listeningTypes: ['wait-for-shutdown']
     });
   }
   catch(_error) {
@@ -44,13 +45,23 @@ async function registerToTST() {
   }
 }
 
+// This is required to remove the subpanel you added on uninstalled.
+const promisedShutdown = new Promise((resolve, reject) => {
+  window.addEventListener('beforeunload', () => resolve(true));
+});
+
 browser.runtime.onMessageExternal.addListener((message, sender) => {
   switch (sender.id) {
     case TST_ID:
       switch (message.type) {
-        case 'ready': // TST is initialized after your addon.
+        // TST is initialized after your addon.
+        case 'ready':
           registerToTST();
           break;
+
+        // This is required to remove the subpanel you added on uninstalled.
+        case 'wait-for-shutdown'
+          return promisedShutdown;
       }
       break;
   }
@@ -60,6 +71,8 @@ registerToTST(); // Your addon is initialized after TST.
 ```
 
 Please note that the sent message has an extra parameter `subPanel`. It should be an object containing two properties `title` and `url`. When the parameter exists, TST automatically loads the URL into an inline frame embedded in TST's sidebar panel.
+
+And, [listening of `wait-for-shutdown` type notification](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#unregister-from-TST) is required for uninstallation.
 
 
 # How to implement a subpanel
