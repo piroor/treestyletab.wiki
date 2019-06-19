@@ -8,7 +8,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [Basics](#basics)
     * [Auto re-registering on the startup of TST](#auto-re-registering-on-the-startup-of-tst)
     * [Listening of notification messages](#listening-of-notification-messages)
-    * [Unregister from TST](#Unregister from TST)
+    * [Unregister from TST](#unregister-from-TST)
     * [Information in private windows](#information-in-private-windows)
     * [Extra permissions](#extra-permissions)
   * [Uninit special features for TST when TST is going to be disabled](#uninit-special-features-for-tst-when-tst-is-going-to-be-disabled)
