@@ -38,4 +38,4 @@ When the tree structure has become corrupted, follow these steps:
 
 # Conclusion
 
-If you don't panic on a tree structure corruption but immediately copy the existing session backup files to a safe place, there are good chances that you can recreate the original structure. With a setup that automatically copies versioned backup files to a safe place, 
+If you don't panic on a tree structure corruption but immediately copy the existing session backup files to a safe place, there are good chances that you can recreate the original structure. With a setup that automatically copies versioned backup files to a safe place, you will be able to do the recovering within a few minutes.
