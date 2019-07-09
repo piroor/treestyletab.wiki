@@ -77,7 +77,7 @@ And, [listening of `wait-for-shutdown` type notification](https://github.com/pir
 
 # How to implement a subpanel
 
-Subpanel page is loaded into a sandboxed inline frame. You can load any script from the document, but those scripts are executed with quite restricted permissions, in particular [limited WebExtensions API allowed for content scripts](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#WebExtension_APIs) are just available. So basically you'll need to implement things like:
+Subpanel page is loaded into an inline frame. You can load any script from the document, but those scripts are executed with quite restricted permissions, in particular [limited WebExtensions API allowed for content scripts](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#WebExtension_APIs) are just available. And you cannot access to the parent frame (TST's contents) due to the same origin policy. So basically you'll need to implement things like:
 
 * The background page: Similar to a server process. It will call WebExtensions API based on requests from the frontend, and returns the result.
 * The subpanel page: Similar to a frontend webpage. It handles user interactions and send requests to the background page.
