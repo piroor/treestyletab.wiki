@@ -37,9 +37,15 @@
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
+      * [TST 3.0.15 or later](#tst-3015-or-later)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
+      * [TST 3.0.15 or later](#tst-3015-or-later-1)
+      * [Before TST 3.0.15](#before-tst-3015)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
+      * [TST 3.0.5 and later](#tst-305-and-later)
+      * [TST 3.0.4 and older](#tst-304-and-older)
 * [For userChrome.css](#for-userchromecss)
+  * [On Firefox 69 and later](#on-firefox-69-and-later)
   * [Hide horizontal tabs at the top of the window #1349, #1672, #2147](#hide-horizontal-tabs-at-the-top-of-the-window-1349-1672-2147)
     * [slightly better/worse option for hiding tabs, depending on what you want.](#slightly-betterworse-option-for-hiding-tabs-depending-on-what-you-want)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
@@ -628,6 +634,10 @@ For Japanese people: [userChrome.cssの説明の日本語訳](https://developer.
 Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's control, because TST is now just a sidebar panel and there is no WebExtensions API to control them. However there are some workarounds based on custom stylesheet. *Please note that there is no guarantee in future versions of Firefox.*
 
 (And please remember that @piroor the original author of TST does not using any customization described in this section, to avoid such risk.)
+
+## On Firefox 69 and later
+
+You need to set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` with `about:config`, otherwise `userChrome.css` in your profile is simply ignored by Firefox.
 
 ## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349), [#1672](https://github.com/piroor/treestyletab/issues/1672#issuecomment-350940946), [#2147](https://github.com/piroor/treestyletab/issues/2147)
 
