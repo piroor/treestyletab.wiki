@@ -10,6 +10,7 @@
   * [Color tabs from specific domain](#color-tabs-from-specific-domain)
   * [Hovered tab](#hovered-tab)
   * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
+  * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
@@ -193,6 +194,20 @@ This colors a tab based on its container's color.
   height: unset !important;  
     
   opacity: 0.5;
+}
+```
+
+## Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
+
+```css
+.contextual-identity-marker {
+  top: auto !important;
+  left: 0.5em !important;
+  right: 0.5em !important;
+  bottom: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: calc(var(--favicon-size) / 10) !important;
 }
 ```
 
