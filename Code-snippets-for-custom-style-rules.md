@@ -131,11 +131,12 @@ Only favicon:
 }
 ```
 
-## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236)
+## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 
 ```css
 .tab {
-  height: 25px;
+  --tab-size: 25px !important;
+  height: var(--tab-size);
 }
 ```
 
