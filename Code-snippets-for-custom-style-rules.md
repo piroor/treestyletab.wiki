@@ -5,7 +5,7 @@
   * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
   * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
-  * [Change tab height #236](#change-tab-height-236)
+  * [Change tab height #236, #2389](#change-tab-height-236-2389)
   * [Highlight active tab](#highlight-active-tab)
   * [Color tabs from specific domain](#color-tabs-from-specific-domain)
   * [Hovered tab](#hovered-tab)
