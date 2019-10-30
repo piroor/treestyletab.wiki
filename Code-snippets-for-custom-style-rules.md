@@ -88,7 +88,7 @@ Make the dividing line less (or more) prominent.
 ```css
 /* Less visible tab dividers. 
    A black border with a very low alpha slightly darkens any color. */
-.tab {
+tab-item {
   border: solid 1px #00000012; 
 }
 ```
@@ -98,7 +98,7 @@ Make the dividing line less (or more) prominent.
 ```css
 /* As little space before the tab name as possible.
    The fold/unfold icon is not affected. */
-.tab:not(.pinned) {
+tab-item:not(.pinned) {
   padding-left: 0px !important; /* !important is required when there are enough tabs to cause a scrollbar */
 }
 ```
@@ -107,11 +107,11 @@ Make the dividing line less (or more) prominent.
 
 ```css
 /* Change styling of pending (unloaded) tabs */
-.tab.discarded {
+tab-item.discarded {
   opacity: 0.75;
 }
 
-.tab.discarded .label-content {
+tab-item.discarded .label-content {
   color: red;
 }
 ```
@@ -119,14 +119,14 @@ Make the dividing line less (or more) prominent.
 Only favicon:
 ```css
 /* Change styling of the favicon of pending (unloaded) tabs */
-.tab.discarded .favicon {
+tab-item.discarded tab-favicon {
   opacity: 0.5 !important;
 }
 ```
 
 ## Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
 ```css
-.tab.unread .label-content {
+tab-item.unread .label-content {
   font-style: italic;
 }
 ```
@@ -134,7 +134,7 @@ Only favicon:
 ## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 
 ```css
-.tab {
+tab-item {
   --tab-size: 25px !important;
   height: var(--tab-size);
 }
@@ -144,17 +144,17 @@ Only favicon:
 This makes the active tab very noticeable increasing its height and modifying the color and font
 
 ```css
-.tab.active {
+tab-item.active {
   height: 39px !important;
   background-color: #193B99;
 }
-.tab.active .label-content {
+tab-item.active .label-content {
   font-weight: bold;
   font-size: 14px;
 }
-.tab.active .twisty,
-.tab.active .label-content,
-.tab.active .counter {
+tab-item.active tab-twisty,
+tab-item.active .label-content,
+tab-item.active tab-counter {
   color: #fff;
 }
 ```
@@ -162,7 +162,7 @@ This makes the active tab very noticeable increasing its height and modifying th
 This snippet changes the color for all tabs from a given domain (https://github.com in the example)
 
 ```css
-.tab[data-current-uri^="https://github.com"] {
+tab-item[data-current-uri^="https://github.com"] {
   background-color: hsl(300, 30%, 75%);
 }
 ```
@@ -171,7 +171,7 @@ This snippet changes the color for all tabs from a given domain (https://github.
 This makes the hovered tab noticeable by modifying the color and font
 
 ```css
-.tab:hover {
+tab-item:hover {
   background: #193B99 !important;
   opacity: 1;
 }
@@ -220,16 +220,16 @@ All of the options in this section need the raw count of tabs available. This is
   counter-reset: vtabs atabs tabs;
   /* vtabs tracks visible tabs, atabs tracks active tabs, tabs tracks all tabs */
 }
-.tab:not(.collapsed):not(.discarded) {
+tab-item:not(.collapsed):not(.discarded) {
   counter-increment: vtabs atabs tabs;
 }
-.tab:not(.collapsed) {
+tab-item:not(.collapsed) {
   counter-increment: vtabs tabs;
 }
-.tab:not(.discarded) {
+tab-item:not(.discarded) {
   counter-increment: atabs tabs;
 }
-.tab {
+tab-item {
   counter-increment: tabs;
 }
 ```
@@ -240,10 +240,10 @@ All of the options in this section need the raw count of tabs available. This is
 This displays the number of each visible tab along side each tab.
 
 ```css
-.tab .extra-items-container {
+tab-item .extra-items-container {
   z-index: unset !important;
 }
-.tab .extra-items-container::after {
+tab-item .extra-items-container::after {
   background: Highlight;
   color: HighlightText;
   content: counter(vtabs);
@@ -263,11 +263,11 @@ This displays the number of each visible tab along side each tab.
 
 To show tab numbering only on hovered tabs, use this CSS:
 ```css
-.tab .extra-items-container::after {
+tab-item .extra-items-container::after {
   opacity: 0;
   transition: 0.2s;
 }
-.tab:hover .extra-items-container::after {
+tab-item:hover .extra-items-container::after {
   opacity: 1;
 }
 ```
@@ -315,7 +315,7 @@ To show both the active tab and total count, use this CSS:
 Hide but still take up space:
 
 ```css
-.tab .counter {
+tab-item tab-counter {
   opacity: 0;
 }
 ```
@@ -323,7 +323,7 @@ Hide but still take up space:
 Hide and don't take up any space:
 
 ```css
-.tab .counter {
+tab-item tab-counter {
   display: none;
 }
 ```
@@ -331,7 +331,7 @@ Hide and don't take up any space:
 ## Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
 
 ```css
-.tab .twisty {
+tab-item tab-twisty {
   margin-right: -1.5em;
   opacity: 0;
   position: relative;
@@ -343,24 +343,24 @@ Hide and don't take up any space:
 
 ```css
 /* TST 2.4.17 - Fix for #1822 - Fix for Photon themed new tab favicon */
-#tabbar .tab:not(.loading) .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] {
+#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] {
   display: none;
 }
-#tabbar .tab:not(.loading) .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
   display: inline-block !important;
 
   background: url("chrome://branding/content/icon32.png") no-repeat center / 100% !important;
   mask: none !important;
 }
-#tabbar .tab:not(.loading)[data-current-uri="about:privatebrowsing"] .favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+#tabbar tab-item:not(.loading)[data-current-uri="about:privatebrowsing"] tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
   background: url("chrome://browser/skin/privatebrowsing/favicon.svg") no-repeat center / 100% !important;
 }
 
 
 
 /* TST 2.4.17 - Fix for #1822 - Fix for Photon themed default favicon */
-.tab:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-uri^="about:addons"]):not([data-current-uri^="about:preferences"]) 
-.favicon .favicon-default::before {
+tab-item:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-uri^="about:addons"]):not([data-current-uri^="about:preferences"]) 
+tab-favicon .favicon-default::before {
   background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
   mask: none !important;
 }
@@ -370,7 +370,7 @@ Hide and don't take up any space:
 
 ```css
 /* Hide the favicon on new tabs. */
-.tab:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) .favicon {
+tab-item:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) tab-favicon {
   visibility: hidden;
 }
 ```
@@ -391,7 +391,7 @@ Hide and don't take up any space:
   top: 20px !important;
   bottom: 0 !important;
 }
-.tab.pinned {
+tab-item.pinned {
   margin-top: 20px;
 }
 ```
@@ -434,10 +434,10 @@ Hide and don't take up any space:
 ### Put closebox left side, even if I choose "Left side" style
 
 ```css
-:root.left .tab .twisty {
+:root.left tab-item tab-twisty {
   order: 10000;
 }
-:root.left .tab .closebox {
+:root.left tab-item tab-closebox {
   order: -1;
 }
 ```
@@ -445,10 +445,10 @@ Hide and don't take up any space:
 ### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
 
 ```css
-:root.right .tab .twisty {
+:root.right tab-item tab-twisty {
   order: -1;
 }
-:root.right .tab .closebox {
+:root.right tab-item tab-closebox {
   order: 10000;
 }
 ```
@@ -456,7 +456,7 @@ Hide and don't take up any space:
 ### Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
 
 ```css
-.tab .closebox {
+tab-item tab-closebox {
   display: none;
 }
 ```
@@ -464,7 +464,7 @@ Hide and don't take up any space:
 ### Change close button style [#1564](https://github.com/piroor/treestyletab/issues/1564)
 
 ```css
-.closebox::after {
+tab-closebox::after {
   /*
     There are some possible characters for this purpose:
     https://en.wikipedia.org/wiki/X_mark
@@ -509,7 +509,7 @@ Hide and don't take up any space:
 ### Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
 
 ```css
-.tab:not(:hover) .closebox {
+tab-item:not(:hover) tab-closebox {
   display: none;
 }
 ```
@@ -518,22 +518,22 @@ Hide and don't take up any space:
 #### before version 2.4.0
 
 ```css
-.closebox {
+tab-closebox {
   border-radius: 10px; /* vary between 0 and 10 to make the background rounder */
   height: 1.5em;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.closebox::before {
+tab-closebox::before {
   height: 1.1em;
   font-size: 1.2em; /* personal preference, feel free to omit or change */
 }
 /* I find these work well on my monitor (slightly darker than the normal tab color) but YMMV */
-.closebox:hover {
+tab-closebox:hover {
   background: #c8c8c8;
 }
-.active .closebox:hover {
+.active tab-closebox:hover {
   background: #96afc8;
 }
 ```
@@ -541,15 +541,15 @@ Hide and don't take up any space:
 
 A background was added by default and the X was switched to an SVG.
 ```css
-.tab .closebox::before {
+tab-item tab-closebox::before {
   border-radius: 10px; /* vary between 0 and 10 to make the background rounder */
 }
 /* I find these work well on my monitor (slightly darker than the normal tab color) but YMMV */
-.tab .closebox:hover::before {
+tab-item tab-closebox:hover::before {
   background: #c8c8c8;
   opacity: 1; /* defaults to 0.1 */
 }
-.tab.active .closebox:hover::before {
+tab-item.active tab-closebox:hover::before {
   background: #96afc8;
 }
 ```
@@ -800,22 +800,22 @@ And the associated tab theme to put into TST Addon preferences "Extra style rule
 #tabbar { border: 0; overflow-y: scroll !important; margin-left: -18px !important; scrollbar-width: auto; }
 
 /* Hide .twisty and adjust margins so favicons have 7px on left. */
-.tab .twisty {
+tab-item .twisty {
     visibility: hidden;
     margin-left: -12px;
 }
 
 /* Push tab labels slightly to the right so they're completely hidden in collapsed state */
-.tab .label {
+tab-item .label {
     margin-left: 7px;
 }
 
 /* Hide close buttons on tabs. */
-.tab .closebox {
+tab-item .closebox {
     visibility: collapse;
 }
 
-.tab:hover .closebox {
+tab-item:hover .closebox {
     visibility: initial;
 }
 
@@ -835,15 +835,15 @@ And the associated tab theme to put into TST Addon preferences "Extra style rule
     border-right: 1px solid #1d1d1d;
     box-shadow: none !important;
 }
-.tab {
+tab-item {
     box-shadow: none !important;
 }
-.tab:hover {
+tab-item:hover {
    filter: opacity(80%) drop-shadow(0px 0px 0px #3498DB);
 }
 
 /* Adjust style for tab that has sound playing. */
-.tab.sound-playing .favicon::after {
+tab-item.sound-playing .favicon::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -856,33 +856,33 @@ And the associated tab theme to put into TST Addon preferences "Extra style rule
 }
 
 /* Adjust style for tab that is muted. */
-.tab.muted {
+tab-item.muted {
     opacity: 0.5;
 }
 
 /* Better alignment of Favicons when collapsed */
-.tab[data-level][data-level="0"] {
+tab-item[data-level][data-level="0"] {
   margin-left: 2% !important;
 }
-.tab[data-level][data-level="1"] {
+tab-item[data-level][data-level="1"] {
   margin-left: 4% !important;
 }
-.tab[data-level][data-level="2"] {
+tab-item[data-level][data-level="2"] {
   margin-left: 6% !important;
 }
-.tab[data-level][data-level="3"] {
+tab-item[data-level][data-level="3"] {
   margin-left: 8% !important;
 }
-.tab[data-level][data-level="4"] {
+tab-item[data-level][data-level="4"] {
   margin-left: 10% !important;
 }
-.tab[data-level][data-level="5"] {
+tab-item[data-level][data-level="5"] {
   margin-left: 12% !important;
 }
-.tab[data-level][data-level="6"] {
+tab-item[data-level][data-level="6"] {
   margin-left: 14% !important;
 }
-.tab[data-level][data-level="6"] {
+tab-item[data-level][data-level="6"] {
   margin-left: 16% !important;
 }
 ```
