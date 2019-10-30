@@ -148,12 +148,12 @@ This makes the active tab very noticeable increasing its height and modifying th
   height: 39px !important;
   background-color: #193B99;
 }
-.tab.active .label {
+.tab.active .label-content {
   font-weight: bold;
   font-size: 14px;
 }
 .tab.active .twisty,
-.tab.active .label,
+.tab.active .label-content,
 .tab.active .counter {
   color: #fff;
 }
