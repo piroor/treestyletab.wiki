@@ -1431,3 +1431,21 @@ browser.runtime.sendMessage(TST_ID, {
 ```
 
 After that TST won't show the confirmation dialog for specified tabs.
+
+## Manipulate bookmarks
+
+### Open bookmarks with structure
+
+This API is available on TST 3.2.4 or later.
+
+`open-all-bookmarks-with-structure` type message opens all bookmarks in the specified folder with structure.
+For example:
+
+```javascript
+browser.runtime.sendMessage(TST_ID, {
+  type: 'open-all-bookmarks-with-structure',
+  id:   '4Mgbi1Guv2wi', // required, an id of a folder or a regular bookmark
+});
+```
+
+Please note that TST tries to open all bookmarks in its parent folder, if you specify an id of a regular bookmark.
