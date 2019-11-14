@@ -744,6 +744,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar {
   min-width: 260px !important;
   max-width: 260px !important;
+  z-index: 1;
 }
 ```
 
@@ -792,6 +793,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
     min-width: var(--wide-tab-width) !important;
     max-width: var(--wide-tab-width) !important;
     margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
+    z-index: 1;
 }
 ```
 And the associated tab theme to put into TST Addon preferences "Extra style rules for sidebar contents":
