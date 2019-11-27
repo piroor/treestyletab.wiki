@@ -1445,8 +1445,10 @@ For example:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, {
-  type: 'open-all-bookmarks-with-structure',
-  id:   '4Mgbi1Guv2wi', // required, an id of a folder or a regular bookmark
+  type:        'open-all-bookmarks-with-structure',
+  id:          '4Mgbi1Guv2wi', // required, an id of a folder or a regular bookmark
+  discarded:   true, // optional, keep tabs pended or not (default: user's preference)
+  recursively: false, // optional, retrieve subfolders recursively or not (default: false)
 });
 ```
 
