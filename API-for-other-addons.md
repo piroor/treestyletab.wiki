@@ -1452,4 +1452,6 @@ browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
+Options `discarded` and `recursively` are available on TST 3.2.6 and later.
+
 Please note that TST tries to open all bookmarks in its parent folder, if you specify an id of a regular bookmark.
