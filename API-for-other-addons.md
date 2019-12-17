@@ -880,6 +880,9 @@ Each tree item is presented as an object with following properties:
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
  * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
+ * `bundledTabId`: the bundled tab's `tabs.Tab.id` (integer). If the tab has no bundled tab, this becomes `-1`. (Note: this property is available on Tree Style Tab 3.2.6 and later.) What the bundled tab is:
+   * For a pinned tab, the related group tab opened to group regular child tabs opened from the pinned tab.
+   * For a group tab, the related pinned tab which is the real parent tab of children tabs under the group tab itself.
  * Properties of corresponding `tabs.Tab` object except `title`, `url`, `favIconUrl`, and `cookieStoreId`.
 
 For example:
