@@ -1140,7 +1140,9 @@ Here is a list of properties notified message have:
  * `tabs`: A flatten array of [tree items](#data-format) corresponding to tabs in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `deltaX`: A number, the value of [`WheelEvent#deltaX`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY). (Available on TST 3.2.6 and later.)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
+ * `deltaZ`: A number, the value of [`WheelEvent#deltaZ`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY). (Available on TST 3.2.6 and later.)
  * `deltaMode`: An integer, the value of [`WheelEvent#deltaMode`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode).
  * `scrollTop`: An integer, the current scroll position of the tab bar.
  * `scrollTopMax`: An integer, the maximum scroll position of the tab bar.
@@ -1151,7 +1153,7 @@ Here is a list of properties notified message have:
  * `clientX`: An integer, the value of [`MouseEvent#clientX`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientX) indicating the coordinate the event fired at.
  * `clientY`: An integer, the value of [`MouseEvent#clientY`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientY) indicating the coordinate the event fired at.
 
-Based on these information, you'll [scroll the tab bar with custom algorythm](#scroll-the-tab-bar) or any other reactions.
+Based on these information, you'll [scroll the tab bar with custom algorithm](#scroll-the-tab-bar) or any other reactions.
 
 You must return any *non-`undefined` value* (including `false`, `0`, and so on) from the listener.
 Otherwise TST guesses the listener addon is already unloaded and *unlocks the scroll for your addon automatically*.
