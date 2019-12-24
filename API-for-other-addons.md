@@ -1114,7 +1114,7 @@ In other words, you must not forget to unlock the scroll before your addon is co
 
 This API is available on TST 2.0.2 or later.
 
-While your addon locks the scrolling, TST notifies `scroll` message to your addon.
+While your addon locks the scrolling, TST notifies `scrolled` message to your addon.
 
 ```javascript
 browser.runtime.onMessageExternal.addListener((message, sender) => {
