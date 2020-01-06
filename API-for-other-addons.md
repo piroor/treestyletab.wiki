@@ -854,6 +854,16 @@ There are three forms of its usage:
      position: 250 // integer, an absolute scroll position in pixels
    });
    ```
+   
+   On TST 3.2.7 and later, a special ID string `active` is available to specify the active browser window, like:
+   
+   ```javascript
+   let success = await browser.runtime.sendMessage(TST_ID, {
+     type:     'scroll',
+     window:   'active',
+     position: 250
+   });
+   ```
  * Scrolling by relative delta
    In this form, you must specify an ID of a window and delta, like:
    
@@ -862,6 +872,16 @@ There are three forms of its usage:
      type:   'scroll',
      window: 3,  // integer, an ID of a window
      delta:  -20 // integer, a relative scroll in pixels
+   });
+   ```
+   
+   On TST 3.2.7 and later, a special ID string `active` is available to specify the active browser window, like:
+   
+   ```javascript
+   let success = await browser.runtime.sendMessage(TST_ID, {
+     type:   'scroll',
+     window: 'active',
+     delta:  -20
    });
    ```
 
