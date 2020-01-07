@@ -528,8 +528,10 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target t
 
  * `current` / `active`: the active tab in the last focused window.
  * `next`: the next tab of the active tab.
- * `nextSibling`: the next sibling tab of the active tab.
+ * `nextVisible`: the next visible (not collapsed) tab of the active tab.
+ * `nextSibling`: the next sibling tab of the active tab. (available on TST 3.2.7 and later)
  * `previous` / `prev`: the previous tab of the active tab.
+ * `previousVisible` / `prevVisible`: the previous visible (not collapsed) tab of the active tab. (available on TST 3.2.7 and later)
  * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
  * `senderTab`: the tab containing the content script which calls the API. (available on TST 2.4.9 and later)
  * `highlighted` / `multiselected`: multiselected tabs in the last focused window. (available on TST 2.6.9 and later, with Firefox 63 or later)
