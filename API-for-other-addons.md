@@ -730,7 +730,7 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 The `tab` parameter accepts [alias name of tabs](#basics-to-specify-tabs), so `nextSibling` will focus to the next sibling tab, `previousSibling` will focus to the previous sibling tab.
 
 If you specify an option `silently:true`, children of focused tab will be kept collapsed.
-Otherwise TST expands the tree of focused tab automatically.
+Otherwise TST expands the tree of focused tab automatically. Combinations with tab aliases `nextVisible` and `previousVisible` should allow you to move focus only around visible (not collapsed) tabs, on TST 3.2.7 and later.
 
 ### Duplicate tab as child/sibling tab
 
