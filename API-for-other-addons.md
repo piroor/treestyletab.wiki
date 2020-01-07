@@ -29,6 +29,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Detach existing child tab from its parent](#detach-existing-child-tab-from-its-parent)
   * [Collapse expanded tree](#collapse-expanded-tree)
   * [Expand collapsed tree](#expand-collapsed-tree)
+  * [Toggle collapsed state of tree](#toggle-collapsed-state-of-tree)
+  * [Set "Locked as Collapsed" state of tree](#set-locked-as-collapsed-state-of-tree)
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
@@ -650,6 +652,50 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 It always succeeds if the tab has no child or it is already expanded.
 
+### Toggle collapsed state of tree
+
+This API is available on TST 3.2.7 or later.
+
+`toggle-tree-collapsed` message toggles collapsed state of an existing tree.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'toggle-tree-collapsed',
+  tab:  2 // required, tabs.Tab.id or alias
+});
+```
+
+It always succeeds if the tab has no child.
+
+### Set "Locked as Collapsed" state of tree
+
+This API is available on TST 3.2.7 or later.
+
+You can set "Locked as Collapsed" state of a tree with `lock-tree-collapsed` and `unlock-tree-collapsed` message.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'lock-tree-collapsed',
+  tab:  2 // required, tabs.Tab.id or alias
+});
+
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'unlock-tree-collapsed',
+  tab:  2 // required, tabs.Tab.id or alias
+});
+```
+
+`toggle-lock-tree-collapsed` message toggles the "Locked as Collapsed" state of an existing tree.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'toggle-lock-tree-collapsed',
+  tab:  2 // required, tabs.Tab.id or alias
+});
+```
+
+They always succeed if the tab has no child.
+
 ### Move tree to different position
 
 There is no specific API to move tree of tabs to different position.
@@ -898,6 +944,7 @@ Each tree item is presented as an object with following properties:
  * `states`: an array of TST-specific states applied to the tab. Possible values are:
    * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
+   * `locked-collapsed`: The subtree of the tab is locked as collapsed. (Available on TST 3.2.7 and later.)
    * `group-tab`: A special class on a dummy tab for grouping.
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
@@ -1507,6 +1554,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`get-tree`](#apis-to-get-tree-information)
 * [`grant-to-remove-tabs`](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [`group-tabs`](#create-new-group-from-given-tabs)
+* [`lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`move-after`](#move-tree-to-different-position)
 * [`move-before`](#move-tree-to-different-position)
 * [`move-down`](#move-tree-to-different-position)
@@ -1524,6 +1572,9 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`scroll`](#scroll-the-tab-bar)
 * [`scroll-lock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
+* [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
+* [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
+* [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`unregister-self`](#unregister-from-tst)
 * [`wait-for-shutdown`](#wait-for-shutdown-type-message)
 
