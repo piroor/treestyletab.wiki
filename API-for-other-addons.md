@@ -530,11 +530,17 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target t
 
  * `current` / `active`: the active tab in the last focused window.
  * `next`: the next tab of the active tab.
+   * `nextCyclic`: same to the `next` but the first tab is returned when there is no next tab. (available on TST 3.2.7 and later)
  * `nextVisible`: the next visible (not collapsed) tab of the active tab.
+   * `nextVisibleCyclic`: same to the `nextVisible` but the first visible tab is returned when there is no next visible tab. (available on TST 3.2.7 and later)
  * `nextSibling`: the next sibling tab of the active tab. (available on TST 3.2.7 and later)
+   * `nextSiblingCyclic`: same to the `nextSibling` but the first sibling is returned when there is no next sibling. (available on TST 3.2.7 and later)
  * `previous` / `prev`: the previous tab of the active tab.
+   * `previousCyclic` / `prevCyclic`: same to the `prev` but the last tab is returned when there is no previous tab. (available on TST 3.2.7 and later)
  * `previousVisible` / `prevVisible`: the previous visible (not collapsed) tab of the active tab. (available on TST 3.2.7 and later)
+   * `previousVisibleCyclic` / `prevVisibleCyclic`: same to the `previousVisible` but the last visible tab is returned when there is no previous visible tab. (available on TST 3.2.7 and later)
  * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
+   * `previousSiblingCyclic` / `prevSiblingCyclic`: same to the `previousSibling` but the last sibling is returned when there is no previous sibling. (available on TST 3.2.7 and later)
  * `senderTab`: the tab containing the content script which calls the API. (available on TST 2.4.9 and later)
  * `highlighted` / `multiselected`: multiselected tabs in the last focused window. (available on TST 2.6.9 and later, with Firefox 63 or later)
 
