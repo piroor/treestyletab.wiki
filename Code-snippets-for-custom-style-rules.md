@@ -332,6 +332,17 @@ tab-item tab-counter {
 
 ```css
 tab-item tab-twisty {
+  margin-right: -1em;
+  opacity: 0 !important;
+  position: relative;
+  z-index: 10000;
+}
+```
+
+For TST 3.2.6 or older:
+
+```css
+tab-item tab-twisty {
   margin-right: -1.5em;
   opacity: 0;
   position: relative;
