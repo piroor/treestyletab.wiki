@@ -43,6 +43,7 @@
       * [TST 3.0.15 or later](#tst-3015-or-later-1)
       * [Before TST 3.0.15](#before-tst-3015)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
+      * [TST 3.2.5 and later](#tst-325-and-later)
       * [TST 3.0.5 and later](#tst-305-and-later)
       * [TST 3.0.4 and older](#tst-304-and-older)
 * [For userChrome.css](#for-userchromecss)
@@ -602,6 +603,7 @@ To remove the setting from Firefox, use:
 /* hide scrollbar until hovering over tabs */
 #tabbar.overflow { scrollbar-width: none; } 
 #tabbar.overflow:hover { scrollbar-width: thin; } 
+```
 
 #### TST 3.0.5 and later
 
