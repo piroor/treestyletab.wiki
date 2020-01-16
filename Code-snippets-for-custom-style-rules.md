@@ -596,6 +596,13 @@ To remove the setting from Firefox, use:
 
 ### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
 
+#### TST 3.2.5 and later
+
+```css
+/* hide scrollbar until hovering over tabs */
+#tabbar.overflow { scrollbar-width: none; } 
+#tabbar.overflow:hover { scrollbar-width: thin; } 
+
 #### TST 3.0.5 and later
 
 ```css
