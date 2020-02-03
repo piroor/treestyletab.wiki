@@ -673,7 +673,7 @@ Firefox's regular (horizontal) tab bar and sidebar's header are out of TST 2.x's
 
 ## On Firefox 69 and later
 
-You need to set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` with `about:config`, otherwise `userChrome.css` in your profile is simply ignored by Firefox. 
+You need to set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` with `about:config`, otherwise `userChrome.css` (and `userContent.css`) in your profile is simply ignored by Firefox. 
 
 **Also note:** In Firefox 72, if your `userChrome.css` file starts with `@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");`, you must remove that line otherwise the tab fix will not work. Removing the namespace is [safe](https://www.userchrome.org/adding-style-recipes-userchrome-css.html). 
 
