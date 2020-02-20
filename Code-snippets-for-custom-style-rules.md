@@ -61,6 +61,7 @@
   * [Full Auto-show/hide Theme](#full-auto-showhide-theme)
   * [Auto-hide sidebar when fullscreen #1548](#auto-hide-sidebar-when-fullscreen-1548)
   * [Auto-hide sidebar in windows with only one tab (requires another extension) #1768](#auto-hide-sidebar-in-windows-with-only-one-tab-requires-another-extension-1768)
+  * [Hide context menu items in the sidebar #2116](#hide-context-menu-items-in-the-sidebar-2116)
 * [For userContent.css](#for-usercontentcss)
   * [Change background color of dummy (group) tabs #1494](#change-background-color-of-dummy-group-tabs-1494)
  
@@ -930,6 +931,20 @@ It is possible to only apply some code when a certain [title preface](https://de
 ```css
 #main-window[titlepreface^="[1] "] #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   visibility: collapse !important;
+}
+```
+
+## Hide context menu items in the sidebar [#2116](https://github.com/piroor/treestyletab/issues/2116)
+
+You need to specify menu item for each command with its internal ID like `context_closeTabsToTheEnd`. You can see the list of command IDs at 
+[`tab-context-menu.js`](https://github.com/piroor/treestyletab/blob/b368052c868dffceff32a382726a9ad620d74177/webextensions/background/tab-context-menu.js#L35). For example:
+
+```css
+/* Close Tabs to End */
+*[id^="treestyletab_piro_sakura_ne_jp-menuitem-_context_closeTabsToTheEnd"],
+/* Close Other Tabs */
+*[id^="treestyletab_piro_sakura_ne_jp-menuitem-_context_closeOtherTabs"] {
+  display: none;
 }
 ```
 
