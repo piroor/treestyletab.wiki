@@ -3,6 +3,7 @@ Welcome to the treestyletab wiki!
  * [[Code snippets for custom style rules]]
  * [[API for other addons]]
    * [[SubPanel API]]
+   * [[Tab Extra Contents API]]
  * [[How to inspect tree of tabs]]
  * [[How to run Firefox with a clean profile]]
  * [[Module Design]]
