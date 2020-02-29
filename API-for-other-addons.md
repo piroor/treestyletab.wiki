@@ -62,6 +62,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
   * [When the pointer is moved over tabs](#when-the-pointer-is-moved-over-tabs)
   * [When tree structure is modified](#when-tree-structure-is-modified)
+  * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
 * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [Manipulate bookmarks](#manipulate-bookmarks)
@@ -1476,6 +1477,10 @@ On the other hand, `tree-detached` type messages specially have more properties:
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When tree is collapsed or expanded
+
+(TBD)
+
 ### When permissions for your addon are changed
 
 This API is available on TST 3.0.12 or later.
@@ -1604,6 +1609,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tab-mouseover`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseup`](#when-a-tab-is-clicked)
 * [`tree-attached`](#when-tree-structure-is-modified)
+* [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
 * [`try-move-focus-from-closing-current-tab`](#when-the-current-tab-is-closed)
 
