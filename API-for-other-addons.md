@@ -1479,7 +1479,14 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 ### When tree is collapsed or expanded
 
-(TBD)
+This API is available on TST 3.3.7 or later.
+
+When a tree is collapsed or expanded, a notification message with the type `tree-collapsed-state-changed` will be delivered to listeners. The message object will have properties:
+
+ * `tab`: [A tree item](#data-format) corresponding to the tab, attached or detached.
+ * `collapsed`: A boolean, indicating the tree is collapsed (`true`) or expanded (`false`).
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ### When permissions for your addon are changed
 
