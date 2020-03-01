@@ -143,7 +143,7 @@ Parameters are:
 
 * `id`: Integer, ID of the tab.
 
-This will clear both front and behind contents. If you need to clear only one of them, call 'set-extra-tab-contents' with null contents.
+This will clear both front and behind contents. If you need to clear only one of them, you need to call `set-extra-tab-contents` with null contents.
 
 ## Clear all extra contents from all tabs
 
