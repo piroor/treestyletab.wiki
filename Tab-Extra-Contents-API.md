@@ -75,11 +75,15 @@ browser.runtime.onExtraMessage.addListener((message, sender) => {
   if (sender.id != TST_ID)
     return;
 
-  browser.tabs.query({ windowId: message.windowId }).then(tabs => {
-    for (const tab of tabs) {
-      insertContents(tab.id);
-    }
-  });
+  switch (message.type) {
+    case 'sidebar-show':
+      browser.tabs.query({ windowId: message.windowId }).then(tabs => {
+        for (const tab of tabs) {
+          insertContents(tab.id);
+        }
+      });
+      break;
+  }
 });
 ```
 
