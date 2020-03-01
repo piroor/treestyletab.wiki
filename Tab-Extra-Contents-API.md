@@ -38,9 +38,12 @@ Parameters are:
 
 * `id`: Integer, ID of the tab.
 * `contents` (optional): String, HTML source of extra contents. Dangerous contents are automatically sanitized. If you specify null contents, previous contents will be cleared.
+  * Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
+  * The container element will inherit all state classes from the owner tab element, for example `subtree-collapsed`, `collapsed`, and others.
+* `style` (optional): String, CSS style definitions for inserted contents.
+  * Please use the placeholder `%CONTAINER%` to specify the container element itself.
 * `place` (optional): String, `"front"` (default value) or `"behind"`.
 
-Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
 
 ## Insert extra tab contents to all tabs automatically
 
