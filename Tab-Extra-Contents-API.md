@@ -1,8 +1,8 @@
 <!--ToC-->
 * [Abstract](#abstract)
 * [How to insert extra contents to tabs](#how-to-insert-extra-contents-to-tabs)
-  * [How to insert extra tab contents to all tabs automatically](#how-to-insert-extra-tab-contents-to-all-tabs-automatically)
-  * [How to handle events on extra contents](#how-to-handle-events-on-extra-contents)
+  * [Insert extra tab contents to all tabs automatically](#insert-extra-tab-contents-to-all-tabs-automatically)
+  * [Handle events on extra contents](#handle-events-on-extra-contents)
 * [How to clear extra contents from tabs](#how-to-clear-extra-contents-from-tabs)
   * [Clear all extra contents from all tabs](#clear-all-extra-contents-from-all-tabs)
  
@@ -42,7 +42,7 @@ Parameters are:
 
 Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
 
-## How to insert extra tab contents to all tabs automatically
+## Insert extra tab contents to all tabs automatically
 
 ```javascript
 // For all existing tabs in currently shown sidebars
@@ -89,7 +89,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
-## How to handle events on extra contents
+## Handle events on extra contents
 
 ```javascript
 async function registerToTST() {
