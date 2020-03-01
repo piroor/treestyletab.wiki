@@ -71,7 +71,7 @@ async function registerToTST() {
 }
 registerToTST();
 
-browser.runtime.onExtraMessage.addListener((message, sender) => {
+browser.runtime.onMessageExternal.addListener((message, sender) => {
   if (sender.id != TST_ID)
     return;
 
