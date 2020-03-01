@@ -29,18 +29,6 @@ function insertContents(tabId) {
     contents: `<button>foo</button>`
   });
 }
-
-// insert to all existing tabs
-browser.tabs.query({}).then(tabs => {
-  for (const tab of tabs) {
-    insertContents(tab.id);
-  }
-});
-
-// insert to new tabs automatically
-browser.tabs.onCreated.addListener(tab => {
-  insertContents(tab.id);
-});
 ```
 
 Parameters are:
@@ -50,6 +38,49 @@ Parameters are:
 * `place` (optional): String, `"front"` (default value) or `"behind"`.
 
 Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/702279d1c3f39d12abbf52951b6f1cac648ff4eb/webextensions/sidebar/tst-api-frontend.js#L70).
+
+## How to insert extra tab contents to all tabs automatically
+
+```javascript
+// For all existing tabs in currently shown sidebars
+browser.tabs.query({}).then(tabs => {
+  for (const tab of tabs) {
+    insertContents(tab.id);
+  }
+});
+
+// For new tabs opened after initialized
+browser.tabs.onCreated.addListener(tab => {
+  insertContents(tab.id);
+});
+
+// For existing tabs, after the sidebar is shown
+async function registerToTST() {
+  try {
+    await browser.runtime.sendMessage(TST_ID, {
+      type: 'register-self',
+      name: browser.i18n.getMessage('extensionName'),
+      icons: browser.runtime.getManifest().icons,
+      listeningTypes: ['sidebar-show']
+    });
+  }
+  catch(e) {
+    // TST is not available
+  }
+}
+registerToTST();
+
+browser.runtime.onExtraMessage.addListener((message, sender) => {
+  if (sender.id != TST_ID)
+    return;
+
+  browser.tabs.query({ windowId: message.windowId }).then(tabs => {
+    for (const tab of tabs) {
+      insertContents(tab.id);
+    }
+  });
+});
+```
 
 # How to clear extra contents from tabs
 
