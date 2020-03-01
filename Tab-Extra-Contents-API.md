@@ -96,7 +96,7 @@ async function registerToTST() {
       type: 'register-self',
       name: browser.i18n.getMessage('extensionName'),
       icons: browser.runtime.getManifest().icons,
-      listeningTypes: [...'sidebar-show']
+      listeningTypes: [..., 'tab-mousedown', 'tab-mouseup']
     });
   }
   catch(e) {
@@ -111,9 +111,12 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
   switch (message.type) {
     ...
+    case 'tab-mousedown':
     case 'tab-mouseup':
-      if (message.originalTarget)
-        console.log(message.originalTarget);
+      if (message.originalTarget) {
+        console.log(message.type, message.originalTarget);
+        return Promise.resolve(true); // cancel default event handling of TST
+      }
       break;
   }
 });
