@@ -29,6 +29,18 @@ function insertContents(tabId) {
     contents: `<button>foo</button>`
   });
 }
+
+// insert to all existing tabs
+browser.tabs.query({}).then(tabs => {
+  for (const tab of tabs) {
+    insertContents(tab.id);
+  }
+});
+
+// insert to new tabs automatically
+browser.tabs.onCreated.addListener(tab => {
+  insertContents(tab.id);
+});
 ```
 
 Parameters are:
