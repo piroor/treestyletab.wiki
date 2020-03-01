@@ -89,7 +89,7 @@ browser.runtime.onExtraMessage.addListener((message, sender) => {
 
 # How to clear extra contents from tabs
 
-You can clear all your extra contents from a tab with a message with the type `clear-extra-tab-contents`. For exmaple:
+All extra tab contents are removed automatically after your addon is unloaded. But you can clear all your extra contents from a tab at arbitrary timing, with a message with the type `clear-extra-tab-contents`. For exmaple:
 
 ```javascript
 function clearContents(tabId) {
