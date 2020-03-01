@@ -35,6 +35,8 @@ Parameters are:
 * `contents` (optional): String, HTML source of extra contents. Dangerous contents are automatically sanitized. If you specify null contents, previous contents will be cleared.
 * `place` (optional): String, `"front"` (default value) or `"behind"`.
 
+Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/702279d1c3f39d12abbf52951b6f1cac648ff4eb/webextensions/sidebar/tst-api-frontend.js#L70).
+
 # How to clear extra contents from tabs
 
 You can clear all your extra contents from a tab with a message with the type `clear-extra-tab-contents`. For exmaple:
