@@ -11,6 +11,8 @@
 
 TST provides ability to embed arbitrary contents inside tabs via its API. You can provide custom UI elements on TST's tabs - icons, buttons, thumbnails, and more.
 
+![(screenshot)](https://raw.githubusercontent.com/wiki/piroor/treestyletab/images/extra-tab-contents.png)
+
 This feature is available on TST 3.3.7 and later.
 
 # How to insert extra contents to tabs
