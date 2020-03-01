@@ -91,6 +91,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 ## Handle events on extra contents
 
+Notification messages with types `tab-mousedown`, `tab-mouseup` and `tab-click` will have an extra property `originalTarget` (string, the *source of the element* which the user operated on) when those actions happen on any extra tab contents.
+
 ```javascript
 async function registerToTST() {
   try {
@@ -116,7 +118,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
     case 'tab-mousedown':
     case 'tab-mouseup':
       if (message.originalTarget) {
-        console.log(message.type, message.originalTarget);
+        console.log(message.originalTarget); // => "<button>foo</button>"
         return Promise.resolve(true); // cancel default event handling of TST
       }
       break;
