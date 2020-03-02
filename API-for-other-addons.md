@@ -1593,6 +1593,8 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 
 * [`add-tab-state`](#add-states)
 * [`attach`](#attach-existing-tab-to-another-as-a-child)
+* [`clear-all-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#clear-all-extra-contents-from-all-tabs)
+* [`clear-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-clear-extra-contents-from-tabs)
 * [`collapse-tree`](#collapse-expanded-tree)
 * [`demote`](#indent-demote-tab)
 * [`detach`](#detach-existing-child-tab-from-its-parent)
@@ -1625,6 +1627,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`scroll`](#scroll-the-tab-bar)
 * [`scroll-lock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
+* [`set-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-insert-extra-contents-to-tabs)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
 * [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
