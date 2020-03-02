@@ -524,6 +524,10 @@ This message will be delivered to your addon even if you don't list this at the 
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+## Extra contents embedded in tabs
+
+TST 3.3.7 and later provides ability to insert arbitrary contents inside tabs. For more details, please see the [Tab Extra Contents API documentation](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API).
+
 ## Manipulate tree of tabs
 
 ### Basics to specify tabs
