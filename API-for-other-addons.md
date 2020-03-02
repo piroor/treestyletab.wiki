@@ -20,6 +20,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Remove existing item](#remove-existing-item)
   * [Remove all existing items](#remove-all-existing-items)
   * [Handle click event on menu item](#handle-click-event-on-menu-item)
+* [Extra contents embedded in tabs](#extra-contents-embedded-in-tabs)
 * [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Basics to specify tabs](#basics-to-specify-tabs)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
@@ -63,9 +64,9 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
-* [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [Manipulate bookmarks](#manipulate-bookmarks)
   * [Open bookmarks with structure](#open-bookmarks-with-structure)
 * [Appendix: Index of message types](#appendix-index-of-message-types)
@@ -1488,21 +1489,6 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 });
 ```
 
-## Suppress the "Are you sure you want to continue?" for closing multiple tabs
-
-This API is available on TST 2.7.3 or later.
-
-TST shows a confirmation dialog when you close multiple tabs at a time by default. If your addon already provides similar dialog and you want to suppress TST's dialog, you can do that by a `grant-to-remove-tabs` type message like:
-
-```javascript
-browser.runtime.sendMessage(TST_ID, {
-  type:  'grant-to-remove-tabs',
-  tabs:  [1, 2, 3] // required, an array of tabs.Tab.id or alias
-});
-```
-
-After that TST won't show the confirmation dialog for specified tabs.
-
 ### Suppress unintentional focus change by TST
 
 This API is available on TST 3.3.7 or later.
@@ -1567,6 +1553,21 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 ```
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
+## Suppress the "Are you sure you want to continue?" for closing multiple tabs
+
+This API is available on TST 2.7.3 or later.
+
+TST shows a confirmation dialog when you close multiple tabs at a time by default. If your addon already provides similar dialog and you want to suppress TST's dialog, you can do that by a `grant-to-remove-tabs` type message like:
+
+```javascript
+browser.runtime.sendMessage(TST_ID, {
+  type:  'grant-to-remove-tabs',
+  tabs:  [1, 2, 3] // required, an array of tabs.Tab.id or alias
+});
+```
+
+After that TST won't show the confirmation dialog for specified tabs.
 
 ## Manipulate bookmarks
 
