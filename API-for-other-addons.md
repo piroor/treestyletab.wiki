@@ -1653,5 +1653,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tree-attached`](#when-tree-structure-is-modified)
 * [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
-* [`try-move-focus-from-closing-current-tab`](#when-the-current-tab-is-closed)
+* [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-move-focus-from-collapsing-tree`](#suppress-unintentional-focus-change-by-tst)
 
