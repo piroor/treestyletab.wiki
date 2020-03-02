@@ -55,7 +55,6 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 * [Notification messages from TST](#notification-messages-from-tst)
   * [When the TST itself is initialized](#when-the-tst-itself-is-initialized)
   * [When the TST sidebar is shown/hidden](#when-the-tst-sidebar-is-shownhidden)
-  * [When the current tab is closed](#when-the-current-tab-is-closed)
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When the context menu is opened and closed](#when-the-context-menu-is-opened-and-closed)
   * [When a tab is clicked](#when-a-tab-is-clicked)
@@ -65,6 +64,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
 * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
+  * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
+  * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [Manipulate bookmarks](#manipulate-bookmarks)
   * [Open bookmarks with structure](#open-bookmarks-with-structure)
 * [Appendix: Index of message types](#appendix-index-of-message-types)
@@ -1317,41 +1318,6 @@ Here is a list of properties these type message objects commonly have:
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
-### When the current tab is closed
-
-**Note: this API is deprecated and unavailable on TST 2.6.9 and later on Firefox 65 and newer versions. Instead you should use [WebExtensions's successor tabs API](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-12-03_successor-tabs-api.htm).**
-
-If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
-In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
-
-A message with the type `try-move-focus-from-closing-current-tab` will be notified, when the current tab is going to be closed.
-Here is a list of properties the message object has:
-
- * `tab`: [A tree item](#data-format) corresponding to the closing tab.
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
-
-If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the next sibling or the parent tab) will be canceled.
-For example:
-
-```javascript
-browser.runtime.onMessageExternal.addListener((message, sender) => {
-  switch (sender.id) {
-    case TST_ID:
-      switch (message.type) {
-        ...
-        case 'try-move-focus-from-closing-current-tab':
-          let focusChanged = ...; // you'll do something here
-          return Promise.resolve(focusChanged);
-        ...
-      }
-      break;
-  }
-});
-```
-
-On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
-
 ### When any context menu item is clicked
 
 When a context menu item [added by your addon](#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](#handle-click-event-on-menu-item).
@@ -1532,6 +1498,71 @@ browser.runtime.sendMessage(TST_ID, {
 ```
 
 After that TST won't show the confirmation dialog for specified tabs.
+
+### Suppress unintentional focus change by TST
+
+This API is available on TST 3.3.7 or later.
+
+TST automatically moves focus to the most nearest visible ancestor tab by default, when you collapse a tree and the active tab is going to be invisible. This behavior can be canceled by another addon.
+
+A message with the type `try-move-focus-from-collapsing-tree` will be notified, when the current tab is going to be invisible by collapsing of a parent tree.
+Here is a list of properties the message object has:
+
+ * `tab`: [A tree item](#data-format) corresponding to the current tab going to be invisible.
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the nearest visible ancestor tab) will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-move-focus-from-collapsing-tree':
+          return Promise.resolve(true);
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
+### Suppress unintentional expansion of collapsed tree by TST
+
+This API is available on TST 3.3.7 or later.
+
+TST automatically expands collapsed tree by default, when the parent tab itself or any collapsed descendant gets focused. This behavior can be canceled by another addon.
+
+* A message with the type `try-expand-tree-from-focused-parent` will be notified, when a parent tab with collapsed children gets focused.
+* A message with the type `try-expand-tree-from-focused-collapsed-tab` will be notified, when an invisible descendant tab gets focused.
+
+Here is a list of properties the message object has:
+
+ * `tab`: [A tree item](#data-format) corresponding to the focused tab.
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (expanding the tree) will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-expand-tree-from-focused-parent':
+        case 'try-expand-tree-from-focused-collapsed-tab':
+          return Promise.resolve(true);
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 ## Manipulate bookmarks
 
