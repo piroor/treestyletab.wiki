@@ -1319,7 +1319,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 ### When the current tab is closed
 
-**Note: this API is obsolete and unavailable on TST 2.6.9 and later on Firefox 65 and newer versions. Instead you should use [WebExtensions's successor tabs API](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-12-03_successor-tabs-api.htm).**
+**Note: this API is deprecated and unavailable on TST 2.6.9 and later on Firefox 65 and newer versions. Instead you should use [WebExtensions's successor tabs API](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-12-03_successor-tabs-api.htm).**
 
 If your addon provides something feature to control focusing of tabs for closed current tab, you can prevent TST's behavior.
 In other words, if no one prevents TST's behavior, TST will switch tab focus to something suitable when the current tab is closed.
@@ -1374,7 +1374,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 ### When a tab is clicked
 
-Messages with `tab-mousedown`, `tab-mouseup` and `tab-clicked` types will be notified, when any tab is clicked.
+Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be notified, when any tab is clicked (or double-clicked).
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
@@ -1388,6 +1388,7 @@ Here is a list of properties the message object has:
  * `closebox`: A boolean, the event happens on the closebox or not.
  * `soundButton`: A boolean, the event happens on the mute/unmute button or not. (This property is available on TST 2.5.3 or later.)
  * `twisty`: A boolean, the event happens on the twisty or not. (This property is available on TST 2.7.8 or later.)
+ * `originalTarget`: A string, indicate the operated extra tab contents inserted via [Tab Extra Contents API](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API). (This property is available on TST 3.3.7 or later.)
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the tab) will be canceled.
 (On TST 2.7.8 and later, returning `true` for clicking on twisty, closebox, and sound button also cancels default behavior for each button.)
@@ -1413,7 +1414,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 ### When the non-tab area is clicked
 
-A message with the type `tabbar-clicked` will be notified, when the non-tab area is clicked.
+Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
 Here is a list of properties the message object has:
 
  * `window`: An integer, the owner window's ID.
@@ -1609,7 +1610,10 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`sidebar-hide`](#when-the-tst-sidebar-is-shownhidden)
 * [`sidebar-show`](#when-the-tst-sidebar-is-shownhidden)
 * [`tabbar-clicked`](#when-the-non-tab-area-is-clicked)
+* [`tabbar-mousedown`](#when-the-non-tab-area-is-clicked)
+* [`tabbar-mouseup`](#when-the-non-tab-area-is-clicked)
 * [`tab-clicked`](#when-a-tab-is-clicked)
+* [`tab-dblclicked`](#when-a-tab-is-clicked)
 * [`tab-mousedown`](#when-a-tab-is-clicked)
 * [`tab-mousemove`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseout`](#when-the-pointer-is-moved-over-tabs)
