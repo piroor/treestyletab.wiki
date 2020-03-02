@@ -20,7 +20,7 @@ This feature is available on TST 3.3.7 and later.
 
 # How to insert extra contents to tabs
 
-You can set extra contents for a tab with a message with the type `set-extra-tab-contents`. For exmaple:
+You can set extra contents for a tab with a message with the type `set-extra-tab-contents`. For example:
 
 ```javascript
 const TST_ID = 'treestyletab@piro.sakura.ne.jp';
@@ -94,7 +94,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 ## Handle events on extra contents
 
-Notification messages with types `tab-mousedown`, `tab-mouseup` and `tab-click` will have an extra property `originalTarget` (string, the *source of the element* which the user operated on) when those actions happen on any extra tab contents.
+Notification messages with types [`tab-mousedown`, `tab-mouseup`, `tab-clicked` and `tab-dblclicked`](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#when-a-tab-is-clicked) will have an extra property `originalTarget` (string, the *source of the element* which the user operated on) when those actions happen on any extra tab contents.
 
 ```javascript
 async function registerToTST() {
@@ -103,7 +103,7 @@ async function registerToTST() {
       type: 'register-self',
       name: browser.i18n.getMessage('extensionName'),
       icons: browser.runtime.getManifest().icons,
-      listeningTypes: [..., 'tab-mousedown', 'tab-mouseup']
+      listeningTypes: [..., 'tab-mousedown', 'tab-dblclicked']
     });
   }
   catch(e) {
@@ -119,7 +119,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
   switch (message.type) {
     ...
     case 'tab-mousedown':
-    case 'tab-mouseup':
+    case 'tab-dbclicked':
       if (message.originalTarget) {
         console.log(message.originalTarget); // => "<button>foo</button>"
         return Promise.resolve(true); // cancel default event handling of TST
@@ -131,7 +131,7 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 # How to clear extra contents from tabs
 
-You can clear your extra contents from a tab at arbitrary timing, with a message with the type `clear-extra-tab-contents`. For exmaple:
+You can clear your extra contents from a tab at arbitrary timing, with a message with the type `clear-extra-tab-contents`. For example:
 
 ```javascript
 function clearContents(tabId) {
@@ -150,7 +150,7 @@ This will clear both front and behind contents. If you need to clear only one of
 
 ## Clear all extra contents from all tabs
 
-You can clear all your extra contents from all tabs, with a message with the type `clear-all-extra-tab-contents`. For exmaple:
+You can clear all your extra contents from all tabs, with a message with the type `clear-all-extra-tab-contents`. For example:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, {
