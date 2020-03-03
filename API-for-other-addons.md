@@ -683,7 +683,11 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 It always succeeds if the tab has no child.
 
-### Set "Locked as Collapsed" state of tree
+### <del>Set "Locked as Collapsed" state of tree</del>
+
+This API is deprecated on TST 3.3.7 and later.
+
+<del>
 
 This API is available on TST 3.2.7 or later.
 
@@ -711,6 +715,8 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 ```
 
 They always succeed if the tab has no child.
+
+</del>
 
 ### Move tree to different position
 
