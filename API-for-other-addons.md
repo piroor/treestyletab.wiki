@@ -1354,6 +1354,7 @@ This API is available on TST 3.3.7 or later.
 TST automatically expands collapsed tree by default, when the parent tab itself or any collapsed descendant gets focused. This behavior can be canceled by another addon.
 
 * A message with the type `try-expand-tree-from-focused-parent` will be notified, when a parent tab with collapsed children gets focused.
+* A message with the type `try-expand-tree-from-focused-bundled-parent` will be notified, when a parent tab with collapsed children gets pseudo focus with corresponding focused pinned tab.
 * A message with the type `try-expand-tree-from-focused-collapsed-tab` will be notified, when an invisible descendant tab gets focused.
 * A message with the type `try-expand-tree-from-long-press-ctrl-key` will be notified, when the Ctrl (Control) key is pressed for a while when you are switching tabs with Ctrl-Tab/Ctrl-Shift-Tab.
 * A message with the type `try-expand-tree-from-end-tab-switch` will be notified, when the Ctrl (Control) key is released after tab switching with Ctrl-Tab/Ctrl-Shift-Tab.
@@ -1493,6 +1494,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
 * [`try-expand-tree-from-end-tab-switch`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-expand-tree-from-focused-bundled-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-long-press-ctrl-key`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
