@@ -29,7 +29,7 @@ function insertContents(tabId) {
   browser.runtime.sendMessage(TST_ID, {
     type:     'set-extra-tab-contents',
     id:       tabId,
-    contents: `<button>foo</button>`
+    contents: `<button part="button">foo</button>`
   });
 }
 ```
@@ -38,8 +38,10 @@ Parameters are:
 
 * `id`: Integer, ID of the tab.
 * `contents` (optional): String, HTML source of extra contents. Dangerous contents are automatically sanitized. If you specify null contents, previous contents will be cleared.
+  * Extra contents are inserted to tabs [under a shadow root](https://developer.mozilla.org/docs/Web/Web_Components/Using_shadow_DOM).
   * Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
-  * The container element will inherit all state classes from the owner tab element, for example `subtree-collapsed`, `collapsed`, and others.
+  * The container element will have a part name `container`.
+    * The container and all elements inserted with the `part` attribute will have one more part name `extra-contents-by-<escaped ID>`. It will be added by TST automatically.
 * `style` (optional): String, CSS style definitions for inserted contents.
   * A placeholder `%EXTRA_CONTENTS_PART%` will be replaced to a part name automatically added by TST. For example: `[part~="%EXTRA_CONTENTS_PART%"]:hover { color: red; }`
 * `place` (optional): String, `"front"` (default value) or `"behind"`.
@@ -67,7 +69,21 @@ async function registerToTST() {
       type: 'register-self',
       name: browser.i18n.getMessage('extensionName'),
       icons: browser.runtime.getManifest().icons,
-      listeningTypes: ['sidebar-show']
+      listeningTypes: ['sidebar-show'],
+      style: `
+        ::part(%EXTRA_CONTENTS_PART% container) {
+          border: 1px solid black;
+        }
+        tab-item.active ::part(%EXTRA_CONTENTS_PART% container) {
+          border: 1px solid red;
+        }
+        ::part(%EXTRA_CONTENTS_PART% button) {
+          background: green;
+        }
+        tab-item.active ::part(%EXTRA_CONTENTS_PART% button) {
+          background: blue;
+        }
+      `
     });
   }
   catch(e) {
