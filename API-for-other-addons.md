@@ -683,9 +683,9 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 It always succeeds if the tab has no child.
 
-### <del>Set "Locked as Collapsed" state of tree</del>
+### Set "Locked as Collapsed" state of tree
 
-This API is deprecated on TST 3.3.7 and later.
+This API is no longer supported on TST 3.3.7 and later, because the feature was removed and extracted as [a helper addon](https://github.com/piroor/tst-lock-tree-collapsed).
 
 <del>
 
