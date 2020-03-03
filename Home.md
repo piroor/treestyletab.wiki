@@ -1,18 +1,19 @@
 For users
 
- * [[Code snippets for custom style rules]]
- * [[How to inspect tree of tabs]]
- * [[How to run Firefox with a clean profile]]
+* [[Code snippets for custom style rules]]
+* [[How to inspect tree of tabs]]
+* [[How to run Firefox with a clean profile]]
 
 For addon developers
 
- * [[API for other addons]] (general)
- * [[SubPanel API]]
- * [[Tab Extra Contents API]]
+* [[API for other addons]] (general)
+* [[SubPanel API]]
+* [[Tab Extra Contents API]]
+* [[Fake Context Menu API]]
 
 For TST developers
 
- * [[Module Design]]
+* [[Module Design]]
 
 Obsolete documents for version 0.19.x and older
 
