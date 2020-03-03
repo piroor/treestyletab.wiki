@@ -1,6 +1,6 @@
 <!--ToC-->
 * [Extra context menu items on tabs](#extra-context-menu-items-on-tabs)
-  * [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
+* [Add new item to the context menu on tabs](#add-new-item-to-the-context-menu-on-tabs)
 * [Update existing item](#update-existing-item)
 * [Remove existing item](#remove-existing-item)
 * [Remove all existing items](#remove-all-existing-items)
@@ -23,7 +23,7 @@ Until any of bugs I listed above become fixed, your addon need to register its c
 TST's fake context menu APIs are designed as a subset of the menus API of WebExtensions.
 You can support both Firefox's native menu and TST's fake menu with small changes.
 
-## Add new item to the context menu on tabs
+# Add new item to the context menu on tabs
 
 New menu items can be added by a `fake-contextMenu-create` message.
 It requires a parameter named `params`, formatted as a [`createProperties` for the `browser.menus.create()`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/create).
