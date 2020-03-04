@@ -6,6 +6,7 @@
   * [Styling extra tab contents](#styling-extra-tab-contents)
     * [Styling with CSS Shadow Parts](#styling-with-css-shadow-parts)
     * [Styling with <style> element](#styling-with-style-element)
+  * [Override context menu](#override-context-menu)
 * [How to clear extra contents from tabs](#how-to-clear-extra-contents-from-tabs)
   * [Clear all extra contents from all tabs](#clear-all-extra-contents-from-all-tabs)
  
