@@ -221,6 +221,22 @@ You can make inserted extra tab contents draggable, with `draggable` and `data-d
 
 ### Simple case: just single drag data
 
+Here is an example to provide a plain text data as the drag data:
+
+```html
+<span draggable="true"
+      data-drag-data='{ "type":          "text/plain",
+                        "data":          "http://example.com/",
+                        "effectAllowed": "copyMove" }'>
+  Foo
+</span>
+```
+
+The value of the `data-drag-data` attribute should be a JSON string. It should have following properties:
+
+* `type`: String, the flavour type of the drag data.
+* `data`: String, the data to be dragged. Currently just a single string is supported.
+* `effectAllowed` (optional): String to be set for the `dataTransfer.effectAllowed` of the drag event, `copy` by default.
 
 
 ```html
