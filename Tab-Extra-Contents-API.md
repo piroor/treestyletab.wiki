@@ -259,7 +259,24 @@ Here is the list of available attributes of the `data` object:
 
 ### Complex case: different drag data for each action
 
-(TBD)
+You can provide different drag data for actions with specific modifier keys. For example:
+
+```html
+<span draggable="true"
+      data-drag-data='{
+        "default":    { "type": "text/plain",
+                        "data": "http://example.com/" },
+        "Shift":      { "type": "text/plain",
+                        "data": "http://example.com/shifted" },
+        "Ctrl+Shift": { "type": "text/plain",
+                        "data": "http://example.com/new" }
+      }'>
+  Foo
+</span>
+```
+
+* `default`: drag data for no modifier case.
+* Combinations of `Alt`, `Ctrl`, 'Command', `MacCtrl` and `Shift`, connected with `+`: drag data for the modifiers combination. Modifiers are compatible to [the one on modifier keys for the "commands" manifest feature](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/commands#Shortcut_values).
 
 ## Override context menu
 
