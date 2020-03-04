@@ -146,7 +146,7 @@ Such shadow DOM elements won't be styled with regular CSS applied to the documen
 
 ### Styling with CSS Shadow Parts
 
-[CSS Shadow Parts](https://www.w3.org/TR/css-shadow-parts-1/), available on Firefox 72 and later, is the recommended way. You can use `::part()` pseud class to specify elements under shadow root, for example:
+[CSS Shadow Parts](https://www.w3.org/TR/css-shadow-parts-1/), available on Firefox 72 and later, is the recommended way. You can use `::part()` pseudo element to specify elements under shadow root, for example:
 
 ```javascript
 async function registerToTST() {
