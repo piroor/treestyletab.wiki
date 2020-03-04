@@ -7,6 +7,8 @@
     * [Styling with <style> element](#styling-with-style-element)
   * [Handle events on extra contents](#handle-events-on-extra-contents)
   * [Provide drag data](#provide-drag-data)
+    * [Simple case: just single drag data](#simple-case-just-single-drag-data)
+    * [Complex case: different drag data for each action](#complex-case-different-drag-data-for-each-action)
   * [Override context menu](#override-context-menu)
 * [How to clear extra contents from tabs](#how-to-clear-extra-contents-from-tabs)
   * [Clear all extra contents from all tabs](#clear-all-extra-contents-from-all-tabs)
