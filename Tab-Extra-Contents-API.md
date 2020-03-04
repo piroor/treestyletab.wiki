@@ -211,6 +211,12 @@ browser.runtime.sendMessage(TST_ID, {
 
 It will generates custom `<style>` element for each shadow root, so it may decrease system performance.
 
+## Override context menu
+
+You can override the context menu on an extra tab contents.
+
+* If you define an element with `data-tab-id` and the value is a valid tab ID, a tab context menu will be shown on the element. For example: `<button data-tab-id="10">Reload</button>`
+* If you define an element with `data-bookmark-id` and the value is a valid tab ID, a tab context menu will be shown on the element. For example: `<button data-bookmark-id="aabbccdd">Bookmark</button>`
 
 # How to clear extra contents from tabs
 
