@@ -238,6 +238,8 @@ The value of the `data-drag-data` attribute should be a JSON string. It should h
 * `data`: String, the data to be dragged. Currently just a single string is supported.
 * `effectAllowed` (optional): String to be set for the `dataTransfer.effectAllowed` of the drag event, `copy` by default.
 
+There is a special type `tab`, providing draggable data for TST's tab (tree node). `tab`-type drag data only has `type` and `data` properties, and the `data` is an object with some more properties. Here is an example:
+
 
 ```html
 <span part="tab"
@@ -247,6 +249,13 @@ The value of the `data-drag-data` attribute should be a JSON string. It should h
   Foo
 </span>
 ```
+
+Here is the list of available attributes of the `data` object:
+
+* `id`: Integer, the ID of the tab.
+* `asTree` (optional): Boolean, `false` by default. `true` means that descendant tabs are dragged together, `false` means that only an individual tab is dragged.
+* `allowDetach` (optional): Boolean, `false` by default. `true` means that dragged tabs are detached from the window when they are dropped outside the sidebar area.
+* `allowLink` (optional): Boolean, `false` by default. `true` means that links or bookmarks are created from dragged tabs when they are dropped outside the sidebar area (bookmarks toolbar, text input field, or others).
 
 ### Complex case: different drag data for each action
 
