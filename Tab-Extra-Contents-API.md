@@ -234,9 +234,23 @@ Here is an example to provide a plain text data as the drag data:
 
 The value of the `data-drag-data` attribute should be a JSON string. It should have following properties:
 
-* `type`: String, the flavour type of the drag data.
+* `type`: String, the flavor type of the drag data.
 * `data`: String, the data to be dragged. Currently just a single string is supported.
 * `effectAllowed` (optional): String to be set for the `dataTransfer.effectAllowed` of the drag event, `copy` by default.
+
+You can give multiple types data as an array. For example:
+
+```html
+<span draggable="true"
+      data-drag-data='[
+        { "type": "text/x-moz-url",
+          "data": "http://example.com/\nExample Link" }
+        { "type": "text/plain",
+          "data": "http://example.com/" }
+      ]'>
+  Foo
+</span>
+```
 
 There is a special type `tab`, providing draggable data for TST's tab (tree node). `tab`-type drag data only has `type` and `data` properties, and the `data` is an object with some more properties. Here is an example:
 
@@ -264,8 +278,10 @@ You can provide different drag data for actions with specific modifier keys. For
 ```html
 <span draggable="true"
       data-drag-data='{
-        "default":    { "type": "text/plain",
-                        "data": "http://example.com/" },
+        "default":    [{ "type": "text/x-moz-url",
+                         "data": "http://example.com/\nExample Link" },
+                       { "type": "text/plain",
+                         "data": "http://example.com/" }],
         "Shift":      { "type": "text/plain",
                         "data": "http://example.com/shifted" },
         "Ctrl+Shift": { "type": "text/plain",
