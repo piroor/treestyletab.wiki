@@ -53,7 +53,7 @@ If you set different contents to a same tab, existing contents are updated to ne
 
 * TST tries to apply minimum changes to existing DOM based on a [diff-based DOM updater](https://github.com/piroor/treestyletab/blob/103f6fd778730e3c3794b7e92588014d9acffab5/webextensions/common/dom-updater.js#L17), so you can apply animation effects to contents with CSS transitions easily.
 * If you give *an identifier for each element via the `anonid` attribute*, it will help TST to apply changes with less steps.
-* It is recommended to *keep DOM structure and change only attributes and text contents* for more performance.
+* It is recommended to *keep DOM structure, change only attributes and text contents* for more performance.
 
 
 ## Insert extra tab contents to all tabs automatically
