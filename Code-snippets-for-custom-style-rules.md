@@ -522,12 +522,14 @@ tab-closebox::after {
 ### Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
 
 ```css
-tab-item:not(:hover) tab-closebox {
+/* "#tabbar" is required for TST 3.4.0 and later! */
+#tabbar tab-item:not(:hover) tab-closebox {
   display: none;
 }
 ```
 
 ### Colored background for closebox on hover
+
 #### before version 2.4.0
 
 ```css
@@ -550,6 +552,7 @@ tab-closebox:hover {
   background: #96afc8;
 }
 ```
+
 #### version 2.4.0+
 
 A background was added by default and the X was switched to an SVG.
@@ -566,6 +569,7 @@ tab-item.active tab-closebox:hover::before {
   background: #96afc8;
 }
 ```
+
 ## Scrollbar
 
 ### Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
@@ -576,19 +580,25 @@ tab-item.active tab-closebox:hover::before {
   overflow-x: hidden;
 }
 ```
+
 ### Show scrollbar with regular width
+
 #### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+
 ```css
 #tabbar { scrollbar-width: auto; }
 ```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+
 #### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+
 ```css
 #tabbar { scrollbar-width: none; }
 ```
 
 #### Before TST 3.0.15
+
 There was a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
 
 To use it on macOS, you must set "Show scroll bars: Always" in System Preferences / General, or use this command in Terminal to set it only for Firefox:
