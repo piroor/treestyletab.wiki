@@ -1322,10 +1322,14 @@ This API is available on TST 3.3.7 or later.
 
 TST automatically moves focus to the most nearest visible ancestor tab by default, when you collapse a tree and the active tab is going to be invisible. This behavior can be canceled by another addon.
 
-A message with the type `try-move-focus-from-collapsing-tree` will be notified, when the current tab is going to be invisible by collapsing of a parent tree.
+* A message with the type `try-move-focus-from-collapsing-tree` will be notified, when the current tab is going to be invisible by collapsing of a parent tree.
+* A message with the type `try-redirect-focus-from-collaped-tab` will be notified, when another tab is going to be focused for a redirection from unexpectedly focused collapsed tab. (available on TST 3.4.5 and later)
+  * This will be notified next of the corresponding [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst).
+
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the current tab going to be invisible.
+ * `focusDirection` (available only for `try-redirect-focus-from-collaped-tab`, on TST 3.4.5 and later): A number indicating the guessed focus direciton. `-1` means "focus from a following tab by Ctrl-Shift-Tab", `1` means "focus from a preceding tab by Ctrl-Tab".
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the nearest visible ancestor tab) will be canceled.
 For example:
@@ -1357,12 +1361,14 @@ TST automatically expands collapsed tree by default, when the parent tab itself 
 * A message with the type `try-expand-tree-from-focused-bundled-parent` will be notified, when a parent tab with collapsed children gets pseudo focus with corresponding focused pinned tab.
 * A message with the type `try-expand-tree-from-attached-tab` will be notified, when a child tab is attached to a collapsed tree.
 * A message with the type `try-expand-tree-from-focused-collapsed-tab` will be notified, when an invisible descendant tab gets focused.
+  * On TST 3.4.5 and later, a corresponding [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst) notification will be sent.
 * A message with the type `try-expand-tree-from-long-press-ctrl-key` will be notified, when the Ctrl (Control) key is pressed for a while when you are switching tabs with Ctrl-Tab/Ctrl-Shift-Tab.
 * A message with the type `try-expand-tree-from-end-tab-switch` will be notified, when the Ctrl (Control) key is released after tab switching with Ctrl-Tab/Ctrl-Shift-Tab.
 
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the focused tab.
+ * `focusDirection` (available only for `try-expand-tree-from-focused-collapsed-tab`, on TST 3.4.5 and later): A number indicating the guessed focus direciton. `-1` means "focus from a following tab by Ctrl-Shift-Tab", `1` means "focus from a preceding tab by Ctrl-Tab".
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (expanding the tree) will be canceled.
 For example:
@@ -1500,5 +1506,6 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-long-press-ctrl-key`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst)
 * [`try-move-focus-from-collapsing-tree`](#suppress-unintentional-focus-change-by-tst)
 
