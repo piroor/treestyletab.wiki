@@ -1361,7 +1361,7 @@ TST automatically expands collapsed tree by default, when the parent tab itself 
 * A message with the type `try-expand-tree-from-focused-bundled-parent` will be notified, when a parent tab with collapsed children gets pseudo focus with corresponding focused pinned tab.
 * A message with the type `try-expand-tree-from-attached-tab` will be notified, when a child tab is attached to a collapsed tree.
 * A message with the type `try-expand-tree-from-focused-collapsed-tab` will be notified, when an invisible descendant tab gets focused.
-  * On TST 3.4.5 and later, a corresponding [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst) notification will be sent.
+  * On TST 3.4.5 and later, a corresponding [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst) notification will be sent after this notification.
 * A message with the type `try-expand-tree-from-long-press-ctrl-key` will be notified, when the Ctrl (Control) key is pressed for a while when you are switching tabs with Ctrl-Tab/Ctrl-Shift-Tab.
 * A message with the type `try-expand-tree-from-end-tab-switch` will be notified, when the Ctrl (Control) key is released after tab switching with Ctrl-Tab/Ctrl-Shift-Tab.
 
