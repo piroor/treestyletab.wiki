@@ -470,11 +470,13 @@ In other words, if you detach a child tab from a tree, you must move detached ta
 ```javascript
 let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'collapse-tree',
-  tab:  2 // required, tabs.Tab.id or alias
+  tab:  2, // required, tabs.Tab.id or alias
+  recursively: false // optional, collapse tree recursively or not. false by default.
 });
 ```
 
 It always succeeds if the tab has no child or it is already collapsed.
+The `recursively` option is available on TST 3.4.6 and later.
 
 ### Expand collapsed tree
 
@@ -483,11 +485,13 @@ It always succeeds if the tab has no child or it is already collapsed.
 ```javascript
 let success = await browser.runtime.sendMessage(TST_ID, {
   type: 'expand-tree',
-  tab:  2 // required, tabs.Tab.id or alias
+  tab:  2, // required, tabs.Tab.id or alias
+  recursively: false // optional, expand tree recursively or not. false by default.
 });
 ```
 
 It always succeeds if the tab has no child or it is already expanded.
+The `recursively` option is available on TST 3.4.6 and later.
 
 ### Toggle collapsed state of tree
 
