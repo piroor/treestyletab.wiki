@@ -1190,7 +1190,7 @@ Here is a list of properties the message object has:
  * `closebox`: A boolean, the event happens on the closebox or not.
  * `soundButton`: A boolean, the event happens on the mute/unmute button or not. (This property is available on TST 2.5.3 or later.)
  * `twisty`: A boolean, the event happens on the twisty or not. (This property is available on TST 2.7.8 or later.)
- * `originalTarget`: A string, indicate the operated extra tab contents inserted via [Tab Extra Contents API](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API). (This property is available on TST 3.3.7 or later.)
+ * `originalTarget`: A string, indicate the operated extra tab contents inserted via [Extra Tab Contents API](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API). (This property is available on TST 3.3.7 or later.)
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (activating the tab) will be canceled.
 (On TST 2.7.8 and later, returning `true` for clicking on twisty, closebox, and sound button also cancels default behavior for each button.)
