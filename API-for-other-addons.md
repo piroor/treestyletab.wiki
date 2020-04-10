@@ -878,6 +878,7 @@ browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
+Extra tabs or structure information are cut off if the number of tabs and the length of the structure information is not same.
 
 ## Get tree information
 
