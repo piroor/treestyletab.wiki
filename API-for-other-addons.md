@@ -33,6 +33,8 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Create new group from given tabs](#create-new-group-from-given-tabs)
   * [Close whole tree](#close-whole-tree)
   * [Scroll the tab bar](#scroll-the-tab-bar)
+  * [Take a tree structure snapshot of tabs](#take-a-tree-structure-snapshot-of-tabs)
+  * [Apply a tree structure to tabs](#apply-a-tree-structure-to-tabs)
 * [Get tree information](#get-tree-information)
   * [Data format](#data-format)
   * [APIs to get tree information](#apis-to-get-tree-information)
@@ -780,6 +782,103 @@ There are three forms of its usage:
    });
    ```
 
+### Take a tree structure snapshot of tabs
+
+You can get structure information of given tabs with a message with the type `get-tree-structure`. It returns an array object indicating tree structure of tabs specified with `tab`/`tabs` and `window` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters). For example:
+
+```javascript
+// Get tree structure of entire tabs in the window 1.
+const structure1 = await browser.runtime.sendMessage(TST_ID, {
+  type:   'get-tree-structure',
+  tabs:   '*',
+  window: 1
+});
+
+// Get tree structure of only some tabs.
+const structure2 = await browser.runtime.sendMessage(TST_ID, {
+  type: 'get-tree-structure',
+  tabs: [1,2,3,4]
+});
+```
+
+The returned object is available for the `structure` parameter of a message with the type [`set-tree-structure`](#apply-a-tree-structure-to-tabs).
+It is an array of objects with following properties:
+
+* `parent`: An integer, indicating the index of its parent tab. For more details see the description below.
+* `collapsed`: A boolean, indicating that its subtree is collapsed (`true`) or expanded (`false`).
+* `id`: The ID string internally used by TST. It is different from `Tab.id` generally used in WebExtensions APIs. This is exposed for internal use, so you should ignore it.
+
+It is little hard to describe what the value of `parent` means.
+For example assume that given tabs have a tree structure like this:
+
+```
+* Tab A         \
+  * Tab A-1      | Tree X
+    * Tab A-1-1  |
+  * Tab A-2     /
+* Tab B         \
+  * Tab B-1      | Tree Y
+  * Tab B-2     /
+* Tab C         -- Tree Z
+```
+
+Then `get-tree-structure` will return a result like:
+
+```javascript
+[
+  { parent: -1, collapsed: true, id: '...' }, // Tab A     \
+  { parent:  0, collapsed: true, id: '...' }, // Tab A-1    | Tree X
+  { parent:  1, collapsed: true, id: '...' }, // Tab A-1-1  |
+  { parent:  0, collapsed: true, id: '...' }, // Tab A-2   /
+  { parent: -1, collapsed: true, id: '...' }, // Tab B     \
+  { parent:  0, collapsed: true, id: '...' }, // Tab B-1    | Tree Y
+  { parent:  0, collapsed: true, id: '...' }, // Tab B-2   /
+  { parent: -1, collapsed: true, id: '...' }  // Tab C     -- Tree Z
+]
+```
+
+There are three root tabs [A, B, C] and corresponding three trees [X, Y, Z]. The value of `parent` indicates the index of the tab in the tree belonging to, as:
+
+* The tab A has no parent in the tree X so its `parent` is `-1`.
+* The parent of the tab A-1 is A, the first tab in the tree X. So the `parent` of A-1 is `0`.
+* The parent of the tab A-1-1 is A-1, the second tab in the tree X. So the `parent` of A-1-1 is `1`.
+* The parent of the tab A-2 is A, so the `parent` of A-2 is `0`.
+* The tab B has no parent in the tree Y so its `parent` is `-1`.
+* The parent of the tab B-1 is B, the first tab in the tree Y. So the `parent` of B-1 is `0`.
+* ...
+
+### Apply a tree structure to tabs
+
+You can set tree structure of given tabs with a message with the type `set-tree-structure` with just one API call. The target tabs are specified with `tab`/`tabs` and `window` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters), and the structure of tabs is specified with the object respond by the [`get-tree-structure`](#take-a-tree-structure-snapshot-of-tabs) API or a simplified version of it.
+
+For example:
+
+```javascript
+// Case 1: get tree structure of entire tabs in the window 1,
+const structure1 = await browser.runtime.sendMessage(TST_ID, {
+  type:   'get-tree-structure',
+  tabs:   '*',
+  window: 1
+});
+// and apply the structure to tabs in the window 2.
+browser.runtime.sendMessage(TST_ID, {
+  type:      'set-tree-structure',
+  tabs:      '*',
+  window:    2,
+  structure: structure1
+});
+
+// Case 2: create a structure like a group (one parent and other children).
+// This is same to an array of `parent` extracted from the result of `get-tree-structure`
+const structure2 = [-1, 0, 0, 0];
+browser.runtime.sendMessage(TST_ID, {
+  type:      'set-tree-structure',
+  tabs:      [1,2,3,4],
+  structure: structure2
+});
+```
+
+
 ## Get tree information
 
 ### Data format
@@ -1455,6 +1554,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`focus`](#focus-to-the-nextprevious-sibling-tab)
 * [`indent`](#indent-demote-tab)
 * [`get-tree`](#apis-to-get-tree-information)
+* [`get-tree-structure`](#take-a-tree-structure-snapshot-of-tabs)
 * [`grant-to-remove-tabs`](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [`group-tabs`](#create-new-group-from-given-tabs)
 * [`lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
@@ -1476,6 +1576,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`scroll-lock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`set-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-insert-extra-contents-to-tabs)
+* [`set-tree-structure`](#apply-a-tree-structure-to-tabs)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
 * [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
