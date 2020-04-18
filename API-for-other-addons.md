@@ -61,6 +61,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+  * [Suppress autofixing of tree structure for moved tabs](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [Manipulate bookmarks](#manipulate-bookmarks)
   * [Open bookmarks with structure](#open-bookmarks-with-structure)
@@ -547,65 +548,119 @@ They always succeed if the tab has no child.
 
 ### Move tree to different position
 
-There is no specific API to move tree of tabs to different position.
-Please use `browser.tabs.move()` simply to move tree of tabs.
+Basically you don't need to call any TST's API to move tabs. TST is designed compatible to the regular way `browser.tabs.move()`.
 
  * When a parent tab is moved in same window, all descendant tabs are also moved together automatically.
  * When a parent tab is moved across windows, all descendant tabs are left in the source window.
    In this case, if you hope that a whole tree is moved to different window, then you need to move descendant tabs to the destination window and restructure tree manually.
 
-On TST 2.4.4 and later, there are specific APIs to move tabs on the tree: `move-up` and `move-down`.
-These APIs accept an optional parameter `followChildren` (it's `false` by default) so they will help you to move a parent tab without its children, like:
+But this compatibility mechanism is fragile. If an addon moves multiple tabs in a time, TST sometimes fails to fixup the tree structure of moved tabs. So, there are some APIs for safety: commands to move tabs with their structure, and a hook to cancel the autofixing.
 
-```javascript
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type:           'move-up',
-  tab:            'current', // required, tabs.Tab.id or alias
-  followChildren: false // optional, boolean (default=false)
-});
+Here is a list of command type APIs:
 
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type:           'move-down',
-  tab:            'current', // required, tabs.Tab.id or alias
-  followChildren: false // optional, boolean (default=false)
-});
-```
+* `move-up` (available on TST 2.4.4 and later) moves a solo tab or a tree upward.
+  This accepts some parameters:
+  
+  * `tab` (required): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of the tab to be moved.
+  * `followChildren` (optional, default=`false`): A boolean, indicating the move mode. `true` means "move a tree", `false` means "move a solo tab without its children".
+  
+  For example:
+  
+  ```javascript
+  // move a tree upward
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type:           'move-up',
+    tab:            'current',
+    followChildren: true
+  });
+  ```
+* `move-down` (available on TST 2.4.4 and later) moves a solo tab or a tree downward.
+  This accepts some parameters:
+  
+  * `tab` (required): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of the tab to be moved.
+  * `followChildren` (optional, default=`false`): A boolean, indicating the move mode. `true` means "move a tree", `false` means "move a solo tab without its children".
+  
+  For example:
+  
+  ```javascript
+  // move a tree downward
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type:           'move-down',
+    tab:            'current',
+    followChildren: true
+  });
+  ```
+* `move-before` (available on TST 2.8.0 and later) moves a solo tab or a tree before a reference tab.
+  This accepts some parameters:
+  
+  * `tab` (required): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of the tab to be moved.
+  * `referenceTabId` (required): A `tabs.Tab.id` of the reference tab which the `tab` should be placed before.
+  * `followChildren` (optional, default=`false`): A boolean, indicating the move mode. `true` means "move a tree", `false` means "move a solo tab without its children".
+  
+  For example:
+  
+  ```javascript
+  // move a tree before the tab 8
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type:           'move-before',
+    tab:            'current',
+    referenceTabId: 4,
+    followChildren: true
+  });
+  ```
+* `move-after` (available on TST 2.8.0 and later) moves a solo tab or a tree after a reference tab.
+  This accepts some parameters:
+  
+  * `tab` (required): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of the tab to be moved.
+  * `referenceTabId` (required): A `tabs.Tab.id` of the reference tab which the `tab` should be placed after.
+  * `followChildren` (optional, default=`false`): A boolean, indicating the move mode. `true` means "move a tree", `false` means "move a solo tab without its children".
+  
+  For example:
+  
+  ```javascript
+  // move a tree after the tab 8
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type:           'move-after',
+    tab:            'current',
+    referenceTabId: 8,
+    followChildren: true
+  });
+  ```
+* `move-to-start` (available on TST 2.6.9 and later)
+  This will help you to simulate the "Move Tabs" => "Move to Start" command of the tab context menu, safely with tree structure.
+  This accepts some parameter:
+  
+  * `tab` (optional): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
+  * `tabs` (optional): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
+  
+  One of `tab` or `tabs` is required. For example:
+  
+  ```javascript
+  // move all highlighted tabs to the start
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type: 'move-to-start',
+    tab:  'highlighted'
+  });
+  ```
+* `move-to-end` (available on TST 2.6.9 and later) moves specified tabs to the end of the tab bar.
+  This will help you to simulate the "Move Tabs" => "Move to End" command of the tab context menu, safely with tree structure.
+  This accepts some parameter:
+  
+  * `tab` (optional): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
+  * `tabs` (optional): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
+  
+  One of `tab` or `tabs` is required. For example:
+  
+  ```javascript
+  // move all highlighted tabs to the end
+  let success = await browser.runtime.sendMessage(TST_ID, {
+    type: 'move-to-end',
+    tab:  'highlighted'
+  });
+  ```
 
-On TST 2.8.0 and later, there are more variations: `move-before` and `move-after`.
-These APIs similar to `move-up` and `move-down`, except they require one more parameter `referenceTabId` to specify the "reference tab". They will help you to move multiple tabs safely, for example:
-
-```javascript
-// move the current tab before (above) the tab 4
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type:           'move-before',
-  tab:            'current', // required, tabs.Tab.id or alias
-  referenceTabId: 4, // required, tabs.Tab.id
-  followChildren: false // optional, boolean (default=false)
-});
-
-// move the current tab after (below) the tab 8
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type:           'move-after',
-  tab:            'current', // required, tabs.Tab.id or alias
-  referenceTabId: 8, // required, tabs.Tab.id
-  followChildren: false // optional, boolean (default=false)
-});
-```
-
-On TST 2.6.9 and later, there are more APIs `move-to-start` and `move-to-end`.
-They will help you to simulate "Move Tabs" => "Move to Start" and "Move to End" commands of the tab context menu, safely with tree structure, like:
-
-```javascript
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type: 'move-to-start',
-  tab:  'highlighted', // required, tabs.Tab.id or alias
-});
-
-let success = await browser.runtime.sendMessage(TST_ID, {
-  type: 'move-to-end',
-  tab:  'highlighted', // required, tabs.Tab.id or alias
-});
-```
+And you can also cancel TST's tree autofixing for moved tabs.
+[See the description of `try-fixup-tree-on-tab-moved` also.](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 
 ### Focus to the next/previous sibling tab
 
@@ -1497,6 +1552,44 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 These notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+
+### Suppress autofixing of tree structure for moved tabs
+
+This API is available on TST 3.4.10 or later.
+
+[TST tries autofixing of tree structure when tabs are moved by other addons](#move-tree-to-different-position), but you can also deactivate the autofixing behavior fundamentally on some cases - for example your addon moves multiple tabs in a time.
+
+A message with the type `try-fixup-tree-on-tab-moved` will be notified after a listener of `tabs.onMoved` is called, if TST tries autofixing for the moved tab.
+Here is a list of properties the message object has:
+
+* `tab`: [A tree item](#data-format) corresponding to the moved tab.
+* `fromIndex` A number corresponding to the `fromIndex` of the `tabs.onMoved` notification.
+* `toIndex` A number corresponding to the `toIndex` of the `tabs.onMoved` notification.
+* `action` A string indicating the autofixing action. One of `move`, `attach`, `detach`, or `moveBack` (this means that TST detected the tab move as an invalid move conflicting to the current tree structure, and the tab is going to be moved back to its original position.)
+* `parent`: [A tree item](#data-format) that the moved tab is going to be attached to. This will be provided when `action` is `attach`.
+* `insertBefore`: [A tree item](#data-format) corresponding to a tab going to become the new next sibling tab of the moved tab. This will be provided when `action` is `attach`, `detach`, or `move`.
+* `insertAfter`: [A tree item](#data-format) corresponding to a tab going to become the new previous sibling tab of the moved tab. This will be provided when `action` is `attach`, `detach`, or `move`.
+
+If any addon responds to the message with a boolean value `true`, TST's autofixing will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-fixup-tree-on-tab-moved':
+          return Promise.resolve(true);
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
 ## Suppress the "Are you sure you want to continue?" for closing multiple tabs
 
 This API is available on TST 2.7.3 or later.
@@ -1612,6 +1705,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-long-press-ctrl-key`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-fixup-tree-on-tab-moved`](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 * [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst)
 * [`try-move-focus-from-collapsing-tree`](#suppress-unintentional-focus-change-by-tst)
 
