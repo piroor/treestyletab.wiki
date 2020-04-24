@@ -312,7 +312,7 @@ You can provide different drag data for actions with specific modifier keys. For
 You can override the context menu on an extra tab contents.
 
 * If you define an element with `data-tab-id` and the value is a valid tab ID, a tab context menu will be shown on the element. For example: `<button data-tab-id="10">Reload</button>`
-* If you define an element with `data-bookmark-id` and the value is a valid tab ID, a tab context menu will be shown on the element. For example: `<button data-bookmark-id="aabbccdd">Bookmark</button>`
+* If you define an element with `data-bookmark-id` and the value is a valid bookmark ID, a bookmark context menu will be shown on the element. For example: `<button data-bookmark-id="aabbccdd">Bookmark</button>`
 
 # How to clear extra contents from tabs
 
