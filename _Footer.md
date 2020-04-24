@@ -1,1 +1,1 @@
-Made by piro_or.
+This content is made by contributors.
