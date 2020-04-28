@@ -217,8 +217,14 @@ browser.runtime.onMessageExternal.addListener((message, _sender) => {
       // You should respond to the request only when it has the corresponding id.
       // This is a mechanism to guard your drag data from data stealing.
       if (dragData &&
-          message.id == dragDataId)
+          message.id == dragDataId) {
+        // The response message should be an object.
+        // Its keys should be data types, and the value should
+        // be the data corresponding to the type, like:
+        // { 'text/x-moz-url': '...',
+        //   'text/plain':     '...' }
         return Promise.resolve(dragData);
+      }
       break;
   }
 });
@@ -341,7 +347,10 @@ document.addEventListener('drop', async event => {
           id:   dataId // This is required to get the data safely.
         });
         // If you got the drag data successfully, it should be
-        // an object and its keys are data types.
+        // an object and its keys are data types, and the value
+        // is the data corresponding to the type, like:
+        // { 'text/x-moz-url': '...',
+        //   'text/plain':     '...' }
         if (dragData && typeof dragData == 'object') {
           for (const type of ACCEPTABLE_DRAG_DATA_TYPES) {
             const data = dragData[type];
