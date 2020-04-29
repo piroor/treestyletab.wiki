@@ -247,7 +247,7 @@ document.addEventListener('dragend', event => {
 });
 ```
 
-This is the basics. But you'll realisze that `browser.runtime.onMessageExternal` is not accessible in a subpanel page. It looks to be restricted in an iframe, so indeed you need to register a listener on a background script. This means that you need to transfear the drag data from the subpanel page to the background page on every drag event, like following:
+This is the basics. But you'll realisze that `browser.runtime.onMessageExternal` is not accessible in a subpanel page. It looks to be restricted in an iframe, so actually you need to register a listener on a background script. This means that you need to transfer the drag data from the subpanel page to the background page on every drag event, like following:
 
 ```javascript
 // ====================================================
