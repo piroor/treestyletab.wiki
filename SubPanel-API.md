@@ -161,7 +161,7 @@ connection.onMessage.addListener(message => {
 });
 ```
 
-# Drag and drop between subpanel and TST
+# Drag and drop between your subpanel and TST
 
 (This mechanism is available on TST 3.5.4 and later.)
 
@@ -253,10 +253,12 @@ let dragDataId;
 
 browser.runtime.onMessage.addListener((message, _sender) => {
   switch (message && typeof message.type == 'string' && message.type) {
+    ...
     case 'set-drag-data':
       dragData = message.data || null;
       dragDataId = message.id || null;
       break;
+    ...
   }
 });
 
@@ -376,13 +378,140 @@ document.addEventListener('drop', async event => {
 });
 ```
 
+# How to provide custom context menu on your subpanel
+
+On Firefox 64 and later, [a sidebar addon can provide custom context menu](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-10-14_override-context-on-fx64.htm#topic2018-10-14_override-context-on-fx64) with the API [`menus.overrideContext()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()). But it is unavailable on your subpanel page due to Firefox's security restriction. So, in a subpanel you need to use TST's API instead.
+
+## Create and update menu items, and handle events
+
+First, create your custom context menu items via [[Fake Context Menu API]]. See the linked document for basics - about creating, updating, and handling click on menu items. And there is one addition: add the parameter `viewTypes: ['sidebar']`. For example, if you want to implement a bookmark related menu item:
+
+```javascript
+browser.runtime.sendMessage(TST_ID, {
+  type: 'fake-contextMenu-create',
+  {
+    id:        'open-bookmark',
+    type:      'normal',
+    title:     'Open Bookmark',
+    contexts:  ['bookmark'],
+    viewTypes: ['sidebar'] // <= This is required!
+  }
+}).catch(error => { /* TST is not available */ });
+```
+
+When a fake context menu item is defined with `viewTypes: ['sidebar']`, TST treats it as a top-level context menu item on your subpanel, like Firefox does. Oppose to the `browser.menus.create()` case, you don't need to specify any `documentUrlPatterns`.
+
+And please remind that [you need to create menu items again when TST is reloaded while your subpanel provider addon is running](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#auto-re-registering-on-the-startup-of-tst).
+
+## Override the context
+
+Second, send a message with the type `override-context` (yes, it corresponds to `menus.overrideContext()`) to TST when the mouse button is down and the context menu is going to be opened. For example:
+
+```javascript
+window.addEventListener('mousedown', event => {
+  const item = event.target;
+
+  // Windows and Linux: when the right mouse button is pressed.
+  // macOS: when the left mouse button is pressed with Control key.
+  if (event.button == 2 ||
+      (/mac/.test(navigator.platform) &&
+       event.button == 0 &&
+       event.ctrlKey)) {
+    browser.runtime.sendMessage(TST_ID, {
+      type:       'override-context',
+      context:    'bookmark',
+      bookmarkId: item.value, // assme that it is a bookmark ID.
+      windowId:   1
+    });
+  }
+}, { useCapture: true });
+```
+
+An `override-context` type message will have following parameters:
+
+* `context` (required, string): `tab` or `bookmark`. ([Corresponds to a `context` for a `contextOptions`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()))
+* `bookmarkId` (optional, string): an ID of a bookmark item. ([Corresponds to a `bookmarkId` for a `contextOptions`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()))
+* `tabId` (optional, integer): an ID of a tab. ([Corresponds to a `tabId` for a `contextOptions`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()))
+* `windowId` (required, integer): the ID of the window containing the sidebar (and your subpanel).
+
+A window ID can be fetched with a script `browser.windows.getCurrent({})`, but the API is unavailable on a subpanel due to Firefox's security system, so you may need to fetch it on the background script. For example:
+
+```javascript
+// ====================================================
+// The background script
+// ====================================================
+
+browser.runtime.onMessage.addListener((message, _sender) => {
+  switch (message && typeof message.type == 'string' && message.type) {
+    ...
+    case 'get-current-window-id':
+      return browser.windows.getCurrent({}).then(window => window.id);
+    ...
+  }
+});
+```
+
+```javascript
+// ====================================================
+// The script running on the subpanel
+// ====================================================
+
+// Fetch and store the window ID at first.
+let windowId;
+browser.runtime.sendMessage({ type: 'get-current-window-id' }).then(id => {
+  windowId = id;
+});
+
+window.addEventListener('mousedown', event => {
+  const item = event.target;
+  if (event.button == 2 ||
+      (/mac/.test(navigator.platform) &&
+       event.button == 0 &&
+       event.ctrlKey)) {
+    browser.runtime.sendMessage(TST_ID, {
+      type:       'override-context',
+      context:    'bookmark',
+      bookmarkId: item.value,
+      windowId
+    });
+  }
+}, { useCapture: true });
+```
+
+## Override browser's config about the context menu trigger
+
+Finally you need to do one more thing: change the context menu trigger event from `mousedown` to `mouseup` for macOS and Linux. You can do it via [`browser.browserSettings.contextMenuShowEvent`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/browserSettings/contextMenuShowEvent), for example:
+
+```javascript
+// in the background script
+
+browser.browserSettings.contextMenuShowEvent.set({
+  value: 'mouseup'
+});
+```
+
+The API requires the `browserSettings` permission, so please add it to the list of permissions in the `manifest.json`, like:
+
+```json
+{
+  ...
+  "permissions": [
+    ...
+    "browserSettings",
+    ...
+  ],
+  ...
+}
+```
+
+
+
+<!--
 # Known restrictions
 
 Due to security reasons or limitations of WebExtensions API itself, there are some restrictions in your subpanel page:
 
-<!--
 * Impossible to drag anything from elsewhere to your subpanel page. `event.dataTransfer.getData()` may return nothing in your subpanel page.
 * Impossible to drag anything from your subpanel page to TST's sidebar. Even if you set data via `event.dataTransfer.setData()` in your subpanel page, TST cannot read them.
--->
-
 * Impossible to open native context menu for bookmarks and tabs, because [`menus.overrideContext()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()) is unavailable on your subpanel page.
+-->
