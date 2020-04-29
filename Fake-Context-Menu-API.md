@@ -31,6 +31,8 @@ You can share and reuse parameters for your context menu to both Firefox's menu 
 For example:
 
 ```javascript
+const TST_ID = 'treestyletab@piro.sakura.ne.jp';
+
 let params = {
   id, type, title, parentId,
   contexts: ['page', 'tab']
