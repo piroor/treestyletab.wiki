@@ -542,7 +542,7 @@ This is impossible on macOS and Linux, because the context menu is shown with a 
 
 To handle mouse events on the iframe TST needs to set `pointer-events: none` to the iframe when the panel is initially shown - before the context menu is triggered. Then all mouse events on the subpanel area will be handled by TST itself, and TST need to proxy them to the subpanel contents. But only few cases can be proxied (for example events on native scrollbars won't be reproduced), so this approach definitly introduces bad user experience on the subpanel area.
 
-Thus I decided to give up to do things based on the default behavior on all platforms. Instead I decided to request changing of browser's setting. Indeed [the feature `browser.browserSettings.contextMenuShowEvent` was initially introduced to help implementing mouse gesture addons overriding the native context menu behavior](https://bugzilla.mozilla.org/show_bug.cgi?id=1360278).
+Thus I decided to give up to do things based on the default behavior on all platforms. Instead I decided to request changing of browser's setting on non-Windows environment. Indeed [the feature `browser.browserSettings.contextMenuShowEvent` was initially introduced to help implementing mouse gesture addons overriding the native context menu behavior](https://bugzilla.mozilla.org/show_bug.cgi?id=1360278). I believe that my usecase is completely valid for the purpose of the API.
 
 
 <!--
