@@ -173,8 +173,8 @@ connection.onMessage.addListener(message => {
 
 Due to security reasons, drag data in a [`DataTransfer` object](https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer) cannot be transferred across addon's namespaces. This means:
 
-* Any drag data from your subpanel page bundled to a drag event via `event.dataTransfer.setData()` cannot be read from TST.
-* Any drag data from TST cannot be read from your subpanel page via `event.dataTransfer.getData()`.
+* Any drag data from your subpanel page bundled to a drag event via `event.dataTransfer.setData()` cannot be read from TST - it always return a blank string.
+* Any drag data from TST cannot be read from your subpanel page via `event.dataTransfer.getData()` - a blank string will be returned always on this case too.
 
 As a workaround, **TST supports a special data type `application/x-moz-addon-drag-data`**. It helps your subpanel addon to support drag and drop with TST.
 
