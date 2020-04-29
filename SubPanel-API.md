@@ -388,7 +388,7 @@ document.addEventListener('drop', async event => {
 
 (This mechanism is available on TST 3.5.4 and later.)
 
-On Firefox 64 and later, [a sidebar addon can provide custom context menu](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-10-14_override-context-on-fx64.htm#topic2018-10-14_override-context-on-fx64) with the API [`browser.menus.overrideContext()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()). But it is unavailable on your subpanel page due to Firefox's security restriction ([actually it is not listed in the list of available API in a content script](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#WebExtension_APIs)). So, in a subpanel you need to use TST's API instead.
+On Firefox 64 and later, [a sidebar addon can provide custom context menu](https://piro.sakura.ne.jp/latest/blosxom/mozilla/xul/2018-10-14_override-context-on-fx64.htm#topic2018-10-14_override-context-on-fx64) with the API [`browser.menus.overrideContext()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/menus/menus.overrideContext()). But it is unavailable on your subpanel page due to Firefox's security restriction ([indeed it is not listed in the list of available API in a content script](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#WebExtension_APIs)). So, in a subpanel you need to use TST's API instead.
 
 ## Create and update menu items, and handle events
 
