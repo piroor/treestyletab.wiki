@@ -419,10 +419,12 @@ Second, send a message with the type `override-context` (yes, it corresponds to 
 window.addEventListener('mousedown', event => {
   const item = event.target;
 
-  // Windows and Linux: when the right mouse button is pressed.
-  // macOS: when the left mouse button is pressed with Control key.
+  // The context menu trigger is:
+  //   Windows and Linux => the right mouse button.
+  //   macOS => the right mouse button, double finger tap, or
+  //            the left mouse button with Control key.
   if (event.button == 2 ||
-      (/mac/.test(navigator.platform) &&
+      (/^Mac/i.test(navigator.platform) &&
        event.button == 0 &&
        event.ctrlKey)) {
     browser.runtime.sendMessage(TST_ID, {
@@ -473,7 +475,7 @@ browser.runtime.sendMessage({ type: 'get-current-window-id' }).then(id => {
 window.addEventListener('mousedown', event => {
   const item = event.target;
   if (event.button == 2 ||
-      (/mac/.test(navigator.platform) &&
+      (/^Mac/i.test(navigator.platform) &&
        event.button == 0 &&
        event.ctrlKey)) {
     browser.runtime.sendMessage(TST_ID, {
@@ -486,7 +488,7 @@ window.addEventListener('mousedown', event => {
 }, { capture: true });
 ```
 
-(Note: This operation generally succeeds, but sometimes fails on some environment. On one of my Windows 10 PCs + a wireless mouse, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context. This can be a problem of the driver or a compatibility issue with some mouse utility.)
+(**Note:** This operation generally succeeds, but sometimes fails on some environment. On one of my Windows 10 PCs + a wireless mouse, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context. This can be a problem of the driver or a compatibility issue with some mouse utility.)
 
 ## Override browser's config about the context menu trigger
 
@@ -513,6 +515,9 @@ The API requires the `browserSettings` permission, so please add it to the list 
   ...
 }
 ```
+
+**Note:** Even if you do that, Control-left-click to open won't open any overridden context menu on macOS. This restriction is confirmed with Firefox 75 and Nightly 77. Despite the above setting is applied, the context menu still opens on mousedown for a Control-left-click. Instead a two-or-more buttons mouse or a tap on the trackpad with two fingers (by default this gesture simulates a right-click) will open the overridden context menu successfully.
+
 
 ## Off topic: Behind the scene
 
