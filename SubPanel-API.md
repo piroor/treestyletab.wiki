@@ -486,6 +486,8 @@ window.addEventListener('mousedown', event => {
 }, { capture: true });
 ```
 
+(Note: sadly this operation sometimes success, sometimes fails. On Windows platform, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context...)
+
 ## Override browser's config about the context menu trigger
 
 Finally you need to do one more thing: change the context menu trigger event from `mousedown` to `mouseup` for macOS and Linux. You can do it via [`browser.browserSettings.contextMenuShowEvent`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/browserSettings/contextMenuShowEvent), for example:
