@@ -486,7 +486,7 @@ window.addEventListener('mousedown', event => {
 }, { capture: true });
 ```
 
-(Note: sadly this operation sometimes success, sometimes fails. On Windows platform, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context...)
+(Note: Tthis operation generally succeeds, but sometimes fails on some environment. On one of my Windows 10 PCs + a wireless mouse, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context. This can be a problem of the driver or a compatibility issue with some mouse utility.)
 
 ## Override browser's config about the context menu trigger
 
