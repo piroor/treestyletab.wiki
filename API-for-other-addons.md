@@ -96,6 +96,16 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 You'll receive returned value from TST APIs as a promise.
 
+On TST 3.5.4 and later, [`browser.runtime.connect()`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connect) is also available to send messages if you don't need responses. For example:
+
+```javascript
+const TSTConnection = browser.runtime.connect(TST_ID, { name: `connection from ${browser.runtime.id}` });
+TSTConnection.postMessage({
+  type: 'scroll-lock'
+});
+```
+
+This way will help you to send very large number of messages with better performance.
 
 ## Register and unregister your addon to TST
 
