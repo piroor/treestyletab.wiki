@@ -546,7 +546,7 @@ To handle mouse events on the iframe TST needs to set `pointer-events: none` to 
 
 Thus I decided to give up to do things based on the default behavior on all platforms. Instead I decided to request changing of browser's setting on non-Windows environment. Indeed [the feature `browser.browserSettings.contextMenuShowEvent` was initially introduced to help implementing mouse gesture addons overriding the native context menu behavior](https://bugzilla.mozilla.org/show_bug.cgi?id=1360278). I believe that my usecase is completely valid for the purpose of the API.
 
-And, in this process TST calls `browser.menus.overrideContex()` triggered with a request from a subpanel addon, even if the `menus.overrideContext` is no listed in the permissions of the addon itself. I believe this is not a illegal bypass of the security model, because the effect is enclosed inside the TST's sidebar panel and no effect at other scenes.
+And, in this process TST calls `browser.menus.overrideContex()` by a request from a subpanel addon, even if the `menus.overrideContext` is not listed in the permissions of the addon itself. I believe this is not a illegal bypass of the security model, because the effect is enclosed inside the TST's sidebar panel and no effect at other scenes.
 
 
 <!--
