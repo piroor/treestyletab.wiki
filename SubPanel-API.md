@@ -432,7 +432,7 @@ window.addEventListener('mousedown', event => {
       windowId:   1
     });
   }
-}, { useCapture: true });
+}, { capture: true });
 ```
 
 An `override-context` type message will have following parameters:
@@ -483,7 +483,7 @@ window.addEventListener('mousedown', event => {
       windowId
     });
   }
-}, { useCapture: true });
+}, { capture: true });
 ```
 
 ## Override browser's config about the context menu trigger
