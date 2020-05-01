@@ -396,7 +396,7 @@ First, create your custom context menu items via the [[Fake Context Menu API]]. 
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, {
-  type: 'fake-contextMenu-create',
+  type: 'contextMenu-create',
   {
     id:        'open-bookmark',
     type:      'normal',
