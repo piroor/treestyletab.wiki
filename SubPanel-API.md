@@ -488,7 +488,7 @@ window.addEventListener('mousedown', event => {
 }, { capture: true });
 ```
 
-(**Note:** This operation generally succeeds, but sometimes fails on some environment. On one of my Windows 10 PCs + a wireless mouse, `mousedown` for the right button is actually dispatched when the button is released, and it is sometimes too late to override the context. This can be a problem of the driver or a compatibility issue with some mouse utility.)
+(**Note:** This operation generally succeeds, but will fail on some environment. When any global gesture utility like the AutoHotKey is running and it is configured to trigger gestures starting with the right mouse button, such a utility will block dispatching of `mousedown` event when the mouse button is pressed down, and re-dispatch it when the button is released. To avoid such a conflict you need to undefine gestures starting with the right-mouse-button-down from the utility.)
 
 ## Override browser's config about the context menu trigger
 
