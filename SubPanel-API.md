@@ -392,7 +392,7 @@ On Firefox 64 and later, [a sidebar addon can provide custom context menu](https
 
 ## Create and update menu items, and handle events
 
-First, create your custom context menu items via [[Fake Context Menu API]]. See the linked document for basics - about creating, updating, and handling click on menu items. And there is one addition: add the parameter `viewTypes: ['sidebar']`. For example, if you want to implement a bookmark related menu item:
+First, create your custom context menu items via the [[Fake Context Menu API]]. See the linked document for basics - about creating, updating, and handling click on menu items. And there is one addition: add the parameter `viewTypes: ['sidebar']`. For example, if you want to implement a bookmark related menu item:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, {
