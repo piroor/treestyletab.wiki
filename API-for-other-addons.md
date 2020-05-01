@@ -1321,7 +1321,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 ### When any context menu item is clicked
 
-When a context menu item [added by your addon](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `fake-contextMenu-click`. For more details, see [another section](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item).
+When a context menu item [added by your addon](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs) is clicked, your addon will receive a notification message with the type `contextMenu-click`. For more details, see [another section](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item).
 
 This message will be delivered to your addon even if you don't list this at the `listeningTypes` parameter for the `register-self` message.
 
@@ -1331,9 +1331,9 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 This API is available on TST 2.4.25 or later.
 
-A message with the type `fake-contextMenu-shown` will be notified, when the context menu is going to be opened. It corresponds to the [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown). See [another section](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) for more details.
+A message with the type `contextMenu-shown` will be notified, when the context menu is going to be opened. It corresponds to the [`browser.menus.onShown`](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/menus/onShown). See [another section](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) for more details.
 
-And, another message with the type `fake-contextMenu-hidden` will be notified, when the context menu is closed. It corresponds to the [`browser.menus.onHidden`](onHidden).
+And, another message with the type `contextMenu-hidden` will be notified, when the context menu is closed. It corresponds to the [`browser.menus.onHidden`](onHidden).
 
 These type messages won't be delivered to your addon implicitly. You need to list them at the `listeningTypes` parameter for the `register-self` message.
 
@@ -1647,14 +1647,18 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`clear-all-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#clear-all-extra-contents-from-all-tabs)
 * [`clear-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-clear-extra-contents-from-tabs)
 * [`collapse-tree`](#collapse-expanded-tree)
+* [`contextMenu-create`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs)
+* [`contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
+* [`contextMenu-remove`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-existing-item)
+* [`contextMenu-remove-all`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-all-existing-items)
 * [`demote`](#indent-demote-tab)
 * [`detach`](#detach-existing-child-tab-from-its-parent)
 * [`duplicate`](#duplicate-tab-as-childsibling-tab)
 * [`expand-tree`](#expand-collapsed-tree)
-* [`fake-contextMenu-create`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs)
-* [`fake-contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
-* [`fake-contextMenu-remove`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-existing-item)
-* [`fake-contextMenu-remove-all`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-all-existing-items)
+* [`fake-contextMenu-create`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs) (for backward compatibility)
+* [`fake-contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) (for backward compatibility)
+* [`fake-contextMenu-remove`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-existing-item) (for backward compatibility)
+* [`fake-contextMenu-remove-all`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-all-existing-items) (for backward compatibility)
 * [`focus`](#focus-to-the-nextprevious-sibling-tab)
 * [`indent`](#indent-demote-tab)
 * [`get-drag-data`](https://github.com/piroor/treestyletab/wiki/SubPanel-API#transfer-drag-data-from-a-subpanel-to-tst)
@@ -1691,8 +1695,10 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 
 ### Notified message types
 
-* [`fake-contextMenu-shown`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
-* [`fake-contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item)
+* [`contextMenu-shown`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
+* [`contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item)
+* [`fake-contextMenu-shown`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) (for backward compatibility)
+* [`fake-contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item) (for backward compatibility)
 * [`permissions-changed`](#auto-re-registering-on-the-startup-of-tst)
 * [`ready`](#auto-re-registering-on-the-startup-of-tst)
 * [`scrolled`](#messages-notified-by-mouse-wheel-rotation)
