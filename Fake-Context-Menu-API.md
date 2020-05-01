@@ -46,18 +46,22 @@ await browser.runtime.sendMessage(TST_ID, {
 
 Only following parameters are available:
 
- * `contexts` (only `tabs` works for TST)
- * `documentUrlPatterns`
- * `id`
- * `parentId`
- * `title`
- * `type` (`normal`, `checkbox`, `radio` or `separator`. `checkbox` and `radio` are available on TST 2.4.25 or later.)
- * `enabled` (on Tree Style Tab 2.4.18 or later)
- * `icons` (on Tree Style Tab 2.4.18 or later)
+* `contexts` (only `tabs` works for TST)
+* `documentUrlPatterns`
+* `id`
+* `parentId`
+* `title`
+* `type` (`normal`, `checkbox`, `radio` or `separator`. `checkbox` and `radio` are available on TST 2.4.25 or later.)
+* `enabled` (on TST 2.4.18 and later)
+* `icons` (on TST 2.4.18 and later)
+* `viewTypes` (on TST 3.5.4 and alter)
 
 Both `command` and `onclick` are not supported by TST, so [you need to use another API similar to  `browser.menus.onClicked` to do something for clicked menu items](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#handle-click-event-on-menu-item).
 
 On TST 3.0.12 and later, added menu items won't be shown on a private window if [your addon is not allowed for private windows](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#information-in-private-windows).
+
+The parameter `viewTypes` is [just for top level context menu items on your subpanel](https://github.com/piroor/treestyletab/wiki/SubPanel-API#how-to-provide-custom-context-menu-on-your-subpanel) on TST 3.5.4 and later.
+
 
 # Update existing item
 
