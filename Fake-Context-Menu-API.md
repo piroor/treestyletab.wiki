@@ -51,7 +51,7 @@ Only following parameters are available:
 * `id`
 * `parentId`
 * `title`
-* `type` (`normal`, `checkbox`, `radio` or `separator`. `checkbox` and `radio` are available on TST 2.4.25 or later.)
+* `type` (`normal`, `checkbox`, `radio` or `separator`. `checkbox` and `radio` are available on TST 2.4.25 and later.)
 * `enabled` (on TST 2.4.18 and later)
 * `icons` (on TST 2.4.18 and later)
 * `viewTypes` (on TST 3.5.4 and alter)
