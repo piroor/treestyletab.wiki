@@ -63,6 +63,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
   * [Suppress autofixing of tree structure for moved tabs](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
+* [Suppress auto-grouping of newly opened tabs](#suppress-auto-grouping-of-newly-opened-tabs)
 * [Manipulate bookmarks](#manipulate-bookmarks)
   * [Open bookmarks with structure](#open-bookmarks-with-structure)
 * [Appendix: Index of message types](#appendix-index-of-message-types)
@@ -1615,6 +1616,28 @@ browser.runtime.sendMessage(TST_ID, {
 
 After that TST won't show the confirmation dialog for specified tabs.
 
+## Suppress auto-grouping of newly opened tabs
+
+`block-grouping` type message disables the auto-grouping behavior for newly opened tabs.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'block-grouping'
+});
+```
+
+On the other hand, `unblock-grouping` message re-enables the auto-grouping behavior again.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'unblock-grouping'
+});
+```
+
+Multiple addons can block the auto-grouping behavior, so please remind that you don't forget to unblock the auto-grouping behavior before your addon is completely unloaded (disabled or uninstalled).
+
+
+
 ## Manipulate bookmarks
 
 ### Open bookmarks with structure
@@ -1644,6 +1667,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 
 * [`add-tab-state`](#add-states)
 * [`attach`](#attach-existing-tab-to-another-as-a-child)
+* [`block-grouping`](#suppress-auto-grouping-of-newly-opened-tabs)
 * [`clear-all-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#clear-all-extra-contents-from-all-tabs)
 * [`clear-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-clear-extra-contents-from-tabs)
 * [`collapse-tree`](#collapse-expanded-tree)
@@ -1689,6 +1713,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`set-tree-structure`](#apply-a-tree-structure-to-tabs)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
+* [`unblock-grouping`](#suppress-auto-grouping-of-newly-opened-tabs)
 * [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`unregister-self`](#unregister-from-tst)
 * [`wait-for-shutdown`](#wait-for-shutdown-type-message)
