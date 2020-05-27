@@ -244,10 +244,10 @@ tab-item {
 This displays the number of each visible tab along side each tab.
 
 ```css
-tab-item .extra-items-container {
+tab-item .extra-items-container.behind {
   z-index: unset !important;
 }
-tab-item .extra-items-container::after {
+tab-item .extra-items-container.behind::after {
   background: Highlight;
   color: HighlightText;
   content: counter(vtabs);
@@ -267,11 +267,11 @@ tab-item .extra-items-container::after {
 
 To show tab numbering only on hovered tabs, use this CSS:
 ```css
-tab-item .extra-items-container::after {
+tab-item .extra-items-container.behind::after {
   opacity: 0;
   transition: 0.2s;
 }
-tab-item:hover .extra-items-container::after {
+tab-item:hover .extra-items-container.behind::after {
   opacity: 1;
 }
 ```
