@@ -411,7 +411,7 @@ SVG flexible-color icon:
 :root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
   mask-image: var(--icon-heart) !important;
 }
-
+/* header icon in the group tab's content area */
 :root.group-tab h1::before {
   mask-image: var(--icon-heart) !important;
 }
@@ -426,7 +426,7 @@ Any image data icon:
 }
 :root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before,
 :root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before,
-:root.group-tab h1::before {
+:root.group-tab h1::before /* header icon in the group tab's content area */ {
   background: transparent var(--icon-folder) no-repeat center / 100%;
   mask: none;
 }
