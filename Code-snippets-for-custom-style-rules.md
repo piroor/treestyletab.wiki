@@ -21,8 +21,10 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
       * [Combined active and total tab count](#combined-active-and-total-tab-count)
   * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
-  * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
-  * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
+  * [Favicon of tabs](#favicon-of-tabs)
+    * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
+    * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
+    * [Change favicon for "group tab"'s folder icon](#change-favicon-for-group-tabs-folder-icon)
   * [New tab button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
@@ -356,7 +358,9 @@ tab-item tab-twisty {
 }
 ```
 
-## Pre-Photon "no favicon" tab icon [#1822](https://github.com/piroor/treestyletab/issues/1822)
+## Favicon of tabs
+
+### Pre-Photon "no favicon" tab icon [#1822](https://github.com/piroor/treestyletab/issues/1822)
 
 ```css
 /* TST 2.4.17 - Fix for #1822 - Fix for Photon themed new tab favicon */
@@ -383,12 +387,43 @@ tab-favicon .favicon-default::before {
 }
 ```
 
-## Hide the favicon on new tabs [#1890](https://github.com/piroor/treestyletab/issues/1890)
+### Hide the favicon on new tabs [#1890](https://github.com/piroor/treestyletab/issues/1890)
 
 ```css
 /* Hide the favicon on new tabs. */
 tab-item:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) tab-favicon {
   visibility: hidden;
+}
+```
+
+### Change favicon for "group tab"'s folder icon
+
+SVG flexible-color icon:
+
+```css
+:root {
+  /* The "Default Browser" icon at https://design.firefox.com/icons/viewer/ */
+  --icon-heart: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="context-fill" d="M8 6s0-4 3.5-4S15 5 15 6c0 4.5-7 9-7 9z"></path><path fill="context-fill" d="M8 6s0-4-3.5-4S1 5 1 6c0 4.5 7 9 7 9l1-6z"></path></svg>');
+}
+:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before {
+  background-image: var(--icon-heart) !important;
+}
+:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
+  mask-image: var(--icon-heart) !important;
+}
+```
+
+Any image data icon:
+
+```css
+:root {
+  /* https://iconify.design/icon-sets/flat-color-icons/ */
+  --icon-folder: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><path fill="%23FFA000" d="M38 12H22l-4-4H8c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h31c1.7 0 3-1.3 3-3V16c0-2.2-1.8-4-4-4z"/><path fill="%23FFCA28" d="M42.2 18H15.3c-1.9 0-3.6 1.4-3.9 3.3L8 40h31.7c1.9 0 3.6-1.4 3.9-3.3l2.5-14c.5-2.4-1.4-4.7-3.9-4.7z"/><rect x="0" y="0" width="48" height="48" fill="rgba(0, 0, 0, 0)" /></svg>');
+}
+:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before,
+:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
+  background: transparent var(--icon-folder) no-repeat center / 100%;
+  mask: none;
 }
 ```
 
