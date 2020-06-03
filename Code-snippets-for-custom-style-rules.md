@@ -411,6 +411,10 @@ SVG flexible-color icon:
 :root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
   mask-image: var(--icon-heart) !important;
 }
+
+:root.group-tab h1::before {
+  mask-image: var(--icon-heart) !important;
+}
 ```
 
 Any image data icon:
@@ -421,7 +425,8 @@ Any image data icon:
   --icon-folder: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><path fill="%23FFA000" d="M38 12H22l-4-4H8c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h31c1.7 0 3-1.3 3-3V16c0-2.2-1.8-4-4-4z"/><path fill="%23FFCA28" d="M42.2 18H15.3c-1.9 0-3.6 1.4-3.9 3.3L8 40h31.7c1.9 0 3.6-1.4 3.9-3.3l2.5-14c.5-2.4-1.4-4.7-3.9-4.7z"/><rect x="0" y="0" width="48" height="48" fill="rgba(0, 0, 0, 0)" /></svg>');
 }
 :root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before,
-:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
+:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before,
+:root.group-tab h1::before {
   background: transparent var(--icon-folder) no-repeat center / 100%;
   mask: none;
 }
