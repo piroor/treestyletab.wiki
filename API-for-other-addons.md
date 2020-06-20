@@ -108,6 +108,8 @@ TSTConnection.postMessage({
 
 This way will help you to send very large number of messages with better performance.
 
+[Here is a boilerplate to implement your custom helper addon for TST.](https://github.com/piroor/treestyletab/blob/trunk/doc/boilerplate-helper-background.js)
+
 ## Register and unregister your addon to TST
 
 ### Register and unregister
