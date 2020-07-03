@@ -39,6 +39,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
       * [before version 2.4.0](#before-version-240)
       * [version 2.4.0+](#version-240)
+    * [Show closebox for pinned tabs #2625](#show-closebox-for-pinned-tabs-2625)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
@@ -612,6 +613,19 @@ tab-item tab-closebox:hover::before {
 }
 tab-item.active tab-closebox:hover::before {
   background: #96afc8;
+}
+```
+
+### Show closebox for pinned tabs [#2625](https://github.com/piroor/treestyletab/issues/2625)
+
+```css
+tab-item.pinned:hover tab-closebox {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 ```
 
