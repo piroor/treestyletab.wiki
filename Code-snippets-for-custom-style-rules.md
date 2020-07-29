@@ -3,6 +3,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
 <!--ToC-->
 * [For version 2.0 and later](#for-version-20-and-later)
   * [Disable all animation](#disable-all-animation)
+  * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
   * [Change tab border](#change-tab-border)
   * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
@@ -89,6 +90,38 @@ The "Disable animation effect" option just controls animation of opening/closing
 @keyframes tab-burst-animation {}
 @keyframes tab-burst-animation-light {}
 @keyframes blink {}
+```
+
+## Disable browser theme colors and images [#2662](https://github.com/piroor/treestyletab/issues/2662)
+
+On TST 3.5.14 and later TST always applies browser's active theme if you choose one of styles Mixed, Plain and Vertigo. If you don't like colors from browser's theme, you can deactivate it.
+
+```css
+:root {
+  --browser-background: unset;
+  --browser-bg-base: unset;
+  --browser-bg-less-lighter: unset;
+  --browser-bg-lighter: unset;
+  --browser-bg-more-lighter: unset;
+  --browser-bg-lightest: unset;
+  --browser-bg-less-darker: unset;
+  --browser-bg-darker: unset;
+  --browser-bg-more-darker: unset;
+  --browser-fg: unset;
+  --browser-fg-active: unset;
+  --browser-border: unset;
+  --browser-header-url: unset;
+  --browser-bg-url: unset;
+  --browser-bg-for-header-image: unset;
+  --browser-bg-hover-for-header-image: unset;
+  --browser-bg-active-for-header-image: unset;
+  --browser-textshadow-for-header-image: unset;
+  --browser-tab-highlighter: unset;
+  --browser-loading-indicator: unset;
+  --theme-colors-frame: unset;
+  --theme-colors-tab_background_text: unset;
+  --theme-images-theme_frame: unset;
+}
 ```
 
 ## Change tab border
