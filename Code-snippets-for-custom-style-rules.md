@@ -127,11 +127,12 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 
 ## Restore old built-in themes
 
-1. Choose "Appearance" => "Theme" => "No Decoration".
+1. Choose the base theme from "Appearance" => "Theme".
 2. Copy style declarations you want to use.
 3. Paste it to the field "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
 
-* [[Metal theme]]
+* [[Metal theme]] for "No Decoration"
+* [[Plain Dark theme]] for "Plain"
 
 ## Change tab border
 
