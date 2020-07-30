@@ -4,6 +4,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
 * [For version 2.0 and later](#for-version-20-and-later)
   * [Disable all animation](#disable-all-animation)
   * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
+  * [Restore old built-in themes](#restore-old-built-in-themes)
   * [Change tab border](#change-tab-border)
   * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
   * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
@@ -123,6 +124,14 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
   --theme-images-theme_frame: unset;
 }
 ```
+
+## Restore old built-in themes
+
+1. Choose "Appearance" => "Theme" => "No Decoration".
+2. Copy style declarations you want to use.
+3. Paste it to the field "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
+
+* [[Metal theme]]
 
 ## Change tab border
 
