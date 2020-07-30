@@ -1,3 +1,5 @@
+The "Metal" theme was removed at TST 3.5.16. You can use it as a user style. Please see [the description how to use this](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#restore-old-built-in-themes) also.
+
 ```css
 /*
 # This Source Code Form is subject to the terms of the Mozilla Public
