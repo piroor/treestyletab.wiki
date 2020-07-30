@@ -9,7 +9,8 @@ This style declarations include only color definitions, so you need to choose th
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
 
-:root {
+:root,
+:root[color-scheme-"system-color"] {
   --in-content-page-background: #2A2A2E /* rgb(42, 42, 46) */;
   --in-content-page-color: rgb(249, 249, 250);
   --in-content-text-color: var(--in-content-page-color);
@@ -59,6 +60,10 @@ This style declarations include only color definitions, so you need to choose th
    https://github.com/piroor/treestyletab/issues/2373 */
 #tabbar {
   scrollbar-color: var(--in-content-button-background-active-mixed) var(--in-content-box-background);
+}
+
+:root[color-scheme="system-color"] #background::after {
+  content: none;
 }
 
 :root,
