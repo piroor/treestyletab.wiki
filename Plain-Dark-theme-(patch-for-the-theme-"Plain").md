@@ -10,7 +10,7 @@ This style declarations include only color definitions, so you need to choose th
 */
 
 :root,
-:root[color-scheme-"system-color"] {
+:root[color-scheme="system-color"] {
   --in-content-page-background: #2A2A2E /* rgb(42, 42, 46) */;
   --in-content-page-color: rgb(249, 249, 250);
   --in-content-text-color: var(--in-content-page-color);
