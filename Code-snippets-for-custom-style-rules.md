@@ -235,6 +235,7 @@ This colors a tab based on its container's color.
 
 ```css
 .contextual-identity-marker {
+  margin: 0 !important;
   position: absolute !important;
   pointer-events: none;Full Auto-show/hide Theme
   z-index: 0;
@@ -249,6 +250,11 @@ This colors a tab based on its container's color.
     
   opacity: 0.5;
 }
+
+/* change the base box to layout position:absolute box, from the root container box to the tab item */
+:root.group-tab li {
+  position: relative;
+}
 ```
 
 ## Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
@@ -260,8 +266,14 @@ This colors a tab based on its container's color.
   right: 0.5em !important;
   bottom: 0 !important;
   width: auto !important;
+  margin: 0 !important;
   max-width: none !important;
   height: calc(var(--favicon-size) / 10) !important;
+}
+
+/* change the base box to layout position:absolute box, from the root container box to the tab item */
+:root.group-tab li {
+  position: relative;
 }
 ```
 
