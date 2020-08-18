@@ -131,8 +131,10 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 2. Copy style declarations you want to use.
 3. Paste it to the field "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
 
-* [[Metal theme]] based on the theme "No Decoration"
 * [[Plain Dark theme (patch for the theme "Plain")]]: based on the theme "Plain"
+* [[Mixed theme (patch for the theme "Plain")]] based on the theme "Plain"
+* [[Vertigo theme (patch for the theme "Plain")]] based on the theme "Plain"
+* [[Metal theme]] based on the theme "No Decoration"
 
 ## Change tab border
 
