@@ -1,4 +1,4 @@
-The "Vertigo" theme was removed at TST 3.5.xx. You can use it as a user style. Please see [the description how to use this](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#restore-old-built-in-themes) also.
+The "Vertigo" theme was removed at TST 3.5.23. You can use it as a user style. Please see [the description how to use this](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#restore-old-built-in-themes) also.
 
 This style declarations include only color definitions, so you need to choose the theme "Plain" to use this effectively.
 
