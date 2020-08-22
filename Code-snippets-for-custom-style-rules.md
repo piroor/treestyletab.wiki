@@ -252,10 +252,18 @@ This colors a tab based on its container's color.
     
   opacity: 0.5;
 }
+tab-label {
+  z-index: 1000;
+}
 
 /* change the base box to layout position:absolute box, from the root container box to the tab item */
 :root.group-tab li {
   position: relative;
+}
+:root.group-tab .default-favicon,
+:root.group-tab img, 
+:root.group-tab .label {
+  z-index: 100;
 }
 ```
 
