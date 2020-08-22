@@ -14,6 +14,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
   * [Color tabs from specific domain](#color-tabs-from-specific-domain)
   * [Hovered tab](#hovered-tab)
   * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
+  * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
   * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
@@ -264,6 +265,31 @@ tab-label {
 :root.group-tab img, 
 :root.group-tab .label {
   z-index: 100;
+}
+```
+
+## Container colored background for tab only in the sidebar [#2686](https://github.com/piroor/treestyletab/issues/2686)
+This colors a tab based on its container's color.
+
+```css
+:root.sidebar .contextual-identity-marker {
+  margin: 0 !important;
+  position: absolute !important;
+  pointer-events: none;Full Auto-show/hide Theme
+  z-index: 0;
+  
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  
+  width: unset !important;
+  height: unset !important;  
+    
+  opacity: 0.5;
+}
+:root.sidebar tab-label {
+  z-index: 1000;
 }
 ```
 
