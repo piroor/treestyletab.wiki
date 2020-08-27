@@ -909,7 +909,7 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 
 ## Don't display tab title pop-up tooltips when hovering over tab
 
-Note: this will also hide link title tooltips in web pages on older versions of Firefox.
+Note: this will also hide link title tooltips in web pages also.
 
 ```css
 #aHTMLTooltip,
