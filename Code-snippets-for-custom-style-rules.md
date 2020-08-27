@@ -908,10 +908,12 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 You don't need any custom style rules. Click the header's dropdown menu and choose "Move Sidebar to Right".
 
 ## Don't display tab title pop-up tooltips when hovering over tab
-(Note: this will also hide link title tooltips in web pages on older versions of Firefox, and/or if e10s multiprocess is disabled.)
+
+Note: this will also hide link title tooltips in web pages on older versions of Firefox.
 
 ```css
-#aHTMLTooltip {
+#aHTMLTooltip,
+#remoteBrowserTooltip {
   display: none !important
 }
 ```
