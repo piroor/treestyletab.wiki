@@ -45,6 +45,8 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
       * [before version 2.4.0](#before-version-240)
       * [version 2.4.0+](#version-240)
     * [Show closebox for pinned tabs #2625](#show-closebox-for-pinned-tabs-2625)
+  * [Tab Bar](#tab-bar)
+    * [Custom background of the tab bar #2731](#custom-background-of-the-tab-bar-2731)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
@@ -739,6 +741,19 @@ tab-item.pinned:hover tab-closebox {
   top: 0;
 }
 ```
+
+## Tab Bar
+
+### Custom background of the tab bar [#2731](https://github.com/piroor/treestyletab/issues/2731)
+
+```css
+:root.sidebar #background {
+  background: url("data:image/png,...");
+}
+```
+
+It is not recommended to use any remote image directly for traffic and security reasons, instead you should embed images as a [Data: URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs). On TST 3.5.29 and later "Load from File" button allows you to embed a Data: URL from a chosen image file.
+
 
 ## Scrollbar
 
