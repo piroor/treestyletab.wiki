@@ -18,14 +18,14 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
     * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
     * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
+    * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
     * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
       * [Total tab count](#total-tab-count)
       * [Combined active and total tab count](#combined-active-and-total-tab-count)
-  * [Hide active and total tab count](#hide-active-and-total-tab-count)
-  * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
+    * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Favicon of tabs](#favicon-of-tabs)
     * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
     * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
@@ -325,6 +325,28 @@ This colors a tab based on its container's color.
 }
 ```
 
+### Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
+
+```css
+tab-item tab-twisty {
+  margin-right: -1em;
+  opacity: 0 !important;
+  position: relative;
+  z-index: 10000;
+}
+```
+
+For TST 3.2.6 or older:
+
+```css
+tab-item tab-twisty {
+  margin-right: -1.5em;
+  opacity: 0;
+  position: relative;
+  z-index: 10000;
+}
+```
+
 ## Tab numbering and counting
 
 All of the options in this section need the raw count of tabs available. This is done using CSS counters:
@@ -430,7 +452,7 @@ To show both the active tab and total count, use this CSS:
 }
 ```
 
-## Hide active and total tab count
+### Hide active and total tab count
 
 Hide but still take up space:
 
@@ -448,27 +470,6 @@ tab-item tab-counter {
 }
 ```
 
-## Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
-
-```css
-tab-item tab-twisty {
-  margin-right: -1em;
-  opacity: 0 !important;
-  position: relative;
-  z-index: 10000;
-}
-```
-
-For TST 3.2.6 or older:
-
-```css
-tab-item tab-twisty {
-  margin-right: -1.5em;
-  opacity: 0;
-  position: relative;
-  z-index: 10000;
-}
-```
 
 ## Favicon of tabs
 
