@@ -2,20 +2,22 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
 
 <!--ToC-->
 * [For version 2.0 and later](#for-version-20-and-later)
-  * [Disable all animation](#disable-all-animation)
-  * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
-  * [Restore old built-in themes](#restore-old-built-in-themes)
-  * [Change tab border](#change-tab-border)
-  * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
-  * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
-  * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
-  * [Change tab height #236, #2389](#change-tab-height-236-2389)
-  * [Highlight active tab](#highlight-active-tab)
-  * [Color tabs from specific domain](#color-tabs-from-specific-domain)
-  * [Hovered tab](#hovered-tab)
-  * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
-  * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
-  * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
+  * [General](#general)
+    * [Disable all animation](#disable-all-animation)
+    * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
+    * [Restore old built-in themes](#restore-old-built-in-themes)
+  * [Tab](#tab)
+    * [Change tab border](#change-tab-border)
+    * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
+    * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
+    * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
+    * [Change tab height #236, #2389](#change-tab-height-236-2389)
+    * [Highlight active tab](#highlight-active-tab)
+    * [Color tabs from specific domain](#color-tabs-from-specific-domain)
+    * [Hovered tab](#hovered-tab)
+    * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
+    * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
+    * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
@@ -83,7 +85,9 @@ TST's options page has a text field "Extra style rules for sidebar contents" to 
 * There is a limitation about the maximum size of sync-able user style rules if you use Firefox Sync, it looks 16KB. See also [#2623](https://github.com/piroor/treestyletab/issues/2623) for more details.
 * *On TST 3.5.5 and later user styles are applied to both the sidebar and group tab contents.* If you want your styles to be applied only for the sidebar or group tabs, you can use special classes of the root HTML element: `sidebar` or `group-tab`. For example: `:root.sidebar tab-item { ... }`, `:root.group-tab li { ... }`, and also.
 
-## Disable all animation
+## General
+
+### Disable all animation
 
 The "Disable animation effect" option just controls animation of opening/closing/collapsing/expanding tabs. You need to custom css to deactivate other all animations as:
 
@@ -94,7 +98,7 @@ The "Disable animation effect" option just controls animation of opening/closing
 @keyframes blink {}
 ```
 
-## Disable browser theme colors and images [#2662](https://github.com/piroor/treestyletab/issues/2662)
+### Disable browser theme colors and images [#2662](https://github.com/piroor/treestyletab/issues/2662)
 
 On TST 3.5.14 and later TST always applies browser's active theme if you choose one of styles Mixed, Plain and Vertigo. If you don't like colors from browser's theme, you can deactivate it.
 
@@ -126,7 +130,7 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 }
 ```
 
-## Restore old built-in themes
+### Restore old built-in themes
 
 1. Choose the base theme from "Appearance" => "Theme".
 2. Copy style declarations you want to use.
@@ -137,7 +141,9 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 * [[Vertigo theme (patch for the theme "Plain")]] based on the theme "Plain"
 * [[Metal theme]] based on the theme "No Decoration"
 
-## Change tab border
+## Tab
+
+### Change tab border
 
 Make the dividing line less (or more) prominent.
 
@@ -149,7 +155,7 @@ tab-item {
 }
 ```
 
-## Leave as little space before the tab name as possible
+### Leave as little space before the tab name as possible
 
 ```css
 /* As little space before the tab name as possible.
@@ -159,7 +165,7 @@ tab-item:not(.pinned) {
 }
 ```
 
-## Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
+### Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
 
 ```css
 /* Change styling of pending (unloaded) tabs */
@@ -180,14 +186,14 @@ tab-item.discarded tab-favicon {
 }
 ```
 
-## Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
+### Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
 ```css
 tab-item.unread .label-content {
   font-style: italic;
 }
 ```
 
-## Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
+### Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 
 ```css
 tab-item {
@@ -196,7 +202,8 @@ tab-item {
 }
 ```
 
-## Highlight active tab
+### Highlight active tab
+
 This makes the active tab very noticeable increasing its height and modifying the color and font
 
 ```css
@@ -214,7 +221,9 @@ tab-item.active tab-counter {
   color: #fff;
 }
 ```
-## Color tabs from specific domain
+
+### Color tabs from specific domain
+
 This snippet changes the color for all tabs from a given domain (https://github.com in the example)
 
 ```css
@@ -223,7 +232,8 @@ tab-item[data-current-uri^="https://github.com"] {
 }
 ```
 
-## Hovered tab
+### Hovered tab
+
 This makes the hovered tab noticeable by modifying the color and font
 
 ```css
@@ -233,7 +243,8 @@ tab-item:hover {
 }
 ```
 
-## Container colored background for tab [#1879](https://github.com/piroor/treestyletab/issues/1879)
+### Container colored background for tab [#1879](https://github.com/piroor/treestyletab/issues/1879)
+
 This colors a tab based on its container's color.
 
 ```css
@@ -268,7 +279,8 @@ tab-label {
 }
 ```
 
-## Container colored background for tab only in the sidebar [#2686](https://github.com/piroor/treestyletab/issues/2686)
+### Container colored background for tab only in the sidebar [#2686](https://github.com/piroor/treestyletab/issues/2686)
+
 This colors a tab based on its container's color.
 
 ```css
@@ -293,7 +305,7 @@ This colors a tab based on its container's color.
 }
 ```
 
-## Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
+### Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
 
 ```css
 .contextual-identity-marker {
@@ -336,6 +348,7 @@ tab-item {
 ```
 
 ### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601), [#2220](https://github.com/piroor/treestyletab/issues/2220)
+
 > Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting).
 
 This displays the number of each visible tab along side each tab.
@@ -360,9 +373,11 @@ tab-item .extra-items-container.behind::after {
 ```
 
 #### Tab numbering on hovered tabs
+
 > Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601-2220).
 
 To show tab numbering only on hovered tabs, use this CSS:
+
 ```css
 tab-item .extra-items-container.behind::after {
   opacity: 0;
@@ -392,9 +407,11 @@ Both of the options in this section use the following block of CSS to position s
 ```
 
 #### Total tab count
+
 > Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
 To show only the total tab count, use this CSS:
+
 ```css
 .newtab-button {
   --tab-count-text: counter(tabs) " tabs";
@@ -402,9 +419,11 @@ To show only the total tab count, use this CSS:
 ```
 
 #### Combined active and total tab count
+
 > Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
 
 To show both the active tab and total count, use this CSS:
+
 ```css
 .newtab-button {
   --tab-count-text: counter(atabs) "/" counter(tabs) " tabs";
