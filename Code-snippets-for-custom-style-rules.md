@@ -349,6 +349,30 @@ tab-item tab-twisty {
 }
 ```
 
+### Grouping tabs with spaces instead of indented tree [#2777](https://github.com/piroor/treestyletab/issues/2777)
+
+```css
+/* show separator space between root level tabs */
+tab-item[data-level="0"] {
+  margin-top: var(--tab-size); /* please change this as you like */
+}
+/* cancel needless separators on exceptions */
+tab-item[data-level="0"].pinned,
+tab-item[data-level="0"].pinned + tab-item[data-level="0"],
+tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
+  margin-top: 0;
+}
+
+/* make collapsed tabs visible */
+tab-item:not(.pinned).collapsed,
+tab-item:not(.pinned).collapsed.collapsed-completely {
+  margin-top: 0;
+  opacity: 1;
+  visibility: visible;
+}
+```
+
+
 ## Tab numbering and counting
 
 All of the options in this section need the raw count of tabs available. This is done using CSS counters:
