@@ -364,14 +364,6 @@ tab-item[data-level="0"].pinned + tab-item[data-level="0"],
 tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
   margin-top: 0;
 }
-
-/* make collapsed tabs visible */
-tab-item:not(.pinned).collapsed,
-tab-item:not(.pinned).collapsed.collapsed-completely {
-  margin-top: 0;
-  opacity: 1;
-  visibility: visible;
-}
 ```
 
 
