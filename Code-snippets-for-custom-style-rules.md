@@ -356,7 +356,7 @@ tab-item tab-twisty {
 ```css
 /* show separator space between root level tabs */
 tab-item[data-level="0"] {
-  margin-top: var(--tab-size); /* please change this as you like */
+  margin-top: calc(var(--tab-size) / 3); /* please change this as you like */
 }
 /* cancel needless separators on exceptions */
 tab-item[data-level="0"].pinned,
