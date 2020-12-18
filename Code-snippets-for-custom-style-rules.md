@@ -6,6 +6,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Disable all animation](#disable-all-animation)
     * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
     * [Restore old built-in themes](#restore-old-built-in-themes)
+    * [Apply exact same colors to Firefox's native tab bar #2780](#apply-exact-same-colors-to-firefoxs-native-tab-bar-2780)
   * [Tab](#tab)
     * [Change tab border](#change-tab-border)
     * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
@@ -144,6 +145,21 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 * [[Mixed theme (patch for the theme "Plain")]] based on the theme "Plain"
 * [[Vertigo theme (patch for the theme "Plain")]] based on the theme "Plain"
 * [[Metal theme]] based on the theme "No Decoration"
+
+### Apply tab colors exactly same to Firefox's native [#2780](https://github.com/piroor/treestyletab/issues/2780)
+
+```css
+:root {
+  --tab-surface-regular: var(--theme-colors-tab);
+  --tab-surface-active: var(--theme-colors-tab_selected, var(--theme-colors-toolbar, var(--browser-bg-for-header-image, var(--tab-like-surface))));
+  --tab-surface-active-hover: var(--theme-colors-tab_selected, var(--theme-colors-toolbar, var(--browser-bg-for-header-image, var(--tab-like-surface))));
+  --tab-surface-hover: rgba(255,255,255,.1) /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/browser/themes/shared/tabs.inc.css#590 */;
+  --tab-border: var(--theme-colors-tab_background_separator, var(--theme-colors-tab_background_text, hsl(240,9%,32%) /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/browser/themes/shared/tabs.inc.css#684 : --tab-text-regular * 0.3 opacity */));
+  --tab-text-regular: var(--theme-colors-tab_background_text, hsl(240,9%,98%) /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/toolkit/themes/windows/global/tabbox.css#27 */);
+  --tab-text-active: var(--theme-colors-toolbar_text, -moz-DialogText /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/toolkit/themes/windows/global/tabbox.css#27 */);
+  --tabbar-bg: var(--theme-colors-frame, hsl(235,33%,19%) /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/browser/themes/windows/browser-aero.css#59 */);
+}
+```
 
 ## Tab
 
