@@ -6,7 +6,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Disable all animation](#disable-all-animation)
     * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
     * [Restore old built-in themes](#restore-old-built-in-themes)
-    * [Apply exact same colors to Firefox's native tab bar #2780](#apply-exact-same-colors-to-firefoxs-native-tab-bar-2780)
+    * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
   * [Tab](#tab)
     * [Change tab border](#change-tab-border)
     * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
