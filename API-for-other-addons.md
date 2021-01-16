@@ -372,26 +372,53 @@ checkTSTAvailability.timer = setInterval(checkTSTAvailability, 10000);
 
 Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target tabs. Available aliases are:
 
- * `current` / `active`: the active tab in the last focused window.
- * `next`: the next tab of the active tab.
+ * `current` / `active`:
+   the active tab in the last focused window.
+ * `next`:
+   the next tab of the active tab.
+   * `next-of-<Integer:id>`:
+     the next tab of the specified tab.
+   * `nextCyclic` / `nextCyclic-of-<Integer:id>`:
+     same to the `next` but the first tab is returned when there is no next tab.
  * `nextVisible`: the next visible (not collapsed) tab of the active tab.
- * `nextSibling`: the next sibling tab of the active tab. (available on TST 3.2.7 and later)
+   * `nextVisible-of-<Integer:id>`:
+     the next visible (not collapsed) tab of the specified tab.
+   * `nextVisibleCyclic` / `nextVisibleCyclic-of-<Integer:id>`:
+     same to the `nextVisible` but the first visible tab is returned when there is no next visible tab.
+ * `nextSibling`:
+   the next sibling tab of the active tab.
+   * `nextSibling-of-<Integer:id>`:
+     the next sibling tab of the specified tab.
+   * `nextSiblingCyclic` / nextSiblingCyclic-of-<Integer:id>`:
+     same to the `nextSibling` but the first sibling is returned when there is no next sibling.
  * `previous` / `prev`: the previous tab of the active tab.
- * `previousVisible` / `prevVisible`: the previous visible (not collapsed) tab of the active tab. (available on TST 3.2.7 and later)
- * `previousSibling` / `prevSibling`: the previous sibling tab of the active tab.
- * `senderTab`: the tab containing the content script which calls the API. (available on TST 2.4.9 and later)
- * `highlighted` / `multiselected`: multiselected tabs in the last focused window. (available on TST 2.6.9 and later, with Firefox 63 or later)
+   * `previous-of-<Integer:id>` / `prev-of-<Integer:id>`:
+     the previous tab of the specified tab.
+   * `previousCyclic` / `prevCyclic` /
+     `previousCyclic-of-<Integer:id>` / `prevCyclic-of-<Integer:id>`:
+     same to the `prev` but the last tab is returned when there is no previous tab.
+ * `previousVisible` / `prevVisible`:
+   the previous visible (not collapsed) tab of the active tab.
+   * `previousVisible-of-<Integer:id>` / `prevVisible-of-<Integer:id>`:
+     the previous visible (not collapsed) tab of the specified tab.
+   * `previousVisibleCyclic` / `prevVisibleCyclic` /
+     `previousVisibleCyclic-of-<Integer:id>` / `prevVisibleCyclic-of-<Integer:id>`:
+     same to the `previousVisible` but the last visible tab is returned when there is no previous visible tab.
+ * `previousSibling` / `prevSibling`:
+   the previous sibling tab of the active tab.
+   * `previousSibling-of-<Integer:id>` / `prevSibling-of-<Integer:id>`:
+     the previous sibling tab of the specified tab.
+   * `previousSiblingCyclic` / `prevSiblingCyclic` /
+     `previousSiblingCyclic-of-<Integer:id>` / `prevSiblingCyclic-of-<Integer:id>`:
+     same to the `previousSibling` but the last sibling is returned when there is no previous sibling.
+ * `senderTab` (TST 2.4.9-): the tab containing the content script which calls the API.
+ * `highlighted` (TST 2.6.9-, with Firefox 63 or later) / `multiselected` (TST 2.6.9-, with Firefox 63 or later): multiselected tabs in the last focused window.
 
-And there are more "cyclic" versions for some aliases on TST 3.2.7 and later:
+Note:
 
- * `nextCyclic`: same to the `next` but the first tab is returned when there is no next tab.
- * `nextVisibleCyclic`: same to the `nextVisible` but the first visible tab is returned when there is no next visible tab.
- * `nextSiblingCyclic`: same to the `nextSibling` but the first sibling is returned when there is no next sibling.
- * `previousCyclic` / `prevCyclic`: same to the `prev` but the last tab is returned when there is no previous tab.
- * `previousVisibleCyclic` / `prevVisibleCyclic`: same to the `previousVisible` but the last visible tab is returned when there is no previous visible tab.
- * `previousSiblingCyclic` / `prevSiblingCyclic`: same to the `previousSibling` but the last sibling is returned when there is no previous sibling.
-
-Note: all alias names are available on TST 2.4.4 and later.
+ * All these aliases are available on TST 2.4.4 and later.
+ * All `Cyclic` suffixed aliases are available on TST 3.2.7 and later.
+ * All `-of-<id>` suffixed aliases are available on TST 3.6.6 and later.
 
 ### Open new child tab from a specific tab
 
