@@ -370,7 +370,7 @@ checkTSTAvailability.timer = setInterval(checkTSTAvailability, 10000);
 
 ### Basics to specify tabs
 
-Most of TST's APIs accept `tabs.Tab.id` or some *alias name* to specify target tabs. Available aliases are:
+Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target tabs like `active`, `next-of-10`, or more. Available aliases are:
 
  * `current` / `active`:
    the active tab in the last focused window.
