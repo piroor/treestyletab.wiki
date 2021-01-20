@@ -411,6 +411,10 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
    * `previousSiblingCyclic` / `prevSiblingCyclic` /
      `previousSiblingCyclic-of-<Integer:id>` / `prevSiblingCyclic-of-<Integer:id>`:
      same to the `previousSibling` but the last sibling is returned when there is no previous sibling.
+ * `lastDescendant` (TST 3.6.6-):
+   the last descendant (the last child recursively found) tab of the active tab.
+   * `lastDescendant-of-<Integer:id>`:
+     the last descendant tab of the specified tab.
  * `senderTab` (TST 2.4.9-): the tab containing the content script which calls the API.
  * `highlighted` (TST 2.6.9-, with Firefox 63 or later) / `multiselected` (TST 2.6.9-, with Firefox 63 or later): multiselected tabs in the last focused window.
 
