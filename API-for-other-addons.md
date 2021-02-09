@@ -411,7 +411,7 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
    * `previousSiblingCyclic` / `prevSiblingCyclic` /
      `previousSiblingCyclic-of-<Integer:id>` / `prevSiblingCyclic-of-<Integer:id>`:
      same to the `previousSibling` but the last sibling is returned when there is no previous sibling.
- * `lastDescendant` (TST 3.6.6-):
+ * `lastDescendant` (TST 3.7.0-):
    the last descendant (the last child recursively found) tab of the active tab.
    * `lastDescendant-of-<Integer:id>`:
      the last descendant tab of the specified tab.
@@ -422,7 +422,7 @@ Note:
 
  * All these aliases are available on TST 2.4.4 and later.
  * All `Cyclic` suffixed aliases are available on TST 3.2.7 and later.
- * All `-of-<id>` suffixed aliases are available on TST 3.6.6 and later.
+ * All `-of-<id>` suffixed aliases are available on TST 3.7.0 and later.
 
 ### Open new child tab from a specific tab
 
