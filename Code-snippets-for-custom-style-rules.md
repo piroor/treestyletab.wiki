@@ -30,6 +30,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Hide active and total tab count](#hide-active-and-total-tab-count)
   * [Favicon of tabs](#favicon-of-tabs)
     * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
+    * [Hide the favicon on all tabs #2809](#hide-the-favicon-on-all-tabs-2809)
     * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
     * [Change favicon for "group tab"'s folder icon](#change-favicon-for-group-tabs-folder-icon)
   * [New tab button](#new-tab-button)
@@ -533,6 +534,14 @@ tab-item:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-ur
 tab-favicon .favicon-default::before {
   background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
   mask: none !important;
+}
+```
+
+### Hide the favicon on all tabs [#2809](https://github.com/piroor/treestyletab/issues/2809)
+
+```css
+tab-item:not(.faviconized):not(.loading) tab-favicon {
+  display: none;
 }
 ```
 
