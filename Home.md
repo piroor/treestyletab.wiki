@@ -7,9 +7,9 @@
 # For addon developers
 
 * [[API for other addons]] (general)
-* [[SubPanel API]]
-* [[Extra Tab Contents API]]
-* [[Fake Context Menu API]]
+  * [[SubPanel API]]
+  * [[Extra Tab Contents API]]
+  * [[Fake Context Menu API]]
 
 # For TST developers
 
