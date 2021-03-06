@@ -446,7 +446,7 @@ Here is the list of available parameters:
 
 This API returns a [tree item information](#data-format). Please remind that you need to get [an extra permission](#extra-permissions) to get the returned tab object with some sensitive information, due to security restrictions.
 
-And, please remind that this API completely bypasses TST's tab control including auto-fixup of tree structure. New tabs can be opened at a middle of an existing tree without valid tree structure, so it can break tree management too easily.
+And, please remind that this API completely bypasses TST's tab control including auto-fixup of tree structure, except it is explicitly opened as a child tab of an existing tab. New tabs can be opened at a middle of an existing tree without valid tree structure, so it can break tree management too easily.
 
 ### Open new child tab from a specific tab
 
@@ -462,6 +462,8 @@ browser.tabs.create({
   openerTabId: activeTab.id // optional, tabs.Tab.id
 });
 ```
+
+Of course you can use [the `create` API](#open-new-tab-bypassing-tsts-tab-control-behavior) instead of `tabs.create()` to open a new child tab.
 
 ### Indent (demote) tab
 
