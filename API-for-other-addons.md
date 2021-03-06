@@ -16,6 +16,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [ping type message](#ping-type-message)
 * [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Basics to specify tabs](#basics-to-specify-tabs)
+  * [Open new tab](#open-new-tab)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
   * [Indent (demote) tab](#indent-demote-tab)
   * [Outdent (promote) tab](#outdent-promote-tab)
@@ -423,6 +424,27 @@ Note:
  * All these aliases are available on TST 2.4.4 and later.
  * All `Cyclic` suffixed aliases are available on TST 3.2.7 and later.
  * All `-of-<id>` suffixed aliases are available on TST 3.7.0 and later.
+
+### Open new tab
+
+This is available on TST 3.7.4 or later.
+
+TST is basically designed to work with tabs created by other addons and Firefox itself. However, TST has some options to control position of newly opened tabs from specific triggers and it may break behaviors of your addon. So TST provides an API `create`: it provides ability for your addon to open a new tab bypassing TST's new tab control behavior. It is compatible to `tabs.create()`, so it can be used like as:
+
+```javascript
+const params = { url: 'https://example.com/', windowId: 1 };
+let tab;
+if (useTST)
+  tab = await browser.runtime.sendMessage(TST_ID, { type:'create', params });
+else
+  tab = await browser.tabs.create(params);
+```
+
+Here is the list of available parameters:
+
+* `params`: An object, compatible to [`createProperties` for `tabs.create()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/create).
+
+This API returns a [tree item information](#data-format).
 
 ### Open new child tab from a specific tab
 
