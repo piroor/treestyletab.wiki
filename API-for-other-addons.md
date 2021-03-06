@@ -16,7 +16,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [ping type message](#ping-type-message)
 * [Manipulate tree of tabs](#manipulate-tree-of-tabs)
   * [Basics to specify tabs](#basics-to-specify-tabs)
-  * [Open new tab](#open-new-tab)
+  * [Open new tab bypassing TST's tab control behavior](#open-new-tab-bypassing-tsts-tab-control-behavior)
   * [Open new child tab from a specific tab](#open-new-child-tab-from-a-specific-tab)
   * [Indent (demote) tab](#indent-demote-tab)
   * [Outdent (promote) tab](#outdent-promote-tab)
@@ -425,7 +425,7 @@ Note:
  * All `Cyclic` suffixed aliases are available on TST 3.2.7 and later.
  * All `-of-<id>` suffixed aliases are available on TST 3.7.0 and later.
 
-### Open new tab
+### Open new tab bypassing TST's tab control behavior
 
 This is available on TST 3.7.4 or later.
 
@@ -444,7 +444,9 @@ Here is the list of available parameters:
 
 * `params`: An object, compatible to [`createProperties` for `tabs.create()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/create).
 
-This API returns a [tree item information](#data-format).
+This API returns a [tree item information](#data-format). Please remind that you need to get [an extra permission](#extra-permissions) to get the returned tab object with some sensitive information, due to security restrictions.
+
+And, please remind that this API completely bypasses TST's tab control including auto-fixup of tree structure. New tabs can be opened at a middle of an existing tree without valid tree structure, so it can break tree management too easily.
 
 ### Open new child tab from a specific tab
 
