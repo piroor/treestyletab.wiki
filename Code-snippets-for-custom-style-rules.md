@@ -8,6 +8,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Restore old built-in themes](#restore-old-built-in-themes)
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
   * [Tab](#tab)
+    * [Change tab margin](#change-tab-margin)
     * [Change tab border](#change-tab-border)
     * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
     * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
@@ -164,6 +165,18 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 ```
 
 ## Tab
+
+### Change tab margin
+
+TST uses margins of tabs to apply visual indentation and collapsion/expansion of subtree, thus overriding of `margin` and `margin-*` properties may break TST's functionalities. Instead please use custom properties `--tab-margin-left`, `--tab-margin-right`, `--tab-margin-top` and `--tab-margin-bottom` like as:
+
+```css
+tab-item {
+  --tab-margin-left: 30px;
+  --tab-margin-right: 30px;
+}
+```
+
 
 ### Change tab border
 
