@@ -20,6 +20,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
     * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
     * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
+    * [Container icon instead of colored line for tab #2857](#container-icon-instead-of-colored-line-for-tab-2857)
     * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
     * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
   * [Tab numbering and counting](#tab-numbering-and-counting)
@@ -357,6 +358,35 @@ This colors a tab based on its container's color.
 /* change the base box to layout position:absolute box, from the root container box to the tab item */
 :root.group-tab li {
   position: relative;
+}
+```
+
+### Container icon instead of colored line for tab [#2857](https://github.com/piroor/treestyletab/issues/2857)
+
+```css
+tab-item:not(.faviconized) .contextual-identity-marker {
+  width: calc(var(--tab-size) - (var(--contextual-identity-marker-margin) * 2));
+}
+tab-item.faviconized .contextual-identity-marker {
+  height: calc(var(--tab-size) - (var(--contextual-identity-marker-margin) * 2));
+}
+tab-item .contextual-identity-marker {
+  mask: none no-repeat center / cover;
+}
+tab-item[data-contextual-identity-name="Personal"] .contextual-identity-marker {
+  mask-image: url("/resources/icons/contextual-identities/fingerprint.svg#blue");
+}
+tab-item[data-contextual-identity-name="Work"] .contextual-identity-marker {
+  mask-image: url("/resources/icons/contextual-identities/briefcase.svg#blue");
+}
+tab-item[data-contextual-identity-name="Banking"] .contextual-identity-marker {
+  mask-image: url("/resources/icons/contextual-identities/dollar.svg#blue");
+}
+tab-item[data-contextual-identity-name="Shopping"] .contextual-identity-marker {
+  mask-image: url("/resources/icons/contextual-identities/cart.svg#blue");
+}
+tab-item[data-contextual-identity-name="Facebook"] .contextual-identity-marker {
+  mask-image: url("/resources/icons/contextual-identities/fence.svg#blue");
 }
 ```
 
