@@ -81,7 +81,14 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 registerToTST(); // Your addon is initialized after TST.
 ```
 
-Please note that the sent message has an extra parameter `subPanel`. It should be an object containing two properties `title` and `url`. When the parameter exists, TST automatically loads the URL into an inline frame embedded in TST's sidebar panel.
+Please note that the sent message has an extra parameter `subPanel`. It should be an object containing following properties:
+
+* `title` (required): the title of the subpanel.
+* `url` (required): the URL of the subpanel page.
+* `initialHeight` (optional, a CSS length string or a number): the initial height of the subpanel contents. (available on TST 3.7.5 and later)
+* `fixedHeight` (optional, a CSS length string or a number): the fixed height of the subpanel contents. TST will make the subpanel un-resizable if this parameter is given. (available on TST 3.7.5 and later)
+
+When these parameter exist, TST automatically loads the URL into an inline frame embedded in TST's sidebar panel.
 
 And, [listening of `wait-for-shutdown` type notification](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#unregister-from-TST) is required for uninstallation.
 
