@@ -127,7 +127,7 @@ browser.runtime.onMessage.addListener((message, sender) => {
 
 On the other hand, reversed direction messaging is hard a little. You can register listeners for `runtime.onMessage` on a subpanel page, but those listeners won't receive any message. Even if you send messages from the background page with `runtime.sendMessage()`, you'll just see an exception like: `Error: Could not establish connection. Receiving end does not exist.`
 
-Instead, you need to use [`runtime.onConnect`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onConnect) and [`runtime.sendMessage()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connect).
+Instead, you need to use [`runtime.onConnect`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onConnect) and [`runtime.Port.sendMessage()`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connect).
 
 First, you register a listener for `runtime.onConnect` in the background page:
 
