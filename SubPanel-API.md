@@ -46,9 +46,9 @@ async function registerToTST() {
       icons: browser.runtime.getManifest().icons,
       subPanel: {
         title: 'Panel Name',
-        url:   `moz-extension://${location.host}/path/to/panel.html`
+        url:   `moz-extension://${location.host}/path/to/panel.html`,
       },
-      listeningTypes: ['wait-for-shutdown']
+      listeningTypes: ['wait-for-shutdown'],
     });
   }
   catch(_error) {
@@ -192,7 +192,7 @@ document.addEventListener('dragstart', event => {
   ...
   dragData = {
     'text/x-moz-url': 'http://example.com/\nExample',
-    'text/plain':     'http://example.com/'
+    'text/plain':     'http://example.com/',
   };
 
   // Generate a nonce as a drag session id.
@@ -288,7 +288,7 @@ document.addEventListener('dragstart', event => {
   ...
   const dragData = {
     'text/x-moz-url': 'http://example.com/\nExample',
-    'text/plain':     'http://example.com/'
+    'text/plain':     'http://example.com/',
   };
   const dragDataId = `${parseInt(Math.random() * 1000)}-${Date.now()}`;
   const specialDragDataType = `application/x-moz-addon-drag-data;provider=${browser.runtime.id}&id=${dragDataId}`;
@@ -302,7 +302,7 @@ document.addEventListener('dragstart', event => {
   browser.runtime.sendMessage({
     type: 'set-drag-data',
     data: dragData,
-    id:   dragDataId
+    id:   dragDataId,
   });
   ...
 });
@@ -312,7 +312,7 @@ document.addEventListener('dragend', event => {
     browser.runtime.sendMessage({
       type: 'set-drag-data',
       data: null,
-      id:   null
+      id:   null,
     });
   }, 200);
 });
@@ -402,7 +402,7 @@ browser.runtime.sendMessage(TST_ID, {
     type:      'normal',
     title:     'Open Bookmark',
     contexts:  ['bookmark'],
-    viewTypes: ['sidebar'] // <= This is required!
+    viewTypes: ['sidebar'], // <= This is required!
   }
 }).catch(error => { /* TST is not available */ });
 ```
@@ -431,7 +431,7 @@ window.addEventListener('mousedown', event => {
       type:       'override-context',
       context:    'bookmark',
       bookmarkId: item.value, // assme that it is a bookmark ID.
-      windowId:   1
+      windowId:   1,
     });
   }
 }, { capture: true });
@@ -482,7 +482,7 @@ window.addEventListener('mousedown', event => {
       type:       'override-context',
       context:    'bookmark',
       bookmarkId: item.value,
-      windowId
+      windowId,
     });
   }
 }, { capture: true });
@@ -498,7 +498,7 @@ Finally you need to do one more thing: change the context menu trigger event fro
 // in the background script
 
 browser.browserSettings.contextMenuShowEvent.set({
-  value: 'mouseup'
+  value: 'mouseup',
 });
 ```
 
