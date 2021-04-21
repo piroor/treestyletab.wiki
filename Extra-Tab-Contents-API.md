@@ -194,7 +194,7 @@ It will generates custom `<style>` element for each shadow root, so it may decre
 
 ### Styling with custom user styles
 
-With specifying the calculated common part name with the format `extra-contents-by-(sanitized addon id)`, you can customize styling of shadow DOM contents. Sanititing is done with a rule: replacing all unsafe characters except alphabets, numbers, hyphen and underscore with `_`. For example, if the id is `tst-active-tab-in-collapsed-tree@piro.sakura.ne.jp`, unsafe characters `@` and `.` are replaced then the result becomes `extra-contents-by-tst-active-tab-in-collapsed-tree_piro_sakura_ne_jp`.
+With specifying the calculated common part name with the format `extra-contents-by-(sanitized addon id)`, you can customize styling of shadow DOM contents. Sanitizing is done with a rule: replacing all unsafe characters except alphabets, numbers, hyphen and underscore with `_`. For example, if the id is `tst-active-tab-in-collapsed-tree@piro.sakura.ne.jp`, unsafe characters `@` and `.` are replaced then the result becomes `extra-contents-by-tst-active-tab-in-collapsed-tree_piro_sakura_ne_jp`.
 
 ```css
 ::part(extra-contents-by-tst-active-tab-in-collapsed-tree_piro_sakura_ne_jp tab-container) {
