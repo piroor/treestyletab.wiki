@@ -5,7 +5,7 @@
   * [Styling extra tab contents](#styling-extra-tab-contents)
     * [Styling with CSS Shadow Parts](#styling-with-css-shadow-parts)
     * [Styling with <style> element](#styling-with-style-element)
-  * [Styling with custom user styles](#styling-with-custom-user-styles)
+    * [Styling with custom user styles](#styling-with-custom-user-styles)
   * [Handle events on extra contents](#handle-events-on-extra-contents)
   * [Provide drag data](#provide-drag-data)
     * [Simple case: just single drag data](#simple-case-just-single-drag-data)
@@ -192,7 +192,7 @@ browser.runtime.sendMessage(TST_ID, {
 
 It will generates custom `<style>` element for each shadow root, so it may decrease system performance.
 
-## Styling with custom user styles
+### Styling with custom user styles
 
 With specifying the calculated common part name with the format `extra-contents-by-(sanitized addon id)`, you can customize styling of shadow DOM contents. Sanititing is done with a rule: replacing all unsafe characters except alphabets, numbers, hyphen and underscore with `_`. For example, if the id is `tst-active-tab-in-collapsed-tree@piro.sakura.ne.jp`, unsafe characters `@` and `.` are replaced then the result becomes `extra-contents-by-tst-active-tab-in-collapsed-tree_piro_sakura_ne_jp`.
 
