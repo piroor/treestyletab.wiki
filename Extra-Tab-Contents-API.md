@@ -5,6 +5,7 @@
   * [Styling extra tab contents](#styling-extra-tab-contents)
     * [Styling with CSS Shadow Parts](#styling-with-css-shadow-parts)
     * [Styling with <style> element](#styling-with-style-element)
+  * [Styling with custom user styles](#styling-with-custom-user-styles)
   * [Handle events on extra contents](#handle-events-on-extra-contents)
   * [Provide drag data](#provide-drag-data)
     * [Simple case: just single drag data](#simple-case-just-single-drag-data)
