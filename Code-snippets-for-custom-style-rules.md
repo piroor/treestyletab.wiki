@@ -1032,6 +1032,8 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 
 After Firefox updated to 89, if using Userchrome customizations to hide horizontal tabs on the top, you're left with a large empty blank space that would be better spent on the browser toolbar. You can hide that space and move the window buttons to the browser toolbar with these customizations:
 
+(You'll need to also use the "customize menu" to add "Flexible Space" on the left in order to leave empty space for the window buttons.)
+
 ```css
 #titlebar {
   appearance: none !important;
