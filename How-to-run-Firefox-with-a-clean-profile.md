@@ -2,7 +2,7 @@ You can run Firefox with new another profile, without losing your daily profile.
 
 If you use Firefox 67 and later, you just need to install Firefox to another location.
 
-For example, assume that your regular Firefox is installed into `C:\Program Files\Mozilla Firefox` on your Windows. Then you need to start Firefox installer and change the installed location to different place like `C:\Program Files\Mozilla Firefox Debug`. After that, launch the newly installed Firefox, for example doube click the executable file `C:\Program Files\Mozilla Firefox Debug\firefox.exe`. Then you'll see a new Firefox instance running with a new clean profile. You don't need to stop running of Firefox with your ordinaly profile. The another instance of Firefox installed to another location can be started parallely even if you already run your ordinaly Firefox.
+For example, assume that your regular Firefox is installed into `C:\Program Files\Mozilla Firefox` on your Windows. Then you need to start Firefox installer and change the installed location to different place like `C:\Program Files\Mozilla Firefox Debug`. After that, launch the newly installed Firefox, for example double click the executable file `C:\Program Files\Mozilla Firefox Debug\firefox.exe`. Then you'll see a new Firefox instance running with a new clean profile. You don't need to stop running of Firefox with your ordinal profile. The another instance of Firefox installed to another location can be started in parallel even if you already run your ordinal Firefox.
 
 ----
 
