@@ -3,6 +3,7 @@
 * [[Code snippets for custom style rules]]
 * [[How to inspect tree of tabs]]
 * [[How to run Firefox with a clean profile]]
+* [[How to minimize conditions to reproduce a problem]]
 
 # For addon developers
 
