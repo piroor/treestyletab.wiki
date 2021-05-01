@@ -13,12 +13,12 @@ Let's describe details.
 
 ## Prepare a testing environment
 
-1. Create a new clean profile. Assume that [you've prepared a testing environment with another installation](https://github.com/piroor/treestyletab/wiki/How-to-run-Firefox-with-a-clean-profile): for example, assume that the ordinal installation is `C:\Program Files\Mozilla Firefox` and the testing installation is `C:\Program Files\Mozilla Firefox Debug`. Now we call them as "default" and "debug".
+1. Create a new clean profile. Assume that [you've prepared a testing environment with another installation](https://github.com/piroor/treestyletab/wiki/How-to-run-Firefox-with-a-clean-profile): for example, assume that the ordinal installation is `C:\Program Files\Mozilla Firefox` and the testing installation is `C:\Program Files\Mozilla Firefox Debug`. Now we refer them as "default" and "debug".
 2. Go to the "debug" profile folder. Starting the "debug" firefox, open `about:support` (Help => More Troubleshooting Information) and click the button "Open Folder" in a row with the label "Profile Folder", and quit the Firefox.
-3. A folder is opened: we call it as the "debug" profile for now.
+3. A folder is opened: we refer it as the "debug" profile for now.
 4. Delete all files in the "debug" profile.
 5. Go to the "default" profile folder. Starting the "default" firefox, open `about:support` (Help => More Troubleshooting Information) and click the button "Open Folder" in a row with the label "Profile Folder", and quit the Firefox.
-6. A folder is opened: we call it as the "default" profile for now.
+6. A folder is opened: we refer it as the "default" profile for now.
 7. Copy all contents of the "default" profile, to the new "debug" profile.
 8. Create a backup of the "debug" profile. For example, copy it to the desktop.
 
