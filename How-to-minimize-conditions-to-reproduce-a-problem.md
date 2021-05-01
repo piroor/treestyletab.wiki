@@ -33,5 +33,18 @@ and you are ready to do a bisection.
 
 ## Bisect contents of the profile
 
+The basic strategy of a bisection is:
+
+1. Separate the investigation target to two parts: A and B. A is a half of the contents of the target, B is the rest.
+2. Delete A or B. Assume that we delete A at first.
+3. Try to reproduce the problem.
+4. Does the problem successfully reproduces?
+   * If "yes" - when the problem reproduces - , the rest contents of the target (B for now) should contain the trigger of the problem. After that, let's separate B to new two parts A2 and B2, and back to the step 2.
+   * If "no" - when the problem doesn't reproduce - , the deleted contents of the target (A) should contain the trigger of the problem. Let's revert the last deletion (restore deleted files from the backup "debug" profile) and delete contents you previously left (B). After that, let's separate A to new two parts A2 and B2, and back to the step 2.
+
+
+
+
+
 TBD
 
