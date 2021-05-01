@@ -22,7 +22,13 @@ Let's describe details.
 7. Copy all contents of the "default" profile, to the new "debug" profile.
 8. Create a backup of the "debug" profile. For example, copy it to the desktop.
 
-Now you are ready to do a bisection.
+Now you have three profiles:
+
+* "default" profile
+* "debug" profile
+* a backup of "debug" profile
+
+and you are ready to do a bisection.
 
 
 ## Bisect contents of the profile
