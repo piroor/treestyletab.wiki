@@ -6,7 +6,7 @@ This page describes how I (the original author of TST) ordinarily investigate wh
 
 In short there are two steps:
 
-1. Prepare a testing environment with cloned your profile you ordinarily use.
+1. Prepare a testing environment which don't affect to your ordinal environment.
 2. Bisect contents of the profile to narrow down conditions.
 
 Let's describe details.
