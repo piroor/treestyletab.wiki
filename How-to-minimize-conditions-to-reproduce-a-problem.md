@@ -33,15 +33,16 @@ and you are ready to do a bisection.
 
 ## Bisect contents of the profile
 
-The basic strategy of a bisection is:
+[Bisection](https://en.wikipedia.org/wiki/Bisection_method) is a well-known method to find out the true cause from a list of suspects. The basic strategy of a bisection is:
 
-1. Separate the investigation target to two parts: A and B. A is a half of the contents of the target, B is the rest.
-2. Delete A or B. Assume that we delete A at first.
+1. Separate the suspects to two groups: A and B. A is a half of the suspects, B is the rest.
+2. Remove A or B. Assume that we remove A.
 3. Try to reproduce the problem.
 4. Does the problem successfully reproduces?
-   * If "yes" - when the problem reproduces - , the rest contents of the target (B for now) should contain the trigger of the problem. After that, let's separate B to new two parts A2 and B2, and back to the step 2.
-   * If "no" - when the problem doesn't reproduce - , the deleted contents of the target (A) should contain the trigger of the problem. Let's revert the last deletion (restore deleted files from the backup "debug" profile) and delete contents you previously left (B). After that, let's separate A to new two parts A2 and B2, and back to the step 2.
-
+   * If "yes" - when the problem still reproduces - , the real cause exists in the rest suspects (B). Let's separate B to new two groups A2 and B2, and back to the step 2.
+   * If "no" - when the problem doesn't reproduce anymore - , the real cause exists in the removed suspects (A). Let's revert the last removal and remove the group you previously left (B). After that, let's separate A to new two groups A2 and B2, and back to the step 2.
+5. Repeat steps from 2 to 4 until there is only one suspect is left.
+6. Confirm that the problem reproduces successfully when the last suspect exists and doesn't reproduces when the last suspect is removed. Congratulations, the last suspect is the real cause of the problem!
 
 
 
