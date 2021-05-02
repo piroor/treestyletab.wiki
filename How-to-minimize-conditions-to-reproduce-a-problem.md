@@ -1,4 +1,4 @@
-Before reporting a new issue to the issue tracker, please narrow down conditions to reproduce the problem you saw. Too less information report like `Tabs are not restored` will not fixed easily, and such a report often steals our time to investigate. There is [a description about methods to start Firefox safely without any data loss](https://github.com/piroor/treestyletab/wiki/How-to-run-Firefox-with-a-clean-profile), but sometimes it can be hard to investigate minimum conditions to reproduce the problem from scratch.
+Before reporting a new issue to the issue tracker, please narrow down conditions to reproduce the problem you saw. Too less information report like `Tabs are not restored` will not help debugging, and such a report often steals our time to investigate. There is [a description about methods to start Firefox safely without any data loss](https://github.com/piroor/treestyletab/wiki/How-to-run-Firefox-with-a-clean-profile), but sometimes it can be hard to investigate minimum conditions to reproduce the problem from scratch.
 
 This page describes how I (the original author of TST) ordinarily investigate when a problem happens.
 
