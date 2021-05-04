@@ -873,7 +873,7 @@ There are three forms of its usage:
    let success = await browser.runtime.sendMessage(TST_ID, {
      type:     'scroll',
      window:   3,  // integer, an ID of a window
-     position: 250 // integer, an absolute scroll position in pixels
+     position: 250 // integer, an absolute scroll position in pixels / string, an CSS length (TST 3.7.5 and later)
    });
    ```
    
@@ -893,7 +893,7 @@ There are three forms of its usage:
    let success = await browser.runtime.sendMessage(TST_ID, {
      type:   'scroll',
      window: 3,  // integer, an ID of a window
-     delta:  -20 // integer, a relative scroll in pixels
+     delta:  -20 // integer, a relative scroll in pixels / string, an CSS length (TST 3.7.5 and later)
    });
    ```
    
@@ -906,6 +906,8 @@ There are three forms of its usage:
      delta:  -20
    });
    ```
+
+On TST 3.7.5 and later `position` and `delta` accept any CSS length like `123px`, `4em`, `0px - var(--tab-size) * 3`, and others.
 
 ### Take a tree structure snapshot of tabs
 
