@@ -906,6 +906,26 @@ There are three forms of its usage:
      delta:  -20
    });
    ```
+ * Scrolling slowly (available on TST 3.7.5 and later)
+   You can specify the scroll duration via the `duration` option, like:
+   
+   ```javascript
+   let success = await browser.runtime.sendMessage(TST_ID, {
+     type:     'scroll',
+     window:   3,
+     delta:    3000,
+     duration: 10 * 1000 // integer, in milliseconds. 1000 msec equals to 1 sec.
+   });
+   ```
+   
+   In-progress scroll with large duration can be canceled with the `stop-scroll` API like as:
+   
+   ```javascript
+   let success = await browser.runtime.sendMessage(TST_ID, {
+     type:   'stop-scroll',
+     window: 3
+   });
+   ```
 
 On TST 3.7.5 and later `position` and `delta` accept any CSS length like `123px`, `4em`, `0px - var(--tab-size) * 3`, and others.
 
@@ -1770,6 +1790,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`scroll`](#scroll-the-tab-bar)
 * [`scroll-lock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
+* [`stop-scroll`](#scroll-the-tab-bar)
 * [`set-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-insert-extra-contents-to-tabs)
 * [`set-tree-structure`](#apply-a-tree-structure-to-tabs)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
