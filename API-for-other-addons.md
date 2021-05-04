@@ -886,7 +886,7 @@ There are three forms of its usage:
      position: 250
    });
    ```
- * Scrolling by relative delta
+ * Scrolling by relative delta.
    In this form, you must specify an ID of a window and delta, like:
    
    ```javascript
@@ -906,7 +906,7 @@ There are three forms of its usage:
      delta:  -20
    });
    ```
- * Scrolling slowly (available on TST 3.7.5 and later)
+ * Scrolling slowly (available on TST 3.7.5 and later).
    You can specify the scroll duration via the `duration` option, like:
    
    ```javascript
