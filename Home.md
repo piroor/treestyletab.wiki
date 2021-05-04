@@ -1,6 +1,7 @@
 # For users
 
 * [[Code snippets for custom style rules]]
+* [[How to control Tree Style Tab via voice recognition software]]
 * [[How to inspect tree of tabs]]
 * [[How to run Firefox with a clean profile]]
 * [[How to minimize conditions to reproduce a problem]] / [[問題の最小の再現条件を突き止める手順]] (Japanese translation)
