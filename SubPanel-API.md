@@ -20,7 +20,10 @@
 
 # Abstract
 
-**Important Note**: This very experimental API was initially created to demonstrate: 1) how WebExtensions extension is restricted to provide this kind feature, and 2) only a [genuine WebExtensions feature](https://bugzilla.mozilla.org/show_bug.cgi?id=1328776) can satisfy such a demand. Please remind that subpanels provided via this API have many restriction, as described at [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel)'s distribution page.
+**Important Notes**:
+
+* This document assumes that you have experienced to develop one ore mroe Firefox extensions. If you've never done it, I recommend you to see [the basic document for extensions authors](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions).
+* This very experimental API was initially created to demonstrate: 1) how WebExtensions extension is restricted to provide this kind feature, and 2) only a [genuine WebExtensions feature](https://bugzilla.mozilla.org/show_bug.cgi?id=1328776) can satisfy such a demand. Please remind that subpanels provided via this API have many restriction, as described at [TST Bookmarks Subpanel](https://github.com/piroor/tst-bookmarks-subpanel)'s distribution page.
 
 You cannot show multiple sidebar panels on Firefox 57 and later. (See also: [1328776 - Provide ability to show multiple sidebar contents parallelly](https://bugzilla.mozilla.org/show_bug.cgi?id=1328776)) This is a largely known "regression" of TST2 from legacy versions. A new TST API "SubPanel API" is a workaround to solve this problem. With this feature, you can embed arbitrary contents into TST's sidebar on Tree Style Tab 3.1.0 and later.
 
