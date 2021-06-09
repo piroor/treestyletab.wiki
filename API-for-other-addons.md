@@ -79,6 +79,8 @@ And there are [more APIs for specific purposes.](https://github.com/piroor/trees
 
 ## Abstract
 
+**Important Note**: this document assumes that you have experienced to develop one ore mroe Firefox extensions. If you've never done it, I recommend you to see [the basic document for extensions authors](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions).
+
 To communicate with TST, your addon can send messages to TST via `browser.runtime.sendMessage()`.
 You need to specify TST's internal ID `treestyletab@piro.sakura.ne.jp` as the first argument of the method.
 
