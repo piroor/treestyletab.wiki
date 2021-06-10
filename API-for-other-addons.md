@@ -55,6 +55,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When the context menu is opened and closed](#when-the-context-menu-is-opened-and-closed)
   * [When a tab is clicked](#when-a-tab-is-clicked)
+  * [When the new tab button is clicked](#when-the-new-tab-button-is-clicked)
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
   * [When the pointer is moved over tabs](#when-the-pointer-is-moved-over-tabs)
   * [When tree structure is modified](#when-tree-structure-is-modified)
@@ -1463,6 +1464,43 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When the new tab button is clicked
+
+This API is available on TST 3.8.2 or later.
+
+Messages with `new-tab-button-mousedown`, `new-tab-button-mouseup` and `new-tab-button-clicked` types will be notified, when the new tab button is clicked.
+Here is a list of properties the message object has:
+
+ * `window`: An integer, the owner window's ID.
+ * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
+ * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
+ * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
+ * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
+ * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
+ * `originalTarget`: A string, indicate the operated extra tab contents inserted via [Extra Tab Contents API](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API).
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (open new tab) will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'new-tab-button-clicked':
+          let overrideActionDone = ...; // you'll do something here
+          return Promise.resolve(overrideActionDone);
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
 ### When the non-tab area is clicked
 
 Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
@@ -1753,6 +1791,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`block-grouping`](#suppress-auto-grouping-of-newly-opened-tabs)
 * [`clear-all-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#clear-all-extra-contents-from-all-tabs)
 * [`clear-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-clear-extra-contents-from-tabs)
+* [`clear-extra-new-tab-button-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-clear-extra-contents-from-tabs)
 * [`collapse-tree`](#collapse-expanded-tree)
 * [`contextMenu-create`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs)
 * [`contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
@@ -1794,6 +1833,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`stop-scroll`](#scroll-the-tab-bar)
 * [`set-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-insert-extra-contents-to-tabs)
+* [`set-extra-new-tab-button-contents`](https://github.com/piroor/treestyletab/wiki/Tab-Extra-Contents-API#how-to-insert-extra-contents-to-tabs)
 * [`set-tree-structure`](#apply-a-tree-structure-to-tabs)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
@@ -1808,6 +1848,9 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item)
 * [`fake-contextMenu-shown`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) (for backward compatibility)
 * [`fake-contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item) (for backward compatibility)
+* [`new-tab-button-clicked`](#when-the-new-tab-button-is-clicked)
+* [`new-tab-button-mousedown`](#when-the-new-tab-button-is-clicked)
+* [`new-tab-button-mouseup`](#when-the-new-tab-button-is-clicked)
 * [`permissions-changed`](#auto-re-registering-on-the-startup-of-tst)
 * [`ready`](#auto-re-registering-on-the-startup-of-tst)
 * [`scrolled`](#messages-notified-by-mouse-wheel-rotation)
