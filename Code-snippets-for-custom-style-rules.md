@@ -111,7 +111,7 @@ The "Disable animation effect" option just controls animation of opening/closing
 
 ### Disable browser theme colors and images [#2662](https://github.com/piroor/treestyletab/issues/2662)
 
-On TST 3.5.14 and later TST always applies browser's active theme if you choose one of styles Mixed, Plain and Vertigo. If you don't like colors from browser's theme, you can deactivate it.
+On TST 3.5.14 and later TST always applies browser's active theme if you choose one of styles Photon and Proton. If you don't like colors from browser's theme, you can deactivate it.
 
 ```css
 :root {
