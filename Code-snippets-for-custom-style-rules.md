@@ -116,6 +116,10 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 ```css
 :root {
   --browser-background: unset;
+  --browser-bg-images: unset;
+  --browser-bg-bg-position: unset;
+  --browser-bg-bg-size: unset;
+  --browser-bg-bg-repeat: unset;
   --browser-bg-base: unset;
   --browser-bg-less-lighter: unset;
   --browser-bg-lighter: unset;
@@ -138,6 +142,43 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
   --theme-colors-frame: unset;
   --theme-colors-tab_background_text: unset;
   --theme-images-theme_frame: unset;
+
+  --theme-colors-bookmark_text: unset;
+  --theme-colors-button_background_active: unset;
+  --theme-colors-button_background_hover: unset;
+  --theme-colors-frame: unset;
+  --theme-colors-icons: unset;
+  --theme-colors-icons_attention: unset;
+  --theme-colors-ntp_background: unset;
+  --theme-colors-ntp_text: unset;
+  --theme-colors-popup: unset;
+  --theme-colors-popup_border: unset;
+  --theme-colors-popup_highlight: unset;
+  --theme-colors-popup_highlight_text: unset;
+  --theme-colors-popup_text: unset;
+  --theme-colors-sidebar: unset;
+  --theme-colors-sidebar_border: unset;
+  --theme-colors-sidebar_highlight: unset;
+  --theme-colors-sidebar_highlight_text: unset;
+  --theme-colors-sidebar_text: unset;
+  --theme-colors-tab_background_separator: unset;
+  --theme-colors-tab_background_text: unset;
+  --theme-colors-tab_line: unset;
+  --theme-colors-tab_loading: unset;
+  --theme-colors-tab_text: unset;
+  --theme-colors-toolbar: unset;
+  --theme-colors-toolbar_bottom_separator: unset;
+  --theme-colors-toolbar_field: unset;
+  --theme-colors-toolbar_field_border: unset;
+  --theme-colors-toolbar_field_border_focus: unset;
+  --theme-colors-toolbar_field_focus: unset;
+  --theme-colors-toolbar_field_highlight: unset;
+  --theme-colors-toolbar_field_text: unset;
+  --theme-colors-toolbar_field_text_focus: unset;
+  --theme-colors-toolbar_text: unset;
+  --theme-colors-toolbar_top_separator: unset;
+  --theme-colors-toolbar_vertical_separator: unset;
+  --theme-colors-focus_outline: unset;
 }
 ```
 
