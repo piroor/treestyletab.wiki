@@ -32,18 +32,21 @@ The "Metal" theme was removed at TST 3.5.16. You can use it as a user style. Ple
 tab-item,
 tab-item *,
 tab-item:hover,
-.after-tabs button {
+.after-tabs button,
+.after-tabs [role="button"] {
   color: val(--tab-text);
 }
 
 :root.left tab-item:not(.faviconized),
-:root.left .after-tabs button {
+:root.left .after-tabs button,
+:root.left .after-tabs [role="button"] {
   border-image: var(--image-tab-l) 10 5 10 10 fill / 10px 5px 10px 10px;
   padding: 2px 5px 2px 10px;
 }
 
 :root.left tab-item:not(.faviconized).active,
-:root.left .after-tabs button:hover {
+:root.left .after-tabs button:hover,
+:root.left .after-tabs [role="button"]:hover {
   border-image: var(--image-tab-active-l) 10 5 10 10 fill / 10px 5px 10px 10px;
 }
 
@@ -52,13 +55,15 @@ tab-item:hover,
 }
 
 :root.right tab-item:not(.faviconized),
-:root.right .after-tabs button {
+:root.right .after-tabs button,
+:root.right .after-tabs [role="button"] {
   border-image: var(--image-tab-r) 10 10 10 5 fill / 10px 10px 10px 5px;
   padding: 2px 10px 2px 5px;
 }
 
 :root.right tab-item:not(.faviconized).active,
-:root.right .after-tabs button:hover {
+:root.right .after-tabs button:hover,
+:root.right .after-tabs [role="button"]:hover {
   border-image: var(--image-tab-active-r) 10 10 10 5 fill / 10px 10px 10px 5px;
 }
 
