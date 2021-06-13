@@ -84,7 +84,8 @@ This style declarations include only color definitions, so you need to choose th
 }
 
 tab-item,
-.after-tabs button {
+.after-tabs button,
+.after-tabs [role="button"] {
   background: transparent;
   color: var(--tab-text);
   text-shadow: var(--browser-textshadow-for-header-image, none);
@@ -101,7 +102,8 @@ tab-item * {
 }
 
 tab-item:not(.active):not(.bundled-active):hover,
-.after-tabs button:hover {
+.after-tabs button:hover,
+.after-tabs [role="button"]:hover {
   --tab-surface: var(--tab-surface-hover);
 }
 
@@ -202,12 +204,14 @@ tab-item .burster {
 }
 
 tab-item,
-.after-tabs button {
+.after-tabs button,
+.after-tabs [role="button"] {
   background-color: var(--tab-surface);
 }
 
 tab-item:hover,
-.after-tabs button:hover {
+.after-tabs button:hover,
+.after-tabs [role="button"]:hover {
   --tab-surface: var(--tab-surface-hover);
 }
 
