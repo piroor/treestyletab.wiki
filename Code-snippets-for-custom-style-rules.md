@@ -7,6 +7,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
     * [Restore old built-in themes](#restore-old-built-in-themes)
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
+    * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
   * [Tab](#tab)
     * [Change tab margin](#change-tab-margin)
     * [Change tab border](#change-tab-border)
@@ -220,6 +221,26 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
                              -moz-DialogText /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/toolkit/themes/windows/global/tabbox.css#27 */));
   --tabbar-bg: var(--theme-colors-frame,
                    hsl(235,33%,19%) /* from https://searchfox.org/mozilla-central/rev/8d722de75886d6bffc116772a1db8854e34ee6a7/browser/themes/windows/browser-aero.css#59 */);
+}
+```
+
+### Change background and foreground color of the sidebar on the combination Proton and Linux [#2942](https://github.com/piroor/treestyletab/issues/2942)
+
+If you see "too dark bacground color of the sidebar" on Linux, it is intentional.  Sadly Firefox doesn't provide ability to know the exact background color of the native tab bar on GNOME3 to extensions, thus TST need to decide just one from possible colors, and TST 3.8.x uses inverted menu color, because it looks natural on Ubuntu 20.04LTS. You can override the color with user styles like:
+
+```css
+:root[color-scheme="system-color"][data-user-agent*="Linux"]
+  tab-item:not(.active):not(.bundled-active):not(.highlighted),
+:root[color-scheme="system-color"][data-user-agent*="Linux"]
+  .after-tabs button,
+:root[color-scheme="system-color"][data-user-agent*="Linux"]
+  .after-tabs [role="button"],
+:root[color-scheme="system-color"][data-user-agent*="Linux"]
+  #subpanel-selector-anchor,
+:root[color-scheme="system-color"][data-user-agent*="Linux"]
+  #background {
+  --toolbar-non-lwt-bgcolor: ThreeDShadow /* or something background color `/;
+  --toolbar-non-lwt-textcolor: ButtonText /* or something foreground color */;
 }
 ```
 
