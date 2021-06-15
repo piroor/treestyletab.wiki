@@ -226,7 +226,7 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 
 ### Change background and foreground color of the sidebar on the combination Proton and Linux [#2942](https://github.com/piroor/treestyletab/issues/2942)
 
-If you see "too dark bacground color of the sidebar" on Linux, it is intentional.  Sadly Firefox doesn't provide ability to know the exact background color of the native tab bar on GNOME3 to extensions, thus TST need to decide just one from possible colors, and TST 3.8.x uses inverted menu color, because it looks natural on Ubuntu 20.04LTS. You can override the color with user styles like:
+If you see "too dark background color of the sidebar" on Linux, it is intentional.  Sadly Firefox doesn't provide ability to know the exact background color of the native tab bar on GNOME3 to extensions, thus TST need to decide just one from possible colors, and TST 3.8.x uses inverted menu color, because it looks natural on Ubuntu 20.04LTS. You can override the color with user styles like:
 
 ```css
 :root[color-scheme="system-color"][data-user-agent*="Linux"]
