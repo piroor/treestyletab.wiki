@@ -239,7 +239,7 @@ If you see "too dark bacground color of the sidebar" on Linux, it is intentional
   #subpanel-selector-anchor,
 :root[color-scheme="system-color"][data-user-agent*="Linux"]
   #background {
-  --toolbar-non-lwt-bgcolor: ThreeDShadow /* or something background color `/;
+  --toolbar-non-lwt-bgcolor: ThreeDShadow /* or something background color */;
   --toolbar-non-lwt-textcolor: ButtonText /* or something foreground color */;
 }
 ```
