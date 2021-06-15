@@ -95,6 +95,7 @@ TST's options page has a text field "Extra style rules for sidebar contents" to 
 * There is a limitation about the maximum size of sync-able user style rules if you use Firefox Sync, it looks 16KB. See also [#2623](https://github.com/piroor/treestyletab/issues/2623) for more details.
 * *On TST 3.5.5 and later user styles are applied to both the sidebar and group tab contents.* If you want your styles to be applied only for the sidebar or group tabs, you can use special classes of the root HTML element: `sidebar` or `group-tab`. For example: `:root.sidebar tab-item { ... }`, `:root.group-tab li { ... }`, and also.
 * [DOM tree inspection](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-sidebar) will help you to write new style rules not covered in this code snippets.
+* Changes of TST itself may break snippets in this page. If you cannot get expected result, you may need to update user styles, for new TST.
 
 ## General
 
