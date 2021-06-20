@@ -24,7 +24,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Container icon instead of colored line for tab #2857](#container-icon-instead-of-colored-line-for-tab-2857)
     * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
     * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
-    * [Fold too long tab labels (instead off crop) #2929](#fold-too-long-tab-labels-instead-off-crop-2929)
+    * [Fold too long tab labels (instead of crop) #2929](#fold-too-long-tab-labels-instead-of-crop-2929)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
@@ -513,7 +513,7 @@ tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
 }
 ```
 
-### Fold too long tab labels (instead off crop) [#2929](https://github.com/piroor/treestyletab/issues/2929)
+### Fold too long tab labels (instead of crop) [#2929](https://github.com/piroor/treestyletab/issues/2929)
 
 ```css
 tab-item tab-label {
