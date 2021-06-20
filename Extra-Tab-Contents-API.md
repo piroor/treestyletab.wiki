@@ -24,7 +24,7 @@
 
 # Abstract
 
-**Important Note**: this document assumes that you have experienced to develop one ore mroe Firefox extensions. If you've never done it, I recommend you to see [the basic document for extensions authors](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions).
+**Important Note**: this document assumes that you have experienced to develop one or more Firefox extensions. If you've never done it, I recommend you to see [the basic document for extensions authors](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions).
 
 This feature is available on TST 3.3.7 and later.
 
