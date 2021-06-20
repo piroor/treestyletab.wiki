@@ -245,6 +245,62 @@ If you see "too dark background color of the sidebar" on Linux, it is intentiona
 }
 ```
 
+### Indent border like Visual Studio Code [#2948](https://github.com/piroor/treestyletab/issues/2948)
+
+Please note that this example is strongly depends on the Proton theme.
+
+```css
+/* Demonstration of indent line for Proton, left side style */
+:root tab-item:not(.pinned)::before {
+  bottom: 0;
+  content: "";
+  opacity: 0.45; /* make border color thinner */
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: var(--tab-indent);
+  z-index: 999999;
+}
+:root.left tab-item:not(.pinned)::before {
+  background: repeating-linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0) 0px,
+                currentcolor 0px,
+                currentcolor 1px,
+                rgba(0, 0, 0, 0) 1px,
+                rgba(0, 0, 0, 0) var(--indent-size)
+              );
+  left: calc(var(--indent-size) - 1px);
+}
+:root.right tab-item:not(.pinned)::before {
+  background: repeating-linear-gradient(
+                to left,
+                rgba(0, 0, 0, 0) 0px,
+                currentcolor 0px,
+                currentcolor 1px,
+                rgba(0, 0, 0, 0) 1px,
+                rgba(0, 0, 0, 0) var(--indent-size)
+              );
+  right: calc(var(--indent-size) - 1px);
+}
+
+/* indent via padding instead of margin */
+:root.left tab-item:not([data-level="0"]):not(.pinned) {
+  margin-left: 0 !important;
+  padding-left: var(--tab-indent);
+}
+:root.right tab-item:not([data-level="0"]):not(.pinned) {
+  margin-right: 0 !important;
+  padding-right: var(--tab-indent);
+}
+:root.left tab-item:not([data-level="0"]):not(.pinned) .background {
+  left: var(--tab-indent);
+}
+:root.right tab-item:not([data-level="0"]):not(.pinned) .background {
+  right: var(--tab-indent);
+}
+```
+
 ## Tab
 
 ### Change tab margin
