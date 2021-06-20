@@ -8,6 +8,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Restore old built-in themes](#restore-old-built-in-themes)
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
     * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
+    * [Indent border like Visual Studio Code #2948](#indent-border-like-visual-studio-code-2948)
   * [Tab](#tab)
     * [Change tab margin](#change-tab-margin)
     * [Change tab border](#change-tab-border)
