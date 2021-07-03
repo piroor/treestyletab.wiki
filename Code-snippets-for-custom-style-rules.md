@@ -659,8 +659,7 @@ Both of the options in this section use the following block of CSS to position s
   content: var(--tab-count-text);
   pointer-events: none;
     
-  position: absolute;
-  left: 0.5em;
+  width: 100%;
 
   /* TST 2.4.0 - Fix for Issue #1664 */
   background: transparent !important;
