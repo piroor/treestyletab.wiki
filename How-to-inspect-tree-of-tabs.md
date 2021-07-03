@@ -13,8 +13,9 @@
 # How to start debugger for Tree Style Tab?
 
  1. Type `about:debugging` into the location bar and hit the Enter key.
- 2. Find "Tree Style Tab" from the list and click the `Inspect` button.
- 3. Then a debugger window is opened and a confirmation dialog for remote debugging appears. Allow to connect.
+ 2. Choose "This Firefox" from the left pane.
+ 3. Find "Tree Style Tab" from the list and click the `Inspect` button.
+ 4. Then a debugger window is opened and a confirmation dialog for remote debugging appears. Allow to connect.
 
 
 # How to inspect the background page (master process)?
