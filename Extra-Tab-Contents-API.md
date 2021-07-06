@@ -36,6 +36,7 @@ There are some example usecases made by me:
 
 * [TST Active Tab in Collapsed Tree](https://github.com/piroor/tst-active-tab-in-collapsed-tree/blob/276adb7f0fd6faa98bc97bdfb23d8373c13f2125/background/background.js)
 * [TST Tab Drag Handle](https://github.com/piroor/tst-tab-drag-handle/blob/99eedf2c8ef08d0b6c0765612ace0000ab50d0dd/background/background.js)
+* [TST Indent Line](https://github.com/piroor/tst-indent-line/)
 
 
 # How to insert extra contents to tabs
