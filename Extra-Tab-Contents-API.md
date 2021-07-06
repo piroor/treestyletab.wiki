@@ -61,7 +61,7 @@ Parameters are:
 * `contents` (optional): String, HTML source of extra contents. Dangerous contents are automatically sanitized. If you specify null contents, previous contents will be cleared.
   * Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
 * `style` (optional): String, CSS style definitions for inserted contents.
-* `place` (optional): String, `"front"` (default value), `"behind"`, or `"indent"` (available at TST 3.9.0 and later).
+* `place` (optional): String, `"front"` (default value), `"behind"`, or `"indent"` (available at TST 3.8.5 and later).
 
 If you set different contents to a same tab, existing contents are updated to new one. For more better performance and experience, there are some hints:
 
