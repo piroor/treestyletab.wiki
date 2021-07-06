@@ -384,7 +384,7 @@ This makes the active tab very noticeable increasing its height and modifying th
 tab-item.active {
   height: 39px !important;
 }
-tab-item.active > .background {
+tab-item.active .background {
   background-color: steelblue;
 }
 tab-item.active .label-content {
@@ -399,7 +399,7 @@ tab-item.active tab-counter {
 ```
 When the container colored background is being used, the active tab highlight can overwrite it if using `:not(.active)` in [it's identity marker selector](#container-colored-background-for-tab-1879).
 ```css
-tab-item:not(.active) > .contextual-identity-marker
+tab-item:not(.active) .contextual-identity-marker
 ```
 
 ### Color tabs from specific domain
