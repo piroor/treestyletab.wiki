@@ -83,7 +83,7 @@ This style declarations include only color definitions, so you need to choose th
   }
 }
 
-tab-item,
+tab-item-substance,
 .after-tabs button,
 .after-tabs [role="button"] {
   background: transparent;
@@ -91,9 +91,9 @@ tab-item,
   text-shadow: var(--browser-textshadow-for-header-image, none);
 }
 
-tab-item.active,
-tab-item.bundled-active,
-tab-item:hover {
+tab-item.active tab-item-substance,
+tab-item.bundled-active tab-item-substance,
+tab-item tab-item-substance:hover {
   background: var(--tab-surface);
 }
 
@@ -101,7 +101,7 @@ tab-item * {
   color: var(--tab-text);
 }
 
-tab-item:not(.active):not(.bundled-active):hover,
+tab-item:not(.active):not(.bundled-active) tab-item-substance:hover,
 .after-tabs button:hover,
 .after-tabs [role="button"]:hover {
   --tab-surface: var(--tab-surface-hover);
@@ -116,11 +116,11 @@ tab-item.bundled-active {
 tab-item.active {
   --tab-surface: var(--tab-surface-active);
 }
-tab-item.active:hover,
+tab-item.active tab-item-substance:hover,
 tab-item.bundled-active {
   --tab-surface: var(--tab-surface-active-hover);
 }
-tab-item.bundled-active:hover {
+tab-item.bundled-active tab-item-substance:hover {
   --tab-surface: var(--tab-surface-hover);
 }
 
@@ -175,7 +175,7 @@ tab-item .burster {
 
   --multiselected-color-opacity: 0.15;
 }
-:root tab-item:not(.active):hover {
+:root tab-item:not(.active) tab-item-substance:hover {
   --tab-surface-active-gradient-start: rgba(249, 249, 250, 0.25);
   --tab-surface-active-gradient-end:   rgba(249, 249, 250, 0);
 }
@@ -185,7 +185,7 @@ tab-item .burster {
     --tab-surface-active-gradient-start: var(--face-gradient-start-active);
     --tab-surface-active-gradient-end:   var(--face-gradient-end);
   }
-  :root[color-scheme="system-color"] tab-item:not(.active):hover {
+  :root[color-scheme="system-color"] tab-item:not(.active) tab-item-substance:hover {
     --tab-surface-active-gradient-start: var(--face-gradient-start-inactive);
     --tab-surface-active-gradient-end:   var(--face-gradient-end);
   }
@@ -203,13 +203,13 @@ tab-item .burster {
   background-position: right;
 }
 
-tab-item,
+tab-item-substance,
 .after-tabs button,
 .after-tabs [role="button"] {
   background-color: var(--tab-surface);
 }
 
-tab-item:hover,
+tab-item tab-item-substance:hover,
 .after-tabs button:hover,
 .after-tabs [role="button"]:hover {
   --tab-surface: var(--tab-surface-hover);
@@ -219,20 +219,20 @@ tab-item.active {
   --tab-surface: var(--tab-surface-active);
 }
 
-tab-item.active:hover,
+tab-item.active tab-item-substance:hover,
 tab-item.bundled-active {
   --tab-surface: var(--tab-surface-active-hover);
 }
 
 
-:root.left tab-item:not(.faviconized).active {
+:root.left tab-item:not(.faviconized).active tab-item-substance {
   background-image: linear-gradient(
                       to right,
                       var(--tab-surface-active-gradient-start) 0,
                       var(--tab-surface-active-gradient-end) 30%
                     );
 }
-:root.left tab-item:not(.faviconized):hover {
+:root.left tab-item:not(.faviconized) tab-item-substance:hover {
   background-image: linear-gradient(
                       to right,
                       var(--tab-surface-active-gradient-start) 0,
@@ -240,14 +240,14 @@ tab-item.bundled-active {
                     );
 }
 
-:root.right tab-item:not(.faviconized).active {
+:root.right tab-item:not(.faviconized).active tab-item-substance {
   background-image: linear-gradient(
                       to left,
                       var(--tab-surface-active-gradient-start) 0,
                       var(--tab-surface-active-gradient-end) 30%
                     );
 }
-:root.right tab-item:not(.faviconized):hover {
+:root.right tab-item:not(.faviconized) tab-item-substance:hover {
   background-image: linear-gradient(
                       to left,
                       var(--tab-surface-active-gradient-start) 0,
@@ -255,14 +255,14 @@ tab-item.bundled-active {
                     );
 }
 
-tab-item.faviconized.active {
+tab-item.faviconized.active tab-item-substance {
   background-image: linear-gradient(
                       to bottom,
                       var(--tab-surface-active-gradient-start) 0,
                       var(--tab-surface-active-gradient-end) 40%
                     );
 }
-tab-item.faviconized:hover {
+tab-item.faviconized tab-item-substance:hover {
   background-image: linear-gradient(
                       to bottom,
                       var(--tab-surface-active-gradient-start) 0,
@@ -271,13 +271,13 @@ tab-item.faviconized:hover {
 }
 
 
-tab-item:not(.active):not(.bundled-active):not(.highlighted):hover .highlighter::before {
+tab-item:not(.active):not(.bundled-active):not(.highlighted) tab-item-substance:hover .highlighter::before {
   background-color: var(--browser-bg-active-for-header-image, var(--browser-bg-less-darker, transparent));
   --tab-highlighter-start: rgba(0, 20, 20, 0.015);
   --tab-highlighter-end: rgba(0, 20, 20, 0.2);
 }
 
-:root.left tab-item:not(.faviconized):not(.active):not(.bundled-active):not(.highlighted):hover .highlighter::before {
+:root.left tab-item:not(.faviconized):not(.active):not(.bundled-active):not(.highlighted) tab-item-substance:hover .highlighter::before {
   background-image: linear-gradient(
                       to right,
                       var(--tab-highlighter-start) 0,
@@ -285,7 +285,7 @@ tab-item:not(.active):not(.bundled-active):not(.highlighted):hover .highlighter:
                     );
 }
 
-:root.right tab-item:not(.faviconized):not(.active):not(.bundled-active):not(.highlighted):hover .highlighter::before {
+:root.right tab-item:not(.faviconized):not(.active):not(.bundled-active):not(.highlighted) tab-item-substance:hover .highlighter::before {
   background-image: linear-gradient(
                       to left,
                       var(--tab-highlighter-start) 0,
@@ -293,7 +293,7 @@ tab-item:not(.active):not(.bundled-active):not(.highlighted):hover .highlighter:
                     );
 }
 
-tab-item.faviconized:not(.active):not(.bundled-active):not(.highlighted):hover .highlighter::before {
+tab-item.faviconized:not(.active):not(.bundled-active):not(.highlighted) tab-item-substance:hover .highlighter::before {
   background-image: linear-gradient(
                       to bottom,
                       var(--tab-highlighter-start) 0,
@@ -306,12 +306,12 @@ tab-item.faviconized:not(.active):not(.bundled-active):not(.highlighted):hover .
     --tab-surface-active-gradient-start: rgba(12, 39, 56, 0.4);
     --tab-surface-active-gradient-end:   rgba(12, 39, 56, 0);
   }
-  tab-item:not(.active):hover {
+  tab-item:not(.active) tab-item-substance:hover {
     --tab-surface-active-gradient-start: rgba(12, 39, 56, 0.25);
     --tab-surface-active-gradient-end:   rgba(12, 39, 56, 0);
   }
 
-  tab-item:not(.active):not(.bundled-active):not(.highlighted):hover .highlighter::before {
+  tab-item:not(.active):not(.bundled-active):not(.highlighted) tab-item-substance:hover .highlighter::before {
     --tab-highlighter-start: var(--grey-10-a015);
     --tab-highlighter-end: var(--grey-10-a20);
   }
