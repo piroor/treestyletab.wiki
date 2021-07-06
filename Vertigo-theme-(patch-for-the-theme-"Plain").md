@@ -84,7 +84,7 @@ This style declarations include only color definitions, so you need to choose th
   }
 }
 
-tab-item,
+tab-item-substance,
 .after-tabs button,
 .after-tabs [role="button"] {
   background: transparent;
@@ -92,9 +92,9 @@ tab-item,
   text-shadow: var(--browser-textshadow-for-header-image, none);
 }
 
-tab-item.active,
-tab-item.bundled-active,
-tab-item:hover {
+tab-item.active tab-item-substance,
+tab-item.bundled-active tab-item-substance,
+tab-item tab-item-substance:hover {
   background: var(--tab-surface);
 }
 
@@ -102,7 +102,7 @@ tab-item * {
   color: var(--tab-text);
 }
 
-tab-item:not(.active):not(.bundled-active):hover,
+tab-item:not(.active):not(.bundled-active) tab-item-substance:hover,
 .after-tabs button:hover,
 .after-tabs [role="button"]:hover {
   --tab-surface: var(--tab-surface-hover);
@@ -117,11 +117,11 @@ tab-item.bundled-active {
 tab-item.active {
   --tab-surface: var(--tab-surface-active);
 }
-tab-item.active:hover,
+tab-item.active tab-item-substance:hover,
 tab-item.bundled-active {
   --tab-surface: var(--tab-surface-active-hover);
 }
-tab-item.bundled-active:hover {
+tab-item.bundled-active tab-item-substance:hover {
   --tab-surface: var(--tab-surface-hover);
 }
 
@@ -165,8 +165,8 @@ tab-item .burster {
 
 /* cancel border */
 
-tab-item,
-tab-item.pinned,
+tab-item tab-item-substance,
+tab-item.pinned tab-item-substance,
 .after-tabs button,
 .after-tabs [role="button"] {
   border: none;
@@ -176,17 +176,17 @@ tab-item.pinned,
   border-top: none;
 }
 
-:root.left tab-item:not(.pinned),
-:root.left tab-item:not(.pinned)[data-parent-id] {
+:root.left tab-item:not(.pinned) tab-item-substance,
+:root.left tab-item:not(.pinned)[data-parent-id] tab-item-substance {
   border-left: none;
 }
 
-:root.right tab-item:not(.pinned),
-:root.right tab-item:not(.pinned)[data-parent-id] {
+:root.right tab-item:not(.pinned) tab-item-substance,
+:root.right tab-item:not(.pinned)[data-parent-id] tab-item-substance {
   border-right: none;
 }
 
-.mutiple-highlighted tab-item:not(.highlighted) {
+.mutiple-highlighted tab-item:not(.highlighted) tab-item-substance {
   opacity: 0.5;
 }
 
