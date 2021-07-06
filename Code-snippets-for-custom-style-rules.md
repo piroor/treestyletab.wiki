@@ -8,7 +8,6 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Restore old built-in themes](#restore-old-built-in-themes)
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
     * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
-    * [Indent border like Visual Studio Code #2948](#indent-border-like-visual-studio-code-2948)
   * [Tab](#tab)
     * [Change tab margin](#change-tab-margin)
     * [Change tab border](#change-tab-border)
@@ -247,61 +246,6 @@ If you see "too dark background color of the sidebar" on Linux, it is intentiona
 }
 ```
 
-### Indent border like Visual Studio Code [#2948](https://github.com/piroor/treestyletab/issues/2948)
-
-Please note that this example is strongly depends on the Proton theme.
-
-```css
-/* Demonstration of indent line for Proton, left side style */
-:root tab-item:not(.pinned)::before {
-  bottom: 0;
-  content: "";
-  opacity: 0.45; /* make border color thinner */
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  width: var(--tab-indent);
-  z-index: 999999;
-}
-:root.left tab-item:not(.pinned)::before {
-  background: repeating-linear-gradient(
-                to right,
-                rgba(0, 0, 0, 0) 0px,
-                currentcolor 0px,
-                currentcolor 1px,
-                rgba(0, 0, 0, 0) 1px,
-                rgba(0, 0, 0, 0) var(--indent-size)
-              );
-  left: calc(var(--indent-size) - 1px);
-}
-:root.right tab-item:not(.pinned)::before {
-  background: repeating-linear-gradient(
-                to left,
-                rgba(0, 0, 0, 0) 0px,
-                currentcolor 0px,
-                currentcolor 1px,
-                rgba(0, 0, 0, 0) 1px,
-                rgba(0, 0, 0, 0) var(--indent-size)
-              );
-  right: calc(var(--indent-size) - 1px);
-}
-
-/* indent via padding instead of margin */
-:root.left tab-item:not([data-level="0"]):not(.pinned) {
-  margin-left: 0 !important;
-  padding-left: var(--tab-indent);
-}
-:root.right tab-item:not([data-level="0"]):not(.pinned) {
-  margin-right: 0 !important;
-  padding-right: var(--tab-indent);
-}
-:root.left tab-item:not([data-level="0"]):not(.pinned) .background {
-  left: var(--tab-indent);
-}
-:root.right tab-item:not([data-level="0"]):not(.pinned) .background {
-  right: var(--tab-indent);
-}
-```
 
 ## Tab
 
@@ -324,7 +268,7 @@ Make the dividing line less (or more) prominent.
 ```css
 /* Less visible tab dividers. 
    A black border with a very low alpha slightly darkens any color. */
-tab-item {
+tab-item-substance {
   border: solid 1px #00000012; 
 }
 ```
@@ -334,7 +278,7 @@ tab-item {
 ```css
 /* As little space before the tab name as possible.
    The fold/unfold icon is not affected. */
-tab-item:not(.pinned) {
+tab-item:not(.pinned) tab-item-substance {
   padding-left: 0px !important; /* !important is required when there are enough tabs to cause a scrollbar */
 }
 ```
@@ -343,7 +287,7 @@ tab-item:not(.pinned) {
 
 ```css
 /* Change styling of pending (unloaded) tabs */
-tab-item.discarded {
+tab-item.discarded tab-item-substance {
   opacity: 0.75;
 }
 
@@ -407,7 +351,7 @@ tab-item:not(.active) .contextual-identity-marker
 This snippet changes the color for all tabs from a given domain (https://github.com in the example)
 
 ```css
-tab-item[data-current-uri^="https://github.com"] {
+tab-item[data-current-uri^="https://github.com"] tab-item-substance {
   background-color: hsl(300, 30%, 75%);
 }
 ```
@@ -417,7 +361,7 @@ tab-item[data-current-uri^="https://github.com"] {
 This makes the hovered tab noticeable by modifying the color and font
 
 ```css
-tab-item:hover {
+tab-item tab-item-substance:hover {
   background: #193B99 !important;
   opacity: 1;
 }
@@ -646,7 +590,7 @@ tab-item .extra-items-container.behind::after {
   opacity: 0;
   transition: 0.2s;
 }
-tab-item:hover .extra-items-container.behind::after {
+tab-item tab-item-substance:hover .extra-items-container.behind::after {
   opacity: 1;
 }
 ```
@@ -928,7 +872,7 @@ tab-closebox::after {
 
 ```css
 /* "#tabbar" is required for TST 3.4.0 and later! */
-#tabbar tab-item:not(:hover) tab-closebox {
+#tabbar tab-item tab-item-substance:not(:hover) tab-closebox {
   display: none;
 }
 ```
@@ -978,7 +922,7 @@ tab-item.active tab-closebox:hover::before {
 ### Show closebox for pinned tabs [#2625](https://github.com/piroor/treestyletab/issues/2625)
 
 ```css
-tab-item.pinned:hover tab-closebox {
+tab-item.pinned tab-item-substance:hover tab-closebox {
   display: inline-block;
   margin: 0;
   padding: 0;
