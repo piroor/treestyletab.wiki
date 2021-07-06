@@ -29,53 +29,53 @@ The "Metal" theme was removed at TST 3.5.16. You can use it as a user style. Ple
   --bg-color: #797979;
 }
 
-tab-item,
-tab-item *,
-tab-item:hover,
+tab-item-substance,
+tab-item-substance *,
+tab-item-substance:hover,
 .after-tabs button,
 .after-tabs [role="button"] {
   color: val(--tab-text);
 }
 
-:root.left tab-item:not(.faviconized),
+:root.left tab-item:not(.faviconized) tab-item-substance,
 :root.left .after-tabs button,
 :root.left .after-tabs [role="button"] {
   border-image: var(--image-tab-l) 10 5 10 10 fill / 10px 5px 10px 10px;
   padding: 2px 5px 2px 10px;
 }
 
-:root.left tab-item:not(.faviconized).active,
+:root.left tab-item:not(.faviconized).active tab-item-substance,
 :root.left .after-tabs button:hover,
 :root.left .after-tabs [role="button"]:hover {
   border-image: var(--image-tab-active-l) 10 5 10 10 fill / 10px 5px 10px 10px;
 }
 
-:root.left tab-item:not(.faviconized).bundled-active {
+:root.left tab-item:not(.faviconized).bundled-active tab-item-substance {
   border-image: var(--image-tab-half-active-l) 10 5 10 10 fill / 10px 5px 10px 10px;
 }
 
-:root.right tab-item:not(.faviconized),
+:root.right tab-item:not(.faviconized) tab-item-substance,
 :root.right .after-tabs button,
 :root.right .after-tabs [role="button"] {
   border-image: var(--image-tab-r) 10 10 10 5 fill / 10px 10px 10px 5px;
   padding: 2px 10px 2px 5px;
 }
 
-:root.right tab-item:not(.faviconized).active,
+:root.right tab-item:not(.faviconized).active tab-item-substance,
 :root.right .after-tabs button:hover,
 :root.right .after-tabs [role="button"]:hover {
   border-image: var(--image-tab-active-r) 10 10 10 5 fill / 10px 10px 10px 5px;
 }
 
-:root.right tab-item:not(.faviconized).bundled-active {
+:root.right tab-item:not(.faviconized).bundled-active tab-item-substance {
   border-image: var(--image-tab-half-active-r) 10 10 10 5 fill / 10px 10px 10px 5px;
 }
 
 /* macOS workaround */
-:root.platform-mac #tabbar:dir(rtl).overflow tab-item:not(.pinned) {
+:root.platform-mac #tabbar:dir(rtl).overflow tab-item:not(.pinned) tab-item-substance {
   padding-left: var(--scrollbar-placeholder-size); /* it will be enough larger than the default padding */
 }
-:root.platform-mac #tabbar:dir(ltr).overflow tab-item:not(.pinned) {
+:root.platform-mac #tabbar:dir(ltr).overflow tab-item:not(.pinned) tab-item-substance {
   padding-right: var(--scrollbar-placeholder-size); /* it will be enough larger than the default padding */
 }
 
@@ -105,7 +105,7 @@ tab-closebox {
 
 /* pinned tabs */
 
-tab-item.faviconized {
+tab-item.faviconized tab-item-substance {
   border: 1px solid #666666;
   border-radius: 4px;
   margin: 1px 0 0 1px;
@@ -117,11 +117,11 @@ tab-item.attention tab-favicon::before {
   left: calc(var(--attention-marker-x-offset) + 3px);
 }
 
-tab-item.faviconized.active {
+tab-item.faviconized.active tab-item-substance {
   background: var(--tab-surface-active);
 }
 
-tab-item.faviconized.bundled-active {
+tab-item.faviconized.bundled-active tab-item-substance {
   background: var(--tab-surface-active-pale);
 }
 
@@ -202,7 +202,7 @@ tab-item.faviconized.bundled-active {
 }
 
 
-.mutiple-highlighted tab-item:not(.highlighted) {
+.mutiple-highlighted tab-item:not(.highlighted) tab-item-substance {
   opacity: 0.5;
 }
 
