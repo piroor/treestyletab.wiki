@@ -379,9 +379,13 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
  * `current` / `active`:
    the active tab in the last focused window.
  * `parent`:
-   the parenttab of the active tab. (available at TST 3.9.0 and later)
+   the parent tab of the active tab. (available at TST 3.9.0 and later)
    * `parent-of-<Integer:id>`:
-     the parenttab of the specified tab. (available at TST 3.9.0 and later)
+     the parent tab of the specified tab. (available at TST 3.9.0 and later)
+ * `root`:
+   the root level parent tab of the active tab. (available at TST 3.9.0 and later)
+   * `root-of-<Integer:id>`:
+     the root level parent tab of the specified tab. (available at TST 3.9.0 and later)
  * `next`:
    the next tab of the active tab.
    * `next-of-<Integer:id>`:
