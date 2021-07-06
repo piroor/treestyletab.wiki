@@ -1045,7 +1045,7 @@ Each tree item is presented as an object with following properties:
    * `group-tab`: A special class on a dummy tab for grouping.
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
- * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer).  (Note: this property is available on Tree Style Tab 2.4.17 and later.)
+ * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer). The first item is the direct parent of the tab, the last item is the root level parent. (Note: this property is available on Tree Style Tab 2.4.17 and later.)
  * `bundledTabId`: the bundled tab's `tabs.Tab.id` (integer). If the tab has no bundled tab, this becomes `-1`. (Note: this property is available on Tree Style Tab 3.2.6 and later.) What the bundled tab is:
    * For a pinned tab, the related group tab opened to group regular child tabs opened from the pinned tab.
    * For a group tab, the related pinned tab which is the real parent tab of children tabs under the group tab itself.
@@ -1075,7 +1075,7 @@ For example:
           states: ["collapsed"],
           indent: 2,
           children: [],
-          ancestorTabIds: [2, 4] }
+          ancestorTabIds: [4, 2] }
       ],
       ancestorTabIds: [2] }
   ],
@@ -1133,18 +1133,22 @@ let tab = await browser.runtime.sendMessage(TST_ID, {
 /* tab =>
 { id: 2, ...
   states: [],
+  indent: 0,
   children: [
     { id: 3, ...
       states: [],
+      indent: 1,
       children: [],
       ancestorTabIds: [2] },
     { id: 4, ...
       states: ["subtree-collapsed"],
+      indent: 1,
       children: [
         { id: 5, ...
           states: ["collapsed"],
+          indent: 2,
           children: [],
-          ancestorTabIds: [2, 4] }
+          ancestorTabIds: [4, 2] }
       ],
       ancestorTabIds: [2] }
   ],
