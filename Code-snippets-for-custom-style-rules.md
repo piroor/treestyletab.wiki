@@ -742,19 +742,23 @@ Any image data icon:
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
+:root {
+  --newtab-button-size: 20px;
+}
 .newtab-button-box {
+  border-bottom: 1px solid var(--tab-border);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 20px;
+  height: var(--newtab-button-size);
 }
 #tabbar {
-  top: 20px !important;
+  top: calc(var(--newtab-button-size) + 1px) !important;
   bottom: 0 !important;
 }
 tab-item.pinned {
-  margin-top: 20px;
+  margin-top: calc(var(--newtab-button-size) + 1px) !important;
 }
 ```
 
