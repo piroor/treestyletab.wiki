@@ -99,6 +99,7 @@ TST's options page has a text field "Extra style rules for sidebar contents" to 
 * *On TST 3.5.5 and later user styles are applied to both the sidebar and group tab contents.* If you want your styles to be applied only for the sidebar or group tabs, you can use special classes of the root HTML element: `sidebar` or `group-tab`. For example: `:root.sidebar tab-item { ... }`, `:root.group-tab li { ... }`, and also.
 * [DOM tree inspection](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-sidebar) will help you to write new style rules not covered in this code snippets.
 * Changes of TST itself may break snippets in this page. If you cannot get expected result, you may need to update user styles, for new TST.
+  * Especially you need to update your user styles for TST 3.8.5 and later, because [TST 3.8.5 has a breaking change around DOM structure of tabs](https://github.com/piroor/treestyletab/discussions/2960#discussioncomment-972745).
 
 ## General
 
