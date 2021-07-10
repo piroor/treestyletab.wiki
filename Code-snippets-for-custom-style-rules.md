@@ -1343,28 +1343,28 @@ tab-item.muted {
 }
 
 /* Better alignment of Favicons when collapsed */
-tab-item[data-level][data-level="0"] {
+tab-item[data-level][data-level="0"] tab-item-substance {
   margin-left: 2% !important;
 }
-tab-item[data-level][data-level="1"] {
+tab-item[data-level][data-level="1"] tab-item-substance {
   margin-left: 4% !important;
 }
-tab-item[data-level][data-level="2"] {
+tab-item[data-level][data-level="2"] tab-item-substance {
   margin-left: 6% !important;
 }
-tab-item[data-level][data-level="3"] {
+tab-item[data-level][data-level="3"] tab-item-substance {
   margin-left: 8% !important;
 }
-tab-item[data-level][data-level="4"] {
+tab-item[data-level][data-level="4"] tab-item-substance {
   margin-left: 10% !important;
 }
-tab-item[data-level][data-level="5"] {
+tab-item[data-level][data-level="5"] tab-item-substance {
   margin-left: 12% !important;
 }
-tab-item[data-level][data-level="6"] {
+tab-item[data-level][data-level="6"] tab-item-substance {
   margin-left: 14% !important;
 }
-tab-item[data-level][data-level="6"] {
+tab-item[data-level][data-level="7"] tab-item-substance {
   margin-left: 16% !important;
 }
 ```
