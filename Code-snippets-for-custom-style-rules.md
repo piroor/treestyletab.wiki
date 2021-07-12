@@ -315,7 +315,7 @@ tab-item.unread .label-content {
 ### Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 
 ```css
-tab-item {
+tab-item  tab-item-substance {
   --tab-size: 25px !important;
   height: var(--tab-size);
 }
@@ -326,7 +326,7 @@ tab-item {
 This makes the active tab very noticeable increasing its height and modifying the color and font
 
 ```css
-tab-item.active {
+tab-item.active tab-item-substance {
   height: 39px !important;
 }
 tab-item.active .background {
