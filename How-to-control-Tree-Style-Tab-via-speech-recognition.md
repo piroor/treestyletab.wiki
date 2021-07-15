@@ -95,12 +95,12 @@ tab-closebox::after {
 }
 ```
 
-With this CSS, a small tooltip will appear in each tab to indicate their position. For example, if you want to control a tab in the position "12", you can use these short names:
+With this CSS, a small tooltip will appear in each tab to indicate their position. For example, if you want to control a tab in the position "12", you can use these short names like:
 
-* "Tab 12": focus to the 12th tab directly.
-* "V12": toggle collapsed/expanded state of the 12th tab directly.
-* "M12": toggle muted state of the 12th tab directly.
-* "X12": close the 12th tab directly.
+* "Click item 12": focus to the 12th tab directly.
+* "Click toggler 12": toggle collapsed/expanded state of the 12th tab directly.
+* "Click sound 12": toggle muted state of the 12th tab directly.
+* "Click closer 12": close the 12th tab directly.
 
 # Make the sidebar more easily scrollable via speech recognition
 
