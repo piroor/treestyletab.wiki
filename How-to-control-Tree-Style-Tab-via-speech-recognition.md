@@ -71,6 +71,7 @@ tab-closebox::before {
   max-height: 0;
   max-width: 0;
   opacity: 0;
+  overflow: hidden;
   pointer-events: auto;
   position: absolute;
   user-select:text;
@@ -78,19 +79,19 @@ tab-closebox::before {
 }
 
 tab-label::after {
-  content: "Tab " counter(vtabs);
+  content: "Item " counter(vtabs);
 }
 
 tab-twisty::after {
-  content: "V" counter(vtabs);
+  content: "Toggler " counter(vtabs);
 }
 
 tab-sound-button::after {
-  content: "M" counter(vtabs);
+  content: "Sound " counter(vtabs);
 }
 
 tab-closebox::after {
-  content: "X" counter(vtabs);
+  content: "Closer " counter(vtabs);
 }
 ```
 
