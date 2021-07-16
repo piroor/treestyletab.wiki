@@ -49,22 +49,15 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Change close button style #1564](#change-close-button-style-1564)
     * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
     * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
-      * [before version 2.4.0](#before-version-240)
-      * [version 2.4.0+](#version-240)
     * [Show closebox for pinned tabs #2625](#show-closebox-for-pinned-tabs-2625)
   * [Tab Bar](#tab-bar)
     * [Custom background of the tab bar #2731](#custom-background-of-the-tab-bar-2731)
   * [Scrollbar](#scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
-      * [TST 3.0.15 or later](#tst-3015-or-later)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
-      * [TST 3.0.15 or later](#tst-3015-or-later-1)
-      * [Before TST 3.0.15](#before-tst-3015)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
-      * [TST 3.2.5 and later](#tst-325-and-later)
-      * [TST 3.0.5 and later](#tst-305-and-later)
-      * [TST 3.0.4 and older](#tst-304-and-older)
+    * [Custom scrollbar colors #2911](#custom-scrollbar-colors-2911)
 * [For userChrome.css](#for-userchromecss)
   * [On Firefox 69 and later](#on-firefox-69-and-later)
   * [Hide horizontal tabs at the top of the window #1349, #1672, #2147](#hide-horizontal-tabs-at-the-top-of-the-window-1349-1672-2147)
@@ -884,6 +877,7 @@ tab-closebox::after {
 
 ### Colored background for closebox on hover
 
+<!--
 #### before version 2.4.0
 
 ```css
@@ -908,6 +902,7 @@ tab-closebox:hover {
 ```
 
 #### version 2.4.0+
+-->
 
 A background was added by default and the X was switched to an SVG.
 ```css
@@ -963,7 +958,12 @@ It is not recommended to use any remote image directly for traffic and security 
 
 ### Show scrollbar with regular width
 
+<!--
 #### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+-->
+
+It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width).
+Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywords are available.
 
 ```css
 #tabbar { scrollbar-width: auto; }
@@ -971,12 +971,15 @@ It is not recommended to use any remote image directly for traffic and security 
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
 
+<!--
 #### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+-->
 
 ```css
 #tabbar { scrollbar-width: none; }
 ```
 
+<!--
 #### Before TST 3.0.15
 
 There was a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
@@ -985,10 +988,13 @@ To use it on macOS, you must set "Show scroll bars: Always" in System Preference
 `defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
 To remove the setting from Firefox, use:
 `defaults delete org.mozilla.firefox AppleShowScrollBars`
+-->
 
 ### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
 
+<!--
 #### TST 3.2.5 and later
+-->
 
 ```css
 /* hide scrollbar until hovering over tabs */
@@ -996,6 +1002,7 @@ To remove the setting from Firefox, use:
 #tabbar.overflow:hover { scrollbar-width: thin; } 
 ```
 
+<!--
 #### TST 3.0.5 and later
 
 ```css
@@ -1050,6 +1057,19 @@ To remove the setting from Firefox, use:
   margin-right: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
 }
 ```
+-->
+
+### Custom scrollbar colors [#2911](https://github.com/piroor/treestyletab/issues/2911)
+
+It can be controlled via [`scrollbar-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color).
+The first value is for the thumb, the second value is for the background.
+
+```css
+#tabbar {
+  scrollbar-color: red blue;
+}
+```
+
 
 # For [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
