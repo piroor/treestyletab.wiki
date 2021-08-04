@@ -58,6 +58,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the new tab button is clicked](#when-the-new-tab-button-is-clicked)
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
   * [When the pointer is moved over tabs](#when-the-pointer-is-moved-over-tabs)
+  * [When the tab bar becomes scrollable or unscrollable](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
@@ -1557,6 +1558,19 @@ These type messages won't be delivered to your addon implicitly. You need to lis
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When the tab bar becomes scrollable or unscrollable
+
+This API is available on TST 3.8.9 or later.
+
+There are two notification message types `tabbar-overflow` and `tabbar-underflow` to know changes of the overflow state of the vertical tab bar.
+
+ * A message with the type `tabbar-overflow` will be notified when the tab bar becomes scrollable for too many tabs or too small window height.
+ * A message with the type `tabbar-underflow` will be notified when the tab bar becomes unscrollable for less tabs or very large window height.
+
+Here is a list of properties these type message objects commonly have:
+
+ * `windowId`: An integer, the owner window's ID.
+
 ### When tree structure is modified
 
 This API is available on TST 3.0.12 or later.
@@ -1872,6 +1886,8 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tabbar-clicked`](#when-the-non-tab-area-is-clicked)
 * [`tabbar-mousedown`](#when-the-non-tab-area-is-clicked)
 * [`tabbar-mouseup`](#when-the-non-tab-area-is-clicked)
+* [`tabbar-overflow`](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
+* [`tabbar-underflow`](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
 * [`tab-clicked`](#when-a-tab-is-clicked)
 * [`tab-dblclicked`](#when-a-tab-is-clicked)
 * [`tab-mousedown`](#when-a-tab-is-clicked)
