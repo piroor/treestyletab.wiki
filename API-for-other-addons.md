@@ -1318,6 +1318,7 @@ Here is a list of properties notified message have:
  * `tabs`: A flatten array of [tree items](#data-format) corresponding to tabs in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
  * `window`: An integer, the owner window's ID.
  * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `overflow`: A boolean, meaning the tab bar is scrollable or not. (available on TST 3.8.9 and later)
  * `deltaX`: A number, the value of [`WheelEvent#deltaX`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY). (Available on TST 3.2.6 and later.)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
  * `deltaZ`: A number, the value of [`WheelEvent#deltaZ`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY). (Available on TST 3.2.6 and later.)
