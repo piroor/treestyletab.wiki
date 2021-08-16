@@ -1824,6 +1824,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
 * [`contextMenu-remove`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-existing-item)
 * [`contextMenu-remove-all`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-all-existing-items)
+* [`create`](#open-new-tab-bypassing-tsts-tab-control-behavior)
 * [`demote`](#indent-demote-tab)
 * [`detach`](#detach-existing-child-tab-from-its-parent)
 * [`duplicate`](#duplicate-tab-as-childsibling-tab)
