@@ -85,7 +85,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
 
 # For version 2.0 and later
 
-TST's options page has a text field "Extra style rules for sidebar contents" to put custom CSS codes under the "Advanced" section.
+TST's options page has a text field "Extra style rules for contents provided by Tree Style Tab" ("Extra style rules for sidebar contents" in old versions) under the "Advanced" section to put custom CSS codes under the "Advanced" section.
 `userChrome.css` is not effective for WebExtensions-based TST.
 
 * There is a limitation about the maximum size of sync-able user style rules if you use Firefox Sync, it looks 16KB. See also [#2623](https://github.com/piroor/treestyletab/issues/2623) for more details.
