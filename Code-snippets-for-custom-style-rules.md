@@ -1114,7 +1114,7 @@ If you still see a single, fine white line where the tabs used to be, you can re
 ### slightly better/worse option for hiding tabs, depending on what you want.
 If you place buttons in the tab bar, before you execute this code, the bar and buttons remain, but the tabs vanish.
 
-```
+```css
 /* Hide horizontal tabs at the top of the window */
 #tabbrowser-tabs {
   visibility: collapse !important;
