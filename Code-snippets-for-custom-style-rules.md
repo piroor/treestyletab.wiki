@@ -1290,7 +1290,7 @@ Note: this will also hide link title tooltips in web pages also.
 }
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
     transition: all 200ms !important;
-    transition-delay:0.2s !important;
+    transition-delay: 0.2s !important;
     min-width: var(--wide-tab-width) !important;
     max-width: var(--wide-tab-width) !important;
     margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
