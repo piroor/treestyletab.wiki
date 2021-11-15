@@ -1308,7 +1308,7 @@ tab-item .twisty {
     margin-left: -12px;
 }
 
-/* Push tab labels slightly to the right so they're completely hidden in collapsed state */
+/* Push tab labels slightly to the right so they're completely hidden in collapsed state. */
 tab-item .label {
     margin-left: 7px;
 }
@@ -1327,7 +1327,7 @@ tab-item:hover .closebox {
     display: none !important;
 }
 
-/*Center the new tab sign in collapsed state*/
+/* Center the new tab sign in collapsed state. */
 
 .newtab-button{
     padding-left: 0.5em !important;
