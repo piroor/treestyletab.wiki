@@ -1328,7 +1328,6 @@ tab-item:hover .closebox {
 }
 
 /* Center the new tab sign in collapsed state. */
-
 .newtab-button{
     padding-left: 0.5em !important;
 }
