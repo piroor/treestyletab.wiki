@@ -1327,6 +1327,12 @@ tab-item:hover .closebox {
     display: none !important;
 }
 
+/*Center the new tab sign in collapsed state*/
+
+.newtab-button{
+    padding-left: 0.5em !important;
+}
+
 /* ################################################ */
 /* ##### COLOR THEME ############################## */
 /* ################################################ */
