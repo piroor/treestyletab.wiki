@@ -25,6 +25,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
     * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
     * [Fold too long tab labels (instead of crop) #2929](#fold-too-long-tab-labels-instead-of-crop-2929)
+    * [Invert fade-out effect of too long labels (to show their tail instead of head)](#invert-fade-out-effect-of-too-long-labels-to-show-their-tail-instead-of-head)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
@@ -522,6 +523,30 @@ tab-item tab-label {
 tab-item {
   --tab-size: 4em !important;
   height: var(--tab-size);
+}
+```
+
+### Invert fade-out effect of too long labels (to show their tail instead of head)
+
+For people using a LTR language:
+
+```css
+tab-label.overflow:not(.rtl) {
+   direction: rtl !important;
+}
+:root[data-label-overflow="fade"] tab-item tab-label.overflow:not(.rtl) {
+   mask-image: linear-gradient(to right, transparent 0, black 2em) !important;
+}
+```
+
+For people using an RTL language:
+
+```css
+tab-label.overflow.rtl {
+   direction: ltr !important;
+}
+:root[data-label-overflow="fade"] tab-item tab-label.overflow.rtl {
+   mask-image: linear-gradient(to left, transparent 0, black 2em) !important;
 }
 ```
 
