@@ -24,7 +24,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
     * [Container icon instead of colored line for tab #2857](#container-icon-instead-of-colored-line-for-tab-2857)
     * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
     * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
-    * [Fold too long tab labels (instead of crop) #2929](#fold-too-long-tab-labels-instead-of-crop-2929)
+    * [Wrap tab titles (instead of cropping) #2929](#wrap-tab-titles-instead-of-cropping-2929)
     * [Invert fade-out effect of too long labels (to show their tail instead of head)](#invert-fade-out-effect-of-too-long-labels-to-show-their-tail-instead-of-head)
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
@@ -510,19 +510,12 @@ tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
 }
 ```
 
-### Fold too long tab labels (instead of crop) [#2929](https://github.com/piroor/treestyletab/issues/2929)
+### Wrap tab titles (instead of cropping) [#2929](https://github.com/piroor/treestyletab/issues/2929)
 
 ```css
 tab-item tab-label {
-  white-space: normal;
-}
-
-/* TST is designed assuming that all tabs have same height.
-   To get stable behavior and appearance, you also should
-   expand the height of tabs. */
-tab-item {
-  --tab-size: 4em !important;
-  height: var(--tab-size);
+  overflow: unset;
+  white-space: unset;
 }
 ```
 
