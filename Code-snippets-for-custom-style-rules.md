@@ -93,6 +93,28 @@ TST's options page has a text field "Extra style rules for contents provided by 
 * There is a limitation about the maximum size of sync-able user style rules if you use Firefox Sync, it looks 16KB. See also [#2623](https://github.com/piroor/treestyletab/issues/2623) for more details.
 * *On TST 3.5.5 and later user styles are applied to both the sidebar and group tab contents.* If you want your styles to be applied only for the sidebar or group tabs, you can use special classes of the root HTML element: `sidebar` or `group-tab`. For example: `:root.sidebar tab-item { ... }`, `:root.group-tab li { ... }`, and also.
 * [DOM tree inspection](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-sidebar) will help you to write new style rules not covered in this code snippets.
+  For example [DOM structure of each tab on TST 3.8.5 and later](https://github.com/piroor/treestyletab/discussions/2960#discussioncomment-972745) is:
+  ```html
+  <tab-item id="tab-17"
+            data-level="0"
+            class="tab discarded private-browsing unread"
+            ...>
+    <span class="extra-items-container indent"></span>
+    <tab-item-substance draggable="true">
+      <span class="background"></span>
+      <tab-twisty class="twisty" role="button"></tab-twisty>
+      <tab-favicon class="favicon" src="...">...</tab-favicon>
+      <tab-label role="button" class="label" value="New Tab">...</tab-label>
+      <tab-counter class="counter">0</tab-counter>
+      <tab-sound-button class="sound-button" role="button"></tab-sound-button>
+      <tab-closebox class="closebox" role="button" draggable="true"></tab-closebox>
+      ...
+      </tab-item-substance>
+  </tab-item>
+  ```
+  * Properties `border`, `padding`, and other basic appearances are applied to the `tab-item-substance` instead of `tab-item`.
+  * But `tab-item-substance` does not inherit classes of `tab-item`, so you still need to use `tab-item.class1.class2.class3` (equivalent to `.tab.class1.class2.class3`) to specify tabs with states.
+    * For example: `tab-item.class1.class2.class3 tab-item-substance { (border, background, etc.) }`
 * Changes of TST itself may break snippets in this page. If you cannot get expected result, you may need to update user styles, for new TST.
   * Especially you need to update your user styles for TST 3.8.5 and later, because [TST 3.8.5 has a breaking change around DOM structure of tabs](https://github.com/piroor/treestyletab/discussions/2960#discussioncomment-972745).
 
