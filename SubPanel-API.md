@@ -188,6 +188,8 @@ Due to security reasons, drag data in a [`DataTransfer` object](https://develope
 
 As a workaround, **TST supports a special data type `application/x-treestyletab-drag-data`**. It helps your subpanel addon to support drag and drop with TST.
 
+**Important Note**: On TST 3.8.21 and later you need to use `application/x-treestyletab-drag-data` instead of `application/x-moz-addon-drag-data`. This change was introduced due to [a security restrictions introduced at Firefox 97](https://searchfox.org/mozilla-central/diff/8631c3f5e674b87a6282ab6e71e0ce48c2582fe3/dom/events/DataTransfer.cpp#577).
+
 ## Transfer drag data from a subpanel to TST
 
 First, set a drag data with the type `application/x-treestyletab-drag-data` with some parameters like following:
@@ -225,6 +227,8 @@ document.addEventListener('dragstart', event => {
   ...
 });
 ```
+
+**Important Note**: On TST 3.8.21 and later you need to use `application/x-treestyletab-drag-data` instead of `application/x-moz-addon-drag-data`. This change was introduced due to [a security restrictions introduced at Firefox 97](https://searchfox.org/mozilla-central/diff/8631c3f5e674b87a6282ab6e71e0ce48c2582fe3/dom/events/DataTransfer.cpp#577).
 
 When TST detects the drag data type, it tries to ask the actual drag data to your addon with a cross-addon message. The message will be an object like `{ type: 'get-drag-data', id: '(id string bundled to the drag data type as the "id" parameter)' }`. So, you should respond to the request by a listener of `browser.runtime.onMessageExternal`, like following:
 
