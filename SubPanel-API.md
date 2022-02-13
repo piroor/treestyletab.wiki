@@ -186,11 +186,11 @@ Due to security reasons, drag data in a [`DataTransfer` object](https://develope
 * Any drag data from your subpanel page bundled to a drag event via `event.dataTransfer.setData()` cannot be read from TST - it always return a blank string.
 * Any drag data from TST cannot be read from your subpanel page via `event.dataTransfer.getData()` - a blank string will be returned always on this case too.
 
-As a workaround, **TST supports a special data type `application/x-moz-addon-drag-data`**. It helps your subpanel addon to support drag and drop with TST.
+As a workaround, **TST supports a special data type `application/x-treestyletab-drag-data`**. It helps your subpanel addon to support drag and drop with TST.
 
 ## Transfer drag data from a subpanel to TST
 
-First, set a drag data with the type `application/x-moz-addon-drag-data` with some parameters like following:
+First, set a drag data with the type `application/x-treestyletab-drag-data` with some parameters like following:
 
 ```javascript
 // Define these variables here to clear after
@@ -211,7 +211,7 @@ document.addEventListener('dragstart', event => {
   dragDataId = `${parseInt(Math.random() * 1000)}-${Date.now()}`;
 
   // Define one-time data type with parameters "provider" and "id".
-  const specialDragDataType = `application/x-moz-addon-drag-data;provider=${browser.runtime.id}&id=${dragDataId}`;
+  const specialDragDataType = `application/x-treestyletab-drag-data;provider=${browser.runtime.id}&id=${dragDataId}`;
 
   const dt = event.dataTransfer;
   for (const type in dragData) {
@@ -301,7 +301,7 @@ document.addEventListener('dragstart', event => {
     'text/plain':     'http://example.com/',
   };
   const dragDataId = `${parseInt(Math.random() * 1000)}-${Date.now()}`;
-  const specialDragDataType = `application/x-moz-addon-drag-data;provider=${browser.runtime.id}&id=${dragDataId}`;
+  const specialDragDataType = `application/x-treestyletab-drag-data;provider=${browser.runtime.id}&id=${dragDataId}`;
 
   const dt = event.dataTransfer;
   for (const type in dragData) {
@@ -352,8 +352,8 @@ document.addEventListener('drop', async event => {
   // If it fails, fallback to the method based on the special data type.
   if (!retrievedData) {
     for (const type of dt.types) {
-      // Check there is any drag data with the type "application/x-moz-addon-drag-data".
-      if (!/^application\/x-moz-addon-drag-data;(.+)$/.test(type))
+      // Check there is any drag data with the type "application/x-treestyletab-drag-data".
+      if (!/^application\/x-treestyletab-drag-data;(.+)$/.test(type))
         continue;
 
       // If found, parse the parameters to extract provider's ID
