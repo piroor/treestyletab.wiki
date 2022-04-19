@@ -64,6 +64,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+  * [Suppress unintentional collapsion of expanded tree by TST](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
   * [Suppress autofixing of tree structure for moved tabs](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
 * [Suppress auto-grouping of newly opened tabs](#suppress-auto-grouping-of-newly-opened-tabs)
@@ -1712,6 +1713,37 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 These notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 
+### Suppress unintentional collapsion of expanded tree by TST
+
+This API is available on TST 3.8.22 or later.
+
+TST automatically collapses other trees by default, when a collapsed tree gets focused and it become expanded. This behavior can be canceled by another addon.
+
+On such a situation, a message with the type `try-collapse-tree-from-other-expansion` will be notified. Here is a list of properties the message object has:
+
+ * `tab`: [A tree item](#data-format) corresponding to the parent tab going to be collapsed.
+
+If any addon responds to the message with a boolean value `true`, TST's default behavior (collapsing the tree) will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-collapse-tree-from-other-expansion':
+          return Promise.resolve(true);
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notification won't be delivered if it happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
+
 ### Suppress autofixing of tree structure for moved tabs
 
 This API is available on TST 3.4.10 or later.
@@ -1899,6 +1931,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tree-attached`](#when-tree-structure-is-modified)
 * [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
+* [`try-collapse-tree-from-other-expansion`](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
 * [`try-expand-tree-from-attached-child`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-end-tab-switch`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-bundled-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
