@@ -210,9 +210,9 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 2. Copy style declarations you want to use.
 3. Paste it to the field "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
 
-* [[Plain Dark theme (patch for the theme "Plain")]]: based on the theme "Plain"
-* [[Mixed theme (patch for the theme "Plain")]] based on the theme "Plain"
-* [[Vertigo theme (patch for the theme "Plain")]] based on the theme "Plain"
+* [[Plain Dark theme (patch for the theme "Plain")]]: based on the theme "Photon"
+* [[Mixed theme (patch for the theme "Plain")]] based on the theme "Photon"
+* [[Vertigo theme (patch for the theme "Plain")]] based on the theme "Photon"
 * [[Metal theme]] based on the theme "No Decoration"
 
 ### Apply tab colors exactly same to Firefox's native [#2780](https://github.com/piroor/treestyletab/issues/2780)
