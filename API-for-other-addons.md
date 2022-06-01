@@ -54,6 +54,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the TST sidebar is shown/hidden](#when-the-tst-sidebar-is-shownhidden)
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When the context menu is opened and closed](#when-the-context-menu-is-opened-and-closed)
+  * [When the TST finishes its handling for a newly opened tab](#when-the-tst-finishes-its-handling-for-a-newly-opened-tab)
   * [When a tab is clicked](#when-a-tab-is-clicked)
   * [When the new tab button is clicked](#when-the-new-tab-button-is-clicked)
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
@@ -1439,6 +1440,22 @@ These type messages won't be delivered to your addon implicitly. You need to lis
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When the TST finishes its handling for a newly opened tab
+
+This API is available on TST 3.8.24 or later.
+
+When a tab is opened by TST or others, TST handles it and attaches to existing tree based on its context or doesn't. After all handling by TST is finished, a notification message with the type `new-tab-processed` will be delivered to listeners. The message object will have properties:
+
+ * `tab`: [A tree item](#data-format) corresponding to the tab newly opened.
+ * `restored`: A boolean, indicating the tab is restored from session information (ex. Ctrl-Shift-T) or not.
+ * `duplicated`: A boolean, indicating the tab is duplicated from another tab or not.
+ * `originalTab`: [A tree item](#data-format) corresponding to the original tab, if it is duplicated.
+ * `fromExternal`: A boolean, indicating the tab is guessed as opened by another application. Please note that this is based on situational evidences and it can be misdetected.
+
+This will help you to implement something helper addon working for new tabs opened at the root level: it can be detected  like as `notifiedMessage.tab.ancestorTabIds.length == 0`.
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
 ### When a tab is clicked
 
 Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be notified, when any tab is clicked (or double-clicked).
@@ -1911,6 +1928,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`new-tab-button-clicked`](#when-the-new-tab-button-is-clicked)
 * [`new-tab-button-mousedown`](#when-the-new-tab-button-is-clicked)
 * [`new-tab-button-mouseup`](#when-the-new-tab-button-is-clicked)
+* [`new-tab-processed`](#when-the-tst-finishes-its-handling-for-a-newly-opened-tab)
 * [`permissions-changed`](#auto-re-registering-on-the-startup-of-tst)
 * [`ready`](#auto-re-registering-on-the-startup-of-tst)
 * [`scrolled`](#messages-notified-by-mouse-wheel-rotation)
