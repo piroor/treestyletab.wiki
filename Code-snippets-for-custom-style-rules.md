@@ -332,8 +332,10 @@ tab-item.unread .label-content {
 ### Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 
 ```css
-tab-item  tab-item-substance {
+tab-item {
   --tab-size: 25px !important;
+}
+tab-item  tab-item-substance {
   height: var(--tab-size);
 }
 ```
