@@ -29,7 +29,7 @@ Tree Style Tab has only few numbers of options UI about appearance, but you can 
   * [Tab numbering and counting](#tab-numbering-and-counting)
     * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
       * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
-    * [Tab counts in new tab button #1661](#tab-counts-in-new-tab-button-1661)
+    * [Tab counts in new tab button #1661 (Updated for #3153)](#tab-counts-in-new-tab-button-1661)
       * [Total tab count](#total-tab-count)
       * [Combined active and total tab count](#combined-active-and-total-tab-count)
     * [Hide active and total tab count](#hide-active-and-total-tab-count)
@@ -632,12 +632,12 @@ tab-item tab-item-substance:hover .extra-items-container.behind::after {
 }
 ```
 
-### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661)
+### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661) (Updated from [#3153](https://github.com/piroor/treestyletab/issues/3153))
 
 Both of the options in this section use the following block of CSS to position some text in the New Tab button. The text that is displayed is specified in each option below.
 
 ```css
-.newtab-button::after {
+:root.simulate-svg-context-fill .newtab-button::after {
   content: var(--tab-count-text);
   pointer-events: none;
     
