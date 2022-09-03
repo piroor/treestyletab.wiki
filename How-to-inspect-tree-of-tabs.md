@@ -15,12 +15,12 @@
  1. Type `about:debugging` into the location bar and hit the Enter key.
  2. Choose "This Firefox" at the left pane.
  3. Find "Tree Style Tab" from the list and click the `Inspect` button.
- 4. Then a debugger window is opened and a confirmation dialog for remote debugging appears. Allow to connect.
+ 4. Then a debugger tab is opened.
 
 
 # How to inspect the background page (master process)?
 
- 1. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
+ 1. [Start debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. On the top-right corner of the debugger window, there are some buttons, so click the `Select an iframe as the currently targeted document ` button.
     ![image](https://user-images.githubusercontent.com/70062/43442717-bbeeb2b8-94d9-11e8-96bd-17d001c8387c.png)
  3. Choose `/background/background.html` from the list.
@@ -29,7 +29,7 @@ If you see any fatal problem around TST's startup process (in such cases the sid
 
 # How to inspect the sidebar?
 
- 1. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
+ 1. [Start debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. On the top-right corner of the debugger window, there are some buttons, so click the `Select an iframe as the currently targeted document ` button.
  3. Choose `/sidebar/sidebar.html` from the list.
     * If you are opening multiple browser windows with their sidebar, you'll see multiple entries in the list.
@@ -42,7 +42,7 @@ If you see any fatal problem around TST's startup process (in such cases the sid
 
 If you see odd behavior around tabs (broken order, invisible tabs, etc.) captured tabs will help debugging. You can capture tabs as HTML by these steps:
 
- 1. [Start remote debugger for TST](#how-to-start-debugger-for-tree-style-tab) and choose the sidebar you want to inspect.
+ 1. [Start debugger for TST](#how-to-start-debugger-for-tree-style-tab) and choose the sidebar you want to inspect.
  2. Right-click on the node `<div id="tabbar" ...>` (sidebar) or `<div id="all-tabs">` (background page) in the tree, and choose `Copy` => `Outer HTML`.
  3. Switch to the `Console` tab and run `JSON.stringify(Array.from(TabsStore.windows.values(), window => { return { id: window.id, tabs: window.export(true).map(tab => Object.assign({}, tab, { favIconUrl: null })) }; }))`.
 
@@ -52,7 +52,7 @@ Then please post the captured HTML (at the step 2) and JSON (at the step 3) as e
 
  1. Go to TST's configurations and turn the checkbox "Development" => "Debug mode" on.
     ![image](https://user-images.githubusercontent.com/70062/43442649-8ca422fe-94d9-11e8-900e-9f98a112b555.png)
- 2. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
+ 2. [Start debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  3. Choose the "Console" tab.
  4. Click the dustbox icon to clear old logs.
  5. Run steps to reproduce the problem you met.
@@ -61,7 +61,7 @@ On TST 2.4.22 or later, you can collect recent 1000 logs after things happened. 
 
 # How to collect a performance profile?
 
- 1. [Start remote debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
+ 1. [Start debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. Choose the "Performance" tab. If there is no such tab, you'll activate the panel by these steps: click the three dots at the top-right edge of the debugger, choose "Settings", and activate "Performance" listed in the "Default Developer Tools".
  3. Click the "Start Recording Performance" button.
  4. Do steps to reproduce a performance problem you saw.
