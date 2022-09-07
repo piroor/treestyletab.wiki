@@ -171,7 +171,7 @@ Parameters are:
 A message with the type `focus-to-extra-contents` allows you to focus to an extra contents dynamically.
 
 ```javascript
-function clearInputField() {
+function FocusToInputField() {
   browser.runtime.sendMessage(TST_ID, {
     type:  'focus-to-extra-contents',
     place: 'tabbar-bottom',
