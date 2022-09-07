@@ -65,7 +65,7 @@ Parameters are:
   * `new-tab-button`: In the "New Tab" button.
   * `tabbar-top`: Above all tabs.
   * `tabbar-bottom`: Below all tabs (and the "New Tab" button), above the subpanel area.
-* `tab` (`tabs`, `tabId` and `tabIds` are aliases): Integer (tab ID), array of Integer(tab ID)s, or String ([a query to specify tabs](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#basics-to-specify-tabs)).
+* `tab` (optional, `tabs`, `tabId` and `tabIds` are aliases): Integer (tab ID), array of Integer(tab ID)s, or String ([a query to specify tabs](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#basics-to-specify-tabs)).
 * `window` (optional, `windowId` is an alias): Integer, the ID of a browser window.
 * `contents` (optional): String, HTML source of extra contents. Dangerous contents are automatically sanitized. If you specify null contents, previous contents will be cleared.
   * Only limited safe type elements are allowed, and all others (for example `<script>`) will be rejected. There is [a list of allowed element types](https://github.com/piroor/treestyletab/blob/0f57ab6059ccd952cf25ef84dbbd68cfa3efad7e/webextensions/sidebar/tst-api-frontend.js#L74).
