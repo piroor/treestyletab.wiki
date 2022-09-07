@@ -2,6 +2,8 @@
 * [Abstract](#abstract)
 * [How to insert extra contents](#how-to-insert-extra-contents)
   * [Insert extra contents to all tabs automatically](#insert-extra-contents-to-all-tabs-automatically)
+  * [Updating specific property of extra contents dynamically](#updating-specific-property-of-extra-contents-dynamically)
+  * [Focusing to an extra contents dynamically](#focusing-to-an-extra-contents-dynamically)
   * [Styling extra contents](#styling-extra-contents)
     * [Styling with CSS Shadow Parts](#styling-with-css-shadow-parts)
     * [Styling with <style> element](#styling-with-style-element)
@@ -25,7 +27,7 @@
 * This document assumes that you have experienced to develop one or more Firefox extensions. If you've never done it, I recommend you to see [the basic document for extensions authors](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions).
 * APIs around extra contents are totally reconstructed at TST 3.9.0. There is [the old version of this document](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API/4807700c35b34decce4cca72eea3f787f73dfff2) for TST 3.8.x and older versions.
 
-This feature is available on TST 3.3.7 and later.
+This feature is available on TST 3.9.0 and later.
 
 TST provides ability to embed arbitrary contents inside tabs and the new tab button via its API. You can provide custom UI elements on TST's tabs - icons, buttons, thumbnails, and more.
 
@@ -125,6 +127,66 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
   }
 });
 ```
+
+
+## Updating specific property of extra contents dynamically
+
+A message with the type `set-extra-contents-properties` allows you to update property values of DOM nodes of extra contents dynamically, without rebuilding extra contents.
+
+```javascript
+function updateTooltip(tabId) {
+  browser.runtime.sendMessage(TST_ID, {
+    type:  'set-extra-contents-properties',
+    place: 'tab-front',
+    tab:   tabId,
+    part:  'button',
+    properties: {
+      title: 'Click me!',
+    },
+  });
+}
+
+function clearInputField() {
+  browser.runtime.sendMessage(TST_ID, {
+    type:  'set-extra-contents-properties',
+    place: 'tabbar-bottom',
+    part:  'input-field',
+    properties: {
+      value: '',
+    },
+  });
+}
+```
+
+Parameters are:
+
+* `place`: [same to `set-extra-contents`](#how-to-insert-extra-contents).
+* `part`: String, the `part` of the target element.
+* `properties`: Object, a hash of updated properties. Keys are treated as property names.
+* `tab` (optional, `tabs`, `tabId` and `tabIds` are aliases): Integer (tab ID), array of Integer(tab ID)s, or String ([a query to specify tabs](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#basics-to-specify-tabs)).
+* `window` (optional, `windowId` is an alias): Integer, the ID of a browser window.
+
+## Focusing to an extra contents dynamically
+
+A message with the type `focus-to-extra-contents` allows you to focus to an extra contents dynamically.
+
+```javascript
+function clearInputField() {
+  browser.runtime.sendMessage(TST_ID, {
+    type:  'focus-to-extra-contents',
+    place: 'tabbar-bottom',
+    part:  'input-field',
+  });
+}
+```
+
+Parameters are:
+
+* `place`: [same to `set-extra-contents`](#how-to-insert-extra-contents).
+* `part`: String, the `part` of the target element.
+* `tab` (optional, `tabs`, `tabId` and `tabIds` are aliases): Integer (tab ID), array of Integer(tab ID)s, or String ([a query to specify tabs](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#basics-to-specify-tabs)).
+* `window` (optional, `windowId` is an alias): Integer, the ID of a browser window.
+
 
 ## Styling extra contents
 
@@ -400,7 +462,7 @@ function clearContents(tabId) {
 
 Parameters are:
 
-* `place`: [same to `set-extra-contents`](#how-to-insert-extra-contents-to-tabs).
+* `place`: [same to `set-extra-contents`](#how-to-insert-extra-contents).
 * `tab` (optional, `tabs`, `tabId` and `tabIds` are aliases): Integer (tab ID), array of Integer(tab ID)s, or String ([a query to specify tabs](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#basics-to-specify-tabs)).
 * `window` (optional, `windowId` is an alias): Integer, the ID of a browser window.
 
