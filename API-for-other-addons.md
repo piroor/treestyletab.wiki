@@ -714,10 +714,10 @@ Here is a list of command type APIs:
   This will help you to simulate the "Move Tabs" => "Move to Start" command of the tab context menu, safely with tree structure.
   This accepts some parameter:
   
-  * `tab` (optional): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
-  * `tabs` (optional): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
+  * `tab` (optional, alias `tabId`): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
+  * `tabs` (optional, alias `tabIds`): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
   
-  One of `tab` or `tabs` is required. For example:
+  One of `tab`, `tabId`, `tabs` or `tabIds` is required. For example:
   
   ```javascript
   // move all highlighted tabs to the start
@@ -730,10 +730,10 @@ Here is a list of command type APIs:
   This will help you to simulate the "Move Tabs" => "Move to End" command of the tab context menu, safely with tree structure.
   This accepts some parameter:
   
-  * `tab` (optional): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
-  * `tabs` (optional): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
+  * `tab` (optional, alias `tabId`): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of a tab or tabs to be moved.
+  * `tabs` (optional, alias `tabIds`): An array of `tabs.Tab.id` or [alias](#basics-to-specify-tabs) of tabs to be moved.
   
-  One of `tab` or `tabs` is required. For example:
+  One of `tab`, `tabId`, `tabs` or `tabIds` is required. For example:
   
   ```javascript
   // move all highlighted tabs to the end
@@ -945,7 +945,7 @@ On TST 3.7.5 and later `position` and `delta` accept any CSS length like `123px`
 
 ### Take a tree structure snapshot of tabs
 
-You can get structure information of given tabs with a message with the type `get-tree-structure`. It returns an array object indicating tree structure of tabs specified with `tab`/`tabs` and `window` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters). For example:
+You can get structure information of given tabs with a message with the type `get-tree-structure`. It returns an array object indicating tree structure of tabs specified with `tab`/`tabId`/`tabs`/`tabIds` and `window`/`windowId` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters). For example:
 
 ```javascript
 // Get tree structure of entire tabs in the window 1.
@@ -1010,7 +1010,7 @@ There are three root tabs [A, B, C] and corresponding three trees [X, Y, Z]. The
 
 ### Apply a tree structure to tabs
 
-You can set tree structure of given tabs with a message with the type `set-tree-structure` with just one API call. The target tabs are specified with `tab`/`tabs` and `window` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters), and the structure of tabs is specified with the object respond by the [`get-tree-structure`](#take-a-tree-structure-snapshot-of-tabs) API or a simplified version of it.
+You can set tree structure of given tabs with a message with the type `set-tree-structure` with just one API call. The target tabs are specified with `tab`/`tabId`/`tabs`/`tabIds` and `window`/`windowId` parameters (compatible to [`get-tree`](#apis-to-get-tree-information)'s parameters), and the structure of tabs is specified with the object respond by the [`get-tree-structure`](#take-a-tree-structure-snapshot-of-tabs) API or a simplified version of it.
 
 For example:
 
@@ -1169,7 +1169,7 @@ let tab = await browser.runtime.sendMessage(TST_ID, {
 
 ### Get tree information for specific multiple tabs
 
-You should give an array of IDs of tabs via the `tabs` parameter, to get tree information of multiple tab at a time.
+You should give an array of IDs of tabs via the `tabs`/`tabIds` parameter, to get tree information of multiple tab at a time.
 For example:
 
 ```javascript
@@ -1222,7 +1222,7 @@ If you hope to get a flat list of all tabs in the current window, see the next s
 
 ### Get tree information for all tabs in a window, as a flat array
 
-You should give a string `*` via `tab` or `tabs` parameter, to get tree information of all tabs at a time as a flat array.
+You should give a string `*` via `tab`, `tabId`, `tabs` or `tabIds` parameter, to get tree information of all tabs at a time as a flat array.
 For example:
 
 ```javascript
@@ -1319,8 +1319,7 @@ Here is a list of properties notified message have:
 
  * `tab`: [A tree item](#data-format) corresponding to the tab you rotated the mouse wheel on.
  * `tabs`: A flatten array of [tree items](#data-format) corresponding to tabs in the window. This quite equals to the result of [`get-tree` with `tabs:'*'`](#get-tree-information-for-all-tabs-in-a-window--as-a-flat-array).
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID.
  * `overflow`: A boolean, meaning the tab bar is scrollable or not. (available on TST 3.8.9 and later)
  * `deltaX`: A number, the value of [`WheelEvent#deltaX`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY). (Available on TST 3.2.6 and later.)
  * `deltaY`: A number, the value of [`WheelEvent#deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY).
@@ -1415,8 +1414,7 @@ There are two notification message types: `sidebar-show` and `sidebar-hide`.
 
 Here is a list of properties these type message objects commonly have:
 
- * `window`: An integer, the owner window's ID for the sidebar.
- * `windowId`: An integer, the owner window's ID for the sidebar. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID for the sidebar.
 
 On TST 3.0.12 and later, this notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
@@ -1462,8 +1460,7 @@ Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID.
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
@@ -1503,8 +1500,7 @@ This API is available on TST 3.8.2 or later.
 Messages with `new-tab-button-mousedown`, `new-tab-button-mouseup` and `new-tab-button-clicked` types will be notified, when the new tab button is clicked.
 Here is a list of properties the message object has:
 
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID.
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
@@ -1538,8 +1534,7 @@ This notification won't be delivered if it happens on a private window and [your
 Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
 Here is a list of properties the message object has:
 
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID.
  * `button`: An integer to indicate the clicked button. `0`=left button, `1`=middle button (`2` won't be notified)
  * `isMiddleClick`: A boolean indicating if a middle click was performed.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
@@ -1563,8 +1558,7 @@ Following type messages can be delivered to your addon by moving pointer over ta
 
 Here is a list of properties these type message objects commonly have:
 
- * `window`: An integer, the owner window's ID.
- * `windowId`: An integer, the owner window's ID. (available on TST 2.6.9 and later)
+ * `window` (alias `windowId`): An integer, the owner window's ID.
  * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
  * `ctrlKey`:  A boolean, the `Ctrl` (`Control`) modifier key is pressed or not.
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
