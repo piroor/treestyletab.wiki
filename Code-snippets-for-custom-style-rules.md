@@ -997,6 +997,14 @@ It is not recommended to use any remote image directly for traffic and security 
   direction: ltr;
   overflow-x: hidden;
 }
+
+/* If you use "TST Active Tab on Scroll Bar" https://addons.mozilla.org/firefox/addon/tst-active-tab-on-scroll-bar/
+   you also need to move the active tab marker to the right. */
+:root.left #tabbar.overflow .tabs::after {
+  right: 0;
+  left: unset;
+}
+*/
 ```
 
 ### Show scrollbar with regular width
