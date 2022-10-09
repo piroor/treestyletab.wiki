@@ -2019,6 +2019,6 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-long-press-ctrl-key`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-fixup-tree-on-tab-moved`](#suppress-autofixing-of-tree-structure-for-moved-tabs)
-* [`try-handle-newtab`](#try-handle-newtab)
+* [`try-handle-newtab`](#suppress-handling-of-new-tabs-by-tst)
 * [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst)
 * [`try-move-focus-from-collapsing-tree`](#suppress-unintentional-focus-change-by-tst)
