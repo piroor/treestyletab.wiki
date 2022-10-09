@@ -63,6 +63,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
+  * [Suppress handling of new tabs by TST](#suppress-handling-of-new-tabs-by-tst)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
   * [Suppress unintentional collapsion of expanded tree by TST](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
@@ -1645,6 +1646,58 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
   }
 });
 ```
+
+### Suppress handling of new tabs by TST
+
+This API is available on TST 3.9.6 or later.
+
+TST handles new tabs based on their context to manage tree of tabs; e.g. attaching a tab as a child tab of the active tab when it is opened from a link in the active tab, keeping a tab independent when it is opened via the "new tab" button.
+The result depends on user-configured options, but TST also provides ability to override it from helper addons via its API.
+When TST is trying to handle a new tab, it notifies a message with the type `try-handle-newtab` to listener addons.
+
+Here is a list of properties the message object has:
+
+ * `tab`: [A tree item](#data-format) corresponding to the newly opened tab.
+ * `activeTab`: [A tree item](#data-format) corresponding to the (old) active tab when a new tab is opened.
+ * `openerTab` (optional); [A tree item](#data-format) corresponding to the `openerTabId` of the new tab.
+ * `context`: A string indicating the context which the tab is opened in.
+   Please note that the value is just guessed by TST, not provided by Firefox - sometimes it maybe wrong.
+   Possible values:
+   * `newtab-command`: Opened by Ctrl-T, "new tab" button in Firefox's tab bar, etc.
+   * `with-opener`: Opened from a link or script in the active tab, or opened with `openerTabId` attribute given by someone.
+   * `duplicated`: Opened as a duplicated tab of an existing tab.
+   * `from-pinned`: Opened from a pinned tab.
+   * `from-external`: Opened by something other application, external of Firefox.
+   * `website-same-to-active-tab`: Opened with a URL of the website same to the active tab, e.g. from a bookmark, the address bar, or something.
+   * `from-about-addons`: AMO webpages opened from the addon manager.
+   * `unknown`: All other cases.
+
+If any addon responds to the message with a boolean value `true`, TST's handling will be canceled.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-handle-newtab':
+          if (message.context == 'newtab-command') {
+            // something operation to handle new tab opened by Ctrl-T or something way.
+            return Promise.resolve(true);
+          }
+          return;
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
+Please note that you may also need to [suppress autofixing of tree structure for moved tabs](#suppress-autofixing-of-tree-structure-for-moved-tabs) to prevent auto-attaching of the new tab by TST.
+
 
 ### Suppress unintentional focus change by TST
 
