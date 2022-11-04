@@ -568,6 +568,26 @@ tab-label.overflow.rtl {
 }
 ```
 
+### Show page url beside title
+
+```css
+tab-item:not(.faviconized)::after {
+  bottom: 0;
+  content: attr(data-current-uri);
+  font-size: 90%;
+  left: calc(var(--tab-margin-left) + var(--tab-indent) + (var(--favicon-size) * 2)); /* margin + indent + twisty + favicon */
+  opacity: 0.75;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  text-align: left;
+  text-overflow: "..";
+  white-space: pre;
+}
+```
+
+
 
 ## Tab numbering and counting
 
