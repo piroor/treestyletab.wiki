@@ -1278,7 +1278,7 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 ## Reduce minimum width of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
 
 ```css
-#sidebar {
+#sidebar-box {
   min-width: 100px !important;
 }
 ```
@@ -1333,7 +1333,7 @@ Note: this will also hide link title tooltips in web pages also.
 }
 
 /* Sidebar min and max width removal */
-#sidebar {
+#sidebar-box {
     max-width: none !important;
     min-width: 0px !important;
 }
