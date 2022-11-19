@@ -1305,8 +1305,8 @@ Note: this will also hide link title tooltips in web pages also.
 /*Collapse in default state and add transition*/
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   overflow: hidden;
-  min-width: 40px;
-  max-width: 40px;
+  min-width: 40px !important;
+  max-width: 40px !important;
   transition: all 0.2s ease;
   border-right: 1px solid #0c0c0d;
   z-index: 2;
