@@ -1193,6 +1193,17 @@ If you place buttons in the tab bar, before you execute this code, the bar and b
   visibility: collapse !important;
 }
 ```
+altered css-code for firefox version 106+
+```css
+#tabbrowser-tabs {
+visibility: collapse !important;
+min-height: 0 !important;
+}
+
+tab{
+display:none!important;
+}
+```
 
 ### Show title of current tab at the top of the window instead
 
