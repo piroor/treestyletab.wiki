@@ -1452,8 +1452,19 @@ tab-item.muted {
     opacity: 0.5;
 }
 
+/* Fixes tab spacing getting recalculated, unfortunately cannot be made dynamic.
+   Will break if you open more than --max-visual-indent deep tabs and just display
+   them flatly since we cannot calculate how deep it is dynamically :/ */
 :root {
-    --custom-indent: 12px;
+  --custom-indent: 8px;
+  --max-visual-indent: 15
+}
+
+tab-item tab-item-substance {
+  margin-left: calc(var(--custom-indent) * var(--max-visual-indent)) !important;
+}
+tab-item[data-level][data-level="0"] tab-item-substance {
+  margin-left: 0px !important;
 }
 tab-item[data-level][data-level="1"] tab-item-substance {
   margin-left: var(--custom-indent) !important;
@@ -1478,6 +1489,27 @@ tab-item[data-level][data-level="7"] tab-item-substance {
 }
 tab-item[data-level][data-level="8"] tab-item-substance {
   margin-left: calc(var(--custom-indent) * 8) !important;
+}
+tab-item[data-level][data-level="9"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 9) !important;
+}
+tab-item[data-level][data-level="10"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 10) !important;
+}
+tab-item[data-level][data-level="11"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 11) !important;
+}
+tab-item[data-level][data-level="12"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 12) !important;
+}
+tab-item[data-level][data-level="13"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 13) !important;
+}
+tab-item[data-level][data-level="14"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 14) !important;
+}
+tab-item[data-level][data-level="15"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 15) !important;
 }
 
 /* Better alignment of tabs when collapsed */
