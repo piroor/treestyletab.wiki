@@ -1,4 +1,4 @@
-Tree Style Tab has only few numbers of options UI about appearance, but you can customize TST's UI with CSS. (Please note that new options won't be added if it is easily possible with CSS.)
+Tree Style Tab only has a few options for UI appearance, but you can further customize its UI with CSS. (Please note that new options won't be added if they are easily done with CSS.)
 
 <!--ToC-->
 * [For version 2.0 and later](#for-version-20-and-later)
