@@ -1452,30 +1452,37 @@ tab-item.muted {
     opacity: 0.5;
 }
 
-/* Better alignment of Favicons when collapsed */
-tab-item[data-level][data-level="0"] tab-item-substance {
-  margin-left: 2% !important;
+:root {
+    --custom-indent: 12px;
 }
 tab-item[data-level][data-level="1"] tab-item-substance {
-  margin-left: 4% !important;
+  margin-left: var(--custom-indent) !important;
 }
 tab-item[data-level][data-level="2"] tab-item-substance {
-  margin-left: 6% !important;
+  margin-left: calc(var(--custom-indent) * 2) !important;
 }
 tab-item[data-level][data-level="3"] tab-item-substance {
-  margin-left: 8% !important;
+  margin-left: calc(var(--custom-indent) * 3) !important;
 }
 tab-item[data-level][data-level="4"] tab-item-substance {
-  margin-left: 10% !important;
+  margin-left: calc(var(--custom-indent) * 4) !important;
 }
 tab-item[data-level][data-level="5"] tab-item-substance {
-  margin-left: 12% !important;
+  margin-left: calc(var(--custom-indent) * 5) !important;
 }
 tab-item[data-level][data-level="6"] tab-item-substance {
-  margin-left: 14% !important;
+  margin-left: calc(var(--custom-indent) * 6) !important;
 }
 tab-item[data-level][data-level="7"] tab-item-substance {
-  margin-left: 16% !important;
+  margin-left: calc(var(--custom-indent) * 7) !important;
+}
+tab-item[data-level][data-level="8"] tab-item-substance {
+  margin-left: calc(var(--custom-indent) * 8) !important;
+}
+
+/* Better alignment of tabs when collapsed */
+:root:not(:hover) tab-item tab-item-substance {
+ 	margin-left: 0px !important;
 }
 ```
 
