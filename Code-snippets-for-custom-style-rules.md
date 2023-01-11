@@ -795,6 +795,26 @@ Any image data icon:
 }
 ```
 
+Emoji:
+
+```css
+/* icons in the sidebar (only for group tabs with specific title) */
+tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon .favicon-builtin {
+  display: none;
+}
+tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon::before {
+  content: "🛒";
+  font-size: 16px;
+}
+
+/* header icon in the group tab's content area (for all group tabs) */
+:root.group-tab h1::before {
+  background: transparent;
+  content: "🛒";
+  mask: none;
+}
+```
+
 ## New tab button
 
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
