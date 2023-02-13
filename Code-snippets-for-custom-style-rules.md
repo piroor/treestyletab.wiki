@@ -39,6 +39,7 @@ Tree Style Tab only has a few options for UI appearance, but you can further cus
     * [Hide the favicon on all tabs #2809](#hide-the-favicon-on-all-tabs-2809)
     * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
     * [Change favicon for "group tab"'s folder icon](#change-favicon-for-group-tabs-folder-icon)
+    * [Hide the "unread" dot 3290](#hide-the-unread-dot-3290)
   * [New tab button](#new-tab-button)
     * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
     * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
