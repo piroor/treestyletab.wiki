@@ -815,6 +815,14 @@ tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"]
 }
 ```
 
+### Hide the "unread" dot [3290](https://github.com/piroor/treestyletab/issues/3290)
+```
+/* Remove unread dot */
+tab-favicon::before {
+  background-image: none;
+}
+```
+
 ## New tab button
 
 ### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
