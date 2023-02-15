@@ -472,6 +472,7 @@ This colors a tab based on its container's color.
 ```
 
 ### Container icon instead of colored line for tab [#2857](https://github.com/piroor/treestyletab/issues/2857)
+You can find more icon names in the [official Firefox source code](https://searchfox.org/mozilla-central/source/browser/components/contextualidentity/content/usercontext.css).
 
 ```css
 tab-item:not(.faviconized) .contextual-identity-marker {
