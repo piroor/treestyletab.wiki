@@ -1747,11 +1747,14 @@ TST automatically expands collapsed tree by default, when the parent tab itself 
   * On TST 3.4.5 and later, a corresponding [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst) notification will be sent after this notification.
 * A message with the type `try-expand-tree-from-long-press-ctrl-key` will be notified, when the Ctrl (Control) key is pressed for a while when you are switching tabs with Ctrl-Tab/Ctrl-Shift-Tab.
 * A message with the type `try-expand-tree-from-end-tab-switch` will be notified, when the Ctrl (Control) key is released after tab switching with Ctrl-Tab/Ctrl-Shift-Tab.
+* A message with the type `try-expand-tree-from-expand-command` will be notified when "Expand this Tree recursively" context menu (or shortcut) command is invoked. (on TST 3.9.13 and later)
+* A message with the type `try-expand-tree-from-expand-all-command` will be notified when "Expand All" context menu (or shortcut) command is invoked. (on TST 3.9.13 and later)
 
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the focused tab.
  * `focusDirection` (available only for `try-expand-tree-from-focused-collapsed-tab`, on TST 3.4.5 and later): A number indicating the guessed focus direciton. `-1` means "focus from a following tab by Ctrl-Shift-Tab", `1` means "focus from a preceding tab by Ctrl-Tab".
+ * `recursivelyExpanded` (available only for `try-expand-tree-from-expand-command`, on TST 3.9.13 and later): A boolean indicating that the notified tab is expanded recursively. In other words, `false` means that the context menu (or shortcut) command "Expand this Tree recursively" is invoked on the notified tab.
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (expanding the tree) will be canceled.
 For example:
@@ -2014,6 +2017,8 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`try-collapse-tree-from-other-expansion`](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
 * [`try-expand-tree-from-attached-child`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-end-tab-switch`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-expand-tree-from-expand-command`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-expand-tree-from-expand-all-command`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-bundled-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
