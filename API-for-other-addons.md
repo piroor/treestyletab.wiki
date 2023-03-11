@@ -842,6 +842,7 @@ For example:
 ```javascript
 let parentTab = await browser.runtime.sendMessage(TST_ID, {
   type: 'group-tabs',
+  title: 'New Group', // optional, title of the created group tab (available on TST 3.9.13 and later)
   tabs: [1, 2, 3] // required, array of tabs.Tab.id or alias
 });
 ```
