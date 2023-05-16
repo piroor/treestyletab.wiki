@@ -68,6 +68,7 @@ Tree Style Tab only has a few options for UI appearance, but you can further cus
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
     * [Move Minimize/Restore/Close window buttons to the right of Hamburger menu (after hiding horizontal tabs)](#move-minimizerestoreclose-window-buttons-to-the-right-of-hamburger-menu-after-hiding-horizontal-tabs)
     * [Hide top bar and move close, minimize, restore buttons to top left (MacOS Big Sur, Firefox 89+)](#hide-top-bar-and-move-close-minimize-restore-buttons-to-top-left-macos-big-sur-firefox-89) 
+  * [Move the sidebar header to the bottom of the sidebar](#move-the-sidebar-header-to-the-bottom-of-the-sidebar)
   * [Hide the "Tree Style Tab" header at the top of the sidebar](#hide-the-tree-style-tab-header-at-the-top-of-the-sidebar)
     * [For only Tree Style Tab sidebar #1397](#for-only-tree-style-tab-sidebar-1397)
     * [For all sidebars #1373](#for-all-sidebars-1373)
