@@ -1,6 +1,6 @@
 Tree Style Tab only has a few options for its appearance, but you can further customize its UI with CSS. 
 
-CSS customization is split between customizing [within the sidebar](#for-version-20-and-later) (via this extension's preferences) and [the surrounding container](#for-userchromecss) (via userChrome.css).
+Due to browser limitations, CSS customization is split between customizing [within the sidebar](#for-version-20-and-later) (via this extension's preferences) and [the surrounding container](#for-userchromecss) (via userChrome.css).
 
 (Please note that new options won't be added if they are easily done with CSS.)
 
