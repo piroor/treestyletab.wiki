@@ -53,7 +53,7 @@ CSS rules in userChrome.css refer to the background process of the page. Inspect
 
 CSS via the extension preferences may only affect the content inside the sidebar, and rules must refer to the internals of the sidebar. Inspecting this is not possible in the normal Web Inspector. Instead, [follow these instructions to do so.](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-sidebar)
 
-This wiki has a large amount of user-contributed CSS snippets. They may be found [here](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#for-version-20-and-later).
+Instructions for loading CSS for the sidebar internals [may be found here](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#for-version-20-and-later).
 
 <details>
 <summary> Example configuration </summary>
@@ -84,3 +84,7 @@ This wiki has a large amount of user-contributed CSS snippets. They may be found
 ```
 
 </details>
+
+---
+
+This wiki has a large amount of user-contributed CSS snippets. They may be found [here](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules).
