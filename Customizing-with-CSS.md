@@ -6,9 +6,7 @@ Custom CSS is split into two locations:
 
 ## userChrome.css
 
-CSS in userChrome.css may affect the sidebar surrounding the tree view, as well as any other part of the browser UI (for example: the regular tab bar). 
-
-It must be enabled manually. [Follow the instructions here to do so.](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#for-userchromecss)
+CSS in userChrome.css may affect the sidebar surrounding the tree view, as well as any other part of the browser UI (for example: the regular tab bar). It must be enabled manually. [Follow the instructions here to do so.](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#for-userchromecss)
 
 CSS rules in userChrome.css refer to the background process of the page. Inspecting this is not possible in the normal Web Inspector. Instead, [follow these instructions to do so.](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-background-page-master-process)
 
