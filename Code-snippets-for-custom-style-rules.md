@@ -546,7 +546,7 @@ tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
 ### Wrap tab titles (instead of cropping) [#2929](https://github.com/piroor/treestyletab/issues/2929)
 
 ```css
-tab-item tab-label {
+tab-item:not(.collapsed) tab-label {
   overflow: unset;
   white-space: unset;
 }
