@@ -14,6 +14,7 @@ CSS customization is split between customizing [within the sidebar](#for-version
     * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
   * [Tab](#tab)
     * [Change tab margin](#change-tab-margin)
+    * [Change tab indentation #3081](#change-tab-indentation-3081)
     * [Change tab border](#change-tab-border)
     * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
     * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
