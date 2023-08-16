@@ -285,6 +285,14 @@ tab-item {
 }
 ```
 
+### Change tab indentation [#3081](https://github.com/piroor/treestyletab/issues/3081)
+
+To change how far subtrees are indented, it is possible to override the indentation depth calculation. Eg. for half of the normal indentation, use this:
+```css
+:root.left tab-item-substance {
+	margin-left: calc(var(--tab-margin-left) + var(--tab-indent) * 0.5);
+}
+```
 
 ### Change tab border
 
