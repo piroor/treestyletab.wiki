@@ -1739,7 +1739,7 @@ This notification won't be delivered if it happens on a private window and [your
 
 This API is available on TST 3.3.7 or later.
 
-TST automatically expands collapsed tree by default, when the parent tab itself or any collapsed descendant gets focused. This behavior can be canceled by another addon.
+TST automatically expands existing collapsed trees by default on some situations. This behavior can be canceled by another addon.
 
 * A message with the type `try-expand-tree-from-focused-parent` will be notified, when a parent tab with collapsed children gets focused.
 * A message with the type `try-expand-tree-from-focused-bundled-parent` will be notified, when a parent tab with collapsed children gets pseudo focus with corresponding focused pinned tab.
@@ -1785,11 +1785,16 @@ These notifications won't be delivered if they happen on a private window and [y
 
 This API is available on TST 3.8.22 or later.
 
-TST automatically collapses other trees by default, when a collapsed tree gets focused and it become expanded. This behavior can be canceled by another addon.
+TST automatically collapses existing expanded trees by default on some situations. This behavior can be canceled by another addon.
 
-On such a situation, a message with the type `try-collapse-tree-from-other-expansion` will be notified. Here is a list of properties the message object has:
+* A message with the type `try-collapse-tree-from-other-expansion` will be notified when a collapsed tree gets focused and it become expanded.
+* A message with the type `try-collapse-tree-from-collapse-command` will be notified when "Collapse this Tree recursively" context menu (or shortcut) command is invoked. (on TST 3.9.17 and later)
+* A message with the type `try-collapse-tree-from-collapse-all-command` will be notified when "Collapse All" context menu (or shortcut) command is invoked. (on TST 3.9.17 and later)
+
+Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the parent tab going to be collapsed.
+ * `recursivelyExpanded` (available only for `try-collapse-tree-from-collapse-command`, on TST 3.9.15 and later): A boolean indicating that the notified tab is collapsed recursively. In other words, `false` means that the context menu (or shortcut) command "Collapse this Tree recursively" is invoked on the notified tab.
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (collapsing the tree) will be canceled.
 For example:
@@ -2016,10 +2021,12 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
 * [`try-collapse-tree-from-other-expansion`](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
+* [`try-collapse-tree-from-collapse-all-command`](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
+* [`try-collapse-tree-from-collapse-command`](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
 * [`try-expand-tree-from-attached-child`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-end-tab-switch`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
-* [`try-expand-tree-from-expand-command`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-expand-all-command`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
+* [`try-expand-tree-from-expand-command`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-bundled-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-collapsed-tab`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
 * [`try-expand-tree-from-focused-parent`](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
