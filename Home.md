@@ -1,5 +1,6 @@
 # For users
 
+* [[Helper addons extending functionality of TST]]
 * [[Customizing with CSS]]
 * [[How to inspect tree of tabs]]
 * [[Code snippets for custom style rules]]
