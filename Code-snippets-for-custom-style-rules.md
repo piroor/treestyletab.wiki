@@ -834,6 +834,8 @@ tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"]
 ### Hide the "unread" dot [3290](https://github.com/piroor/treestyletab/issues/3290)
 ```
 /* Remove unread dot */
+tab-item.faviconized.unread:not(.active)
+tab-item-substance:not(:hover) 
 tab-favicon::before {
   background-image: none;
 }
