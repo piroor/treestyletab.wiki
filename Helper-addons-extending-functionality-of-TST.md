@@ -30,5 +30,6 @@ Some extend the behavior of TST's sidebar panel:
 * [TST Fade Old Tabs](https://addons.mozilla.org/firefox/addon/tst-fade-old-tabs/) sorts all tabs in 3 categories – 'recent', 'older' and 'oldest' by latest visit time, and applies different opacity to them.
 * [TST Colorize Tabs](https://addons.mozilla.org/firefox/addon/tst-colorize-tabs/) allows to set individual color for each tab in order to highlight it.
 * [TST New Tabs First](https://addons.mozilla.org/firefox/addon/tst-new-tabs-first/) puts a newly opened root level at the top of the sidebar.
+* [TST insert as next root sibling](https://addons.mozilla.org/en-US/firefox/addon/tst-insert-as-next-sibling/) put the new tab as the next root sibling in the tree.
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) marks frequently visited tabs as favorites and quickly navigate between them using hotkeys.
 * [TST Folder Expand Collapse](https://addons.mozilla.org/firefox/addon/tst-folder-expand-collapse/) allows to collapse/expand "group tab"'s subtree by single click, without activating the tab.
