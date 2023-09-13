@@ -3,7 +3,7 @@
 * [Multiple Tab Handler](https://addons.mozilla.org/firefox/addon/multiple-tab-handler/) タブの長押しで、タブの複数選択を開始できるようになります。また、クローズボックスの長押しで複数のタブをまとめて閉じることもできます。
 * [TST Bookmarks Subpanel](https://addons.mozilla.org/firefox/addon/tst-bookmarks-subpanel/) TSTのサイドバーの下側に「ブックマーク」サイドバーパネルの小型版を表示します。
 * [TST More Tree Commands](https://addons.mozilla.org/firefox/addon/tst-more-tree-commands/) TSTのツリーを操作するためのコンテキストメニュー及びキーボードショートカット用コマンドを提供します。
-* [TST Active Tab in Collapsed Tree](https://addons.mozilla.org/firefox/addon/tst-active-tab-in-collapsed-tr/) 折りたたんだツリーの親タブについて、<a href="https://github.com/piroor/treestyletab/issues/2192">そのツリーの中で最後にアクティブだったタブへの参照を表示します</a>。
+* [TST Active Tab in Collapsed Tree](https://addons.mozilla.org/firefox/addon/tst-active-tab-in-collapsed-tr/) 折りたたんだツリーの親タブについて、[そのツリーの中で最後にアクティブだったタブへの参照を表示します](https://github.com/piroor/treestyletab/issues/2192)。
 * [TST Active Tab on Scroll Bar](https://addons.mozilla.org/firefox/addon/tst-active-tab-on-scroll-bar/) スクロールバー上に、アクティブなタブの位置を示すマーカーを表示します。
 * [TST Auto Group Tabs](https://addons.mozilla.org/firefox/addon/tst-auto-group-tabs/) 新しく開かれたタブを様々な条件でグループ化します。
 * [TST Lock Tree Collapsed](https://addons.mozilla.org/firefox/addon/tst-lock-tree-collapsed/) ツリーを折りたたんだ状態に固定できるようにします。（この機能はTST 3.3.0～3.3.6の組み込みの機能でしたが、分離されました）
