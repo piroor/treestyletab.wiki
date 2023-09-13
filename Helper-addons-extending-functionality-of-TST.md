@@ -1,3 +1,5 @@
+([日本語版](https://github.com/piroor/treestyletab/wiki/TST%E3%81%AE%E6%A9%9F%E8%83%BD%E3%82%92%E6%8B%A1%E5%BC%B5%E3%81%99%E3%82%8B%E3%82%A2%E3%83%89%E3%82%AA%E3%83%B3))
+
 TST provides an [API for other extensions](https://github.com/piroor/treestyletab/wiki/API-for-other-addons).
 Some extend the behavior of TST's sidebar panel:
 
