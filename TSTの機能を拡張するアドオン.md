@@ -1,3 +1,5 @@
+([English Version](https://github.com/piroor/treestyletab/wiki/Helper-addons-extending-functionality-of-TST))
+
 TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wiki/API-for-other-addons)を提供しています。以下は、TSTのサイドバーパネルの機能を拡張する既知のアドオンの一覧です。
 
 ## piro_or（TST作者）によるアドオン
