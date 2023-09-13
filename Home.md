@@ -1,6 +1,6 @@
 # For users
 
-* [[Helper addons extending functionality of TST]]
+* [[Helper addons extending functionality of TST]] / [[TSTの機能を拡張するアドオン]]
 * [[Customizing with CSS]]
 * [[How to inspect tree of tabs]]
 * [[Code snippets for custom style rules]]
