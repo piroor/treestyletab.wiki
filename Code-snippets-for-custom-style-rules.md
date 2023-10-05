@@ -69,6 +69,7 @@ CSS customization is split between customizing [within the sidebar](#for-version
 * [For userChrome.css](#for-userchromecss)
   * [On Firefox 69 and later](#on-firefox-69-and-later)
   * [Hide horizontal tabs at the top of the window #1349, #1672, #2147](#hide-horizontal-tabs-at-the-top-of-the-window-1349-1672-2147)
+    * [Only hide horizontal tabs if Tree Style Tabs sidebar is visible](#only-hide-horizontal-tabs-if-tree-style-tabs-sidebar-is-visible)
     * [slightly better/worse option for hiding tabs, depending on what you want.](#slightly-betterworse-option-for-hiding-tabs-depending-on-what-you-want)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
     * [Move Minimize/Restore/Close window buttons to the right of Hamburger menu (after hiding horizontal tabs)](#move-minimizerestoreclose-window-buttons-to-the-right-of-hamburger-menu-after-hiding-horizontal-tabs)
@@ -1227,6 +1228,17 @@ If you still see a single, fine white line where the tabs used to be, you can re
 ```css
 #main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar .titlebar-spacer {
         border-inline-end: none;
+}
+```
+
+### Only hide horizontal tabs if Tree Style Tabs sidebar is visible
+
+Displays the horizontal tab bar if, for example, no sidebar or the history sidebar is displayed instead of TST.
+
+```css
+/* Only works in Firefox if layout.css.has-selector.enabled is set to true in about:config . */
+html#main-window body:has(#sidebar-box[sidebarcommand=treestyletab_piro_sakura_ne_jp-sidebar-action]) #TabsToolbar {
+  visibility: collapse !important;
 }
 ```
 
