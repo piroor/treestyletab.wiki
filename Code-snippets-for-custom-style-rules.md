@@ -1237,7 +1237,7 @@ Displays the horizontal tab bar if, for example, no sidebar or the history sideb
 
 ```css
 /* Only works in Firefox if layout.css.has-selector.enabled is set to true in about:config . */
-html#main-window body:has(#sidebar-box[sidebarcommand=treestyletab_piro_sakura_ne_jp-sidebar-action]) #TabsToolbar {
+html#main-window body:has(#sidebar-box[sidebarcommand=treestyletab_piro_sakura_ne_jp-sidebar-action][checked=true]) #TabsToolbar {
   visibility: collapse !important;
 }
 ```
