@@ -118,6 +118,12 @@ This way will help you to send very large number of messages with better perform
 
 [Here is a boilerplate to implement your custom helper addon for TST.](https://github.com/piroor/treestyletab/blob/trunk/doc/boilerplate-helper-background.js)
 
+This page explains most APIs but some specific APIs are explained in sub pages:
+
+* [[SubPanel API]]
+* [[Extra Tab Contents API]]
+* [[Fake Context Menu API]]
+
 ## Register and unregister your addon to TST
 
 ### Register and unregister
