@@ -79,6 +79,8 @@ If you set different contents to a same tab, existing contents are updated to ne
 * If you give *an identifier for each element via the `id` attribute*, it will help TST to apply changes with less steps.
   * Currently the namespace of `id` is shared with other helper addons which uses Tab Extra Contents API. So Firefox may report error to the browser console from duplicated `id`s. To avoid this concern, an alternative attribute `anonid` (named from `anonymous-id`) is available.
 * It is recommended to *keep DOM structure, change only attributes and text contents* for more performance.
+* On TST 4.0 and later, *inserted extra contents will be cleared when the tab goes away from the viewport*.
+  You'll need to listen [the `tabs-rendered` notification message type](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#when-one-or-more-tabs-are-renderedun-rendered) to restore extra contents to tabs re-appear in the viewport.
 
 
 ## Insert extra contents to all tabs automatically
