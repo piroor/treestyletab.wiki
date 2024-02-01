@@ -105,6 +105,28 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 You'll receive returned value from TST APIs as a promise.
 
+On TST 4.0 and later, you can send multiple messages at once to reduce cross-addon messagings, like as:
+
+```javascript
+const TST_ID = 'treestyletab@piro.sakura.ne.jp';
+let responses = await browser.runtime.sendMessage(TST_ID, {
+  messages: [
+    { type: 'get-tree',
+      tabId: 1 },
+    { type:  'set-extra-contents',
+      tabId: 2,
+      place: 'tab-indent',
+      contents: ... },
+    { type:  'set-extra-contents',
+      tabId: 3,
+      place: 'tab-behind',
+      contents: ... },
+  ],
+});
+```
+
+You'll get an array of responses for sent messages.
+
 On TST 3.5.4 and later, [`browser.runtime.connect()`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connect) is also available to send messages if you don't need responses. For example:
 
 ```javascript
@@ -115,6 +137,7 @@ TSTConnection.postMessage({
 ```
 
 This way will help you to send very large number of messages with better performance.
+And of couse you can send multiple messages at once with this method, like as the previous example, on TST 4.0 and later.
 
 [Here is a boilerplate to implement your custom helper addon for TST.](https://github.com/piroor/treestyletab/blob/trunk/doc/boilerplate-helper-background.js)
 
