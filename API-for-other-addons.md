@@ -55,6 +55,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When any context menu item is clicked](#when-any-context-menu-item-is-clicked)
   * [When the context menu is opened and closed](#when-the-context-menu-is-opened-and-closed)
   * [When the TST finishes its handling for a newly opened tab](#when-the-tst-finishes-its-handling-for-a-newly-opened-tab)
+  * [When one or more tabs are rendered/un-rendered](#when-one-or-more-tabs-are-renderedun-rendered)
   * [When a tab is clicked](#when-a-tab-is-clicked)
   * [When the new tab button is clicked](#when-the-new-tab-button-is-clicked)
   * [When the non-tab area is clicked](#when-the-non-tab-area-is-clicked)
@@ -1475,7 +1476,9 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 
 This API is available on TST 3.8.24 or later.
 
-When a tab is opened by TST or others, TST handles it and attaches to existing tree based on its context or doesn't. After all handling by TST is finished, a notification message with the type `new-tab-processed` will be delivered to listeners. The message object will have properties:
+When a tab is opened by TST or others, TST handles it and attaches to existing tree based on its context or doesn't.
+After all handling by TST is finished, a notification message with the type `new-tab-processed` will be delivered to listeners.
+Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the tab newly opened.
  * `restored`: A boolean, indicating the tab is restored from session information (ex. Ctrl-Shift-T) or not.
@@ -1487,9 +1490,19 @@ This will help you to implement something helper addon working for new tabs open
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When one or more tabs are rendered/un-rendered
+
+This API is available on TST 4.0 and later.
+
+For better performance, only in-viewport tabs are actually rendered, and they are un-rendered when they go away from the viewport, on TST 4.0 and later.
+Notification message with types `tabs-rendered` or `tabs-unrendered` will be delivered to listeners, when rendered status of one or more tabs are changed.
+Here is a list of properties the message object has:
+
+ * `tabs`: An array of [tree items](#data-format) corresponding to the tabs newly rendered or un-rendered.
+
 ### When a tab is clicked
 
-Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be notified, when any tab is clicked (or double-clicked).
+Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be delivered to listeners, when any tab is clicked (or double-clicked).
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
