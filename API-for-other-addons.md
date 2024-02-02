@@ -1002,6 +1002,7 @@ It is an array of objects with following properties:
 * `parent`: An integer, indicating the index of its parent tab. For more details see the description below.
 * `collapsed`: A boolean, indicating that its subtree is collapsed (`true`) or expanded (`false`).
 * `id`: The ID string internally used by TST. It is different from `Tab.id` generally used in WebExtensions APIs. This is exposed for internal use, so you should ignore it.
+* `rendered`: A boolean, indicating to get only tabs rendered in the viewport (`true`) or all tabs (`false`). See also descriptions about [`tabs-rendered`/`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered). (Note: this property is available on TST 4.0 and later.)
 
 It is little hard to describe what the value of `parent` means.
 For example assume that given tabs have a tree structure like this:
