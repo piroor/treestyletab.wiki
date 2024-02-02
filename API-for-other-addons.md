@@ -1002,7 +1002,6 @@ It is an array of objects with following properties:
 * `parent`: An integer, indicating the index of its parent tab. For more details see the description below.
 * `collapsed`: A boolean, indicating that its subtree is collapsed (`true`) or expanded (`false`).
 * `id`: The ID string internally used by TST. It is different from `Tab.id` generally used in WebExtensions APIs. This is exposed for internal use, so you should ignore it.
-* `rendered`: A boolean, indicating to get only tabs rendered in the viewport (`true`) or all tabs (`false`). See also descriptions about [`tabs-rendered`/`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered). (Note: this property is available on TST 4.0 and later.)
 
 It is little hard to describe what the value of `parent` means.
 For example assume that given tabs have a tree structure like this:
@@ -1163,8 +1162,8 @@ For descriptions, now we assume that there a set of tabs with tree structure:
      * Tab B-a (id:3)
      * Tab B-b (id:4, collapsed)
        * Tab B-b-1 (id:5)
-   * Tab C (id:6, collapsed)
-     * Tab C-a (id:7)
+   * Tab C (id:6, collapsed, out of the viewport)
+     * Tab C-a (id:7, out of the viewport)
 
 ### Get tree information for specific single tab
 
@@ -1297,6 +1296,30 @@ This is because the wildcard `*` always collects tree information from *all tabs
 If you don't need such duplicated information, see the previous section.
 
 If you omit the `window` parameter, tabs in the last focused window will be returned.
+
+### Get tree information for only rendered tabs
+
+For better performance, only in-viewport tabs are actually rendered, and they are un-rendered when they go away from the viewport, on TST 4.0 and later.
+You can get tree information for already rendered tabs with a boolean parameter `rendered: true`, for example:
+
+```javascript
+let tabs = await browser.runtime.sendMessage(TST_ID, {
+  type:   'get-tree',
+  window: 1,
+  tabs:   '*',
+  rendered: true,
+});
+/* tabs =>
+[
+  { id: 1, ... }, // pinned tabs are always rendered
+  { id: 2, ... },
+  { id: 3, ... },
+  { id: 4, ... },
+  // id=5 tab is not rendered because it is under a collapsed tree
+  // id=6 and id=7 are out of the viewport
+]
+*/
+```
 
 ## Override reaction for mouse wheel rotation on the vertical tab bar
 
