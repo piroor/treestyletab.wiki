@@ -43,6 +43,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Get tree information for specific multiple tabs](#get-tree-information-for-specific-multiple-tabs)
   * [Get tree information for all tabs in a specific window](#get-tree-information-for-all-tabs-in-a-specific-window)
   * [Get tree information for all tabs in a window, as a flat array](#get-tree-information-for-all-tabs-in-a-window-as-a-flat-array)
+  * [Get tree information for only rendered tabs](#get-tree-information-for-only-rendered-tabs)
 * [Override reaction for mouse wheel rotation on the vertical tab bar](#override-reaction-for-mouse-wheel-rotation-on-the-vertical-tab-bar)
   * [Stop and restart scrolling of the tab bar](#stop-and-restart-scrolling-of-the-tab-bar)
   * [Messages notified by mouse wheel rotation](#messages-notified-by-mouse-wheel-rotation)
