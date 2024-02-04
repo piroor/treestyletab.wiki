@@ -2086,6 +2086,8 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tab-mouseout`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseover`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseup`](#when-a-tab-is-clicked)
+* [`tabs-rendered`](#when-one-or-more-tabs-are-renderedun-rendered)
+* [`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tree-attached`](#when-tree-structure-is-modified)
 * [`tree-collapsed-state-changed`](#when-tree-is-collapsed-or-expanded)
 * [`tree-detached`](#when-tree-structure-is-modified)
