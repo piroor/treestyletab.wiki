@@ -3,6 +3,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
 
 <!--ToC-->
 * [Abstract](#abstract)
+* [Detecting version of TST itself](#detecting-version-of-tst-itself)
 * [Register and unregister your addon to TST](#register-and-unregister-your-addon-to-tst)
   * [Register and unregister](#register-and-unregister)
     * [Basics](#basics)
@@ -148,6 +149,18 @@ This page explains most APIs but some specific APIs are explained in sub pages:
 * [[SubPanel API]]
 * [[Extra Tab Contents API]]
 * [[Fake Context Menu API]]
+
+## Detecting version of TST itself
+
+TST 4.0 and later supports a message type `get-version`.
+Example usage:
+
+```javascript
+let TSTVersion = await browser.runtime.sendMessage(TST_ID, { type: 'get-version' });
+// TSTVersion = "4.0.1" or something string if responded, otherwise `null` will be got.
+```
+
+You'll get `null` response if the version of TST is older than 4.0, so you can deactivate some features if it depends on lately versions of TST but not updated yet on the runtime environment.
 
 ## Register and unregister your addon to TST
 
@@ -2065,6 +2078,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`extra-contents-mouseup`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API#handle-events-on-extra-contents)
 * [`fake-contextMenu-shown`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item) (for backward compatibility)
 * [`fake-contextMenu-click`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#handle-click-event-on-menu-item) (for backward compatibility)
+* [`get-version`](#detecting-version-of-tst-itself)
 * [`new-tab-button-clicked`](#when-the-new-tab-button-is-clicked)
 * [`new-tab-button-mousedown`](#when-the-new-tab-button-is-clicked)
 * [`new-tab-button-mouseup`](#when-the-new-tab-button-is-clicked)
