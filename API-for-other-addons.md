@@ -245,7 +245,7 @@ After your addon is successfully registered, it will receive messages from TST v
 
 #### Bulk messages from TST
 
-For better performance, TST 4.0 and later may send multiple messages in bulk, if you registered your addon with the flag `allowBulkMessaging: true`.
+For better performance, TST 4.0 and later may send multiple messages with [some one-way notification types](https://github.com/piroor/treestyletab/blob/700fecef268e9ed5124a8a9c6b749b6d3d51f93c/webextensions/common/tst-api.js#L180-L204) in bulk, if you registered your addon with the flag `allowBulkMessaging: true`.
 You'll receive a bulk messages as an object containing a property `messages`, and `messages` will be an array of regular notification messages.
 Here is an example to handle bulk messages:
 
