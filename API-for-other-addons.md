@@ -250,6 +250,22 @@ You'll receive a bulk messages as an object containing a property `messages`, an
 Here is an example to handle bulk messages:
 
 ```javascript
+async function registerToTST() {
+  try {
+  let result = await browser.runtime.sendMessage(TST_ID, {
+    type: 'register-self',
+    name: browser.i18n.getMessage('extensionName'),
+    icons: browser.runtime.getManifest().icons,
+    ...
+    allowBulkMessaging: true, // IMPORTANT!
+    ...
+  });
+  }
+  catch(e) {
+  }
+}
+registerToTST();
+
 function onMessageExternal(message, sender) {
   switch (sender.id) {
     case TST_ID:
