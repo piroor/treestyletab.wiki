@@ -9,6 +9,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
     * [Basics](#basics)
     * [Auto re-registering on the startup of TST](#auto-re-registering-on-the-startup-of-tst)
     * [Listening of notification messages](#listening-of-notification-messages)
+    * [Bulk messages from TST](#bulk-messages-from-tst)
     * [Unregister from TST](#unregister-from-tst)
     * [Information in private windows](#information-in-private-windows)
     * [Extra permissions](#extra-permissions)
@@ -182,6 +183,8 @@ async function registerToTST() {
     icons: browser.runtime.getManifest().icons, // { '16': '/path/to/icon.png', 24: '...', ... }
     // The list of listening message types (array of string)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
+    // Accept bulk messages from TST (works on TST 4.0 and later)
+    allowBulkMessaging: true,
     // Extra style rules applied in the sidebar (string, optional)
     style: `
       .tab.unread {
@@ -216,7 +219,7 @@ TST caches IDs of known registered addons and sends a message `ready` to them wh
 For secondary and after startup cases, you should listen the message to re-register your addon safely, like:
 
 ```javascript
-browser.runtime.onMessageExternal.addListener((message, sender) => {
+function onMessageExternal(message, sender) {
   switch (sender.id) {
     case TST_ID:
       switch (message.type) {
@@ -229,7 +232,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
       }
       break;
   }
-});
+}
+browser.runtime.onMessageExternal.addListener(onMessageExternal);
 registerToTST(); // aggressive registration on initial installation
 ```
 
@@ -238,6 +242,31 @@ After your addon is successfully registered, it will receive messages from TST v
 #### Listening of notification messages
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
+
+#### Bulk messages from TST
+
+For better performance, TST 4.0 and later may send multiple messages in bulk, if you registered your addon with the flag `allowBulkMessaging: true`.
+You'll receive a bulk messages as an object containing a property `messages`, and `messages` will be an array of regular notification messages.
+Here is an example to handle bulk messages:
+
+```javascript
+function onMessageExternal(message, sender) {
+  switch (sender.id) {
+    case TST_ID:
+      if (message && message.messages) { // bulk message
+        for (const oneMessage of message.messages) {
+          onMessageExternal(oneMessage, sender);
+        }
+      }
+      switch (message.type) {
+        ...
+      }
+      break;
+  }
+}
+browser.runtime.onMessageExternal.addListener(onMessageExternal);
+```
+
 
 #### Unregister from TST
 
@@ -273,9 +302,10 @@ async function registerToTST() {
   }
 }
 
-browser.runtime.onMessageExternal.addListener((message, sender) => {
+function onMessageExternal(message, sender) {
   switch (sender.id) {
     case TST_ID:
+      ...
       switch (message.type) {
         ...
         case 'wait-for-shutdown': // IMPORTANT!
@@ -284,7 +314,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
       }
       break;
   }
-});
+}
+browser.runtime.onMessageExternal.addListener(onMessageExternal);
 
 registerToTST();
 ```
@@ -309,9 +340,10 @@ const promisedShutdown = new Promise((resolve, reject) => {
   window.addEventListener('beforeunload', () => resolve(true));
 });
 
-browser.runtime.onMessageExternal.addListener((message, sender) => {
+function onMessageExternal(message, sender) {
   switch (sender.id) {
     case TST_ID:
+      ...
       switch (message.type) {
         ...
         case 'wait-for-shutdown':
@@ -320,7 +352,8 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
       }
       break;
   }
-});
+}
+browser.runtime.onMessageExternal.addListener(onMessageExternal);
 ```
 
 Please note that any `wait-for-shutdown` notification won't be sent on TST 3.1.1 and older.
