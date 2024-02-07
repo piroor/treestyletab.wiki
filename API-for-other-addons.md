@@ -245,6 +245,31 @@ After your addon is successfully registered, it will receive messages from TST v
 
 **Note for Tree Style Tab 2.4.17 and later: You should list message types only your addon really requires, via the `listeningTypes` parameter.** Otherwise, TST may change some behaviors of itself to wait responses from external addons. For backward compatibility, all known type messages on TST 2.4.16 (`ready`, `shutdown`, `tab-clicked`, `tab-mousedown`, `tab-mouseup`, `tabbar-clicked`, `tabbar-mousedown`, and `tabbar-mouseup`) will be delivered to your addon if you omit this parameter.
 
+On TST 4.0 and later, you can specify an option `lightTree: true` to minimize messaging cost, like:
+
+```javascript
+async function registerToTST() {
+  try {
+  let result = await browser.runtime.sendMessage(TST_ID, {
+    type: 'register-self',
+    ...
+    listeningTypes: ['tabs-rendered'],
+    lightTree: true,
+    allowBulkMessaging: true, // Recommended to combine this option. See the next section also.
+    ...
+  });
+  }
+  catch(e) {
+    // TST is not available
+  }
+}
+registerToTST();
+```
+
+`tab`, `tabs` and other tab-like properties in notification messages delivered to your addon will become [light tree](#data-format) when you specify this option.
+Huge number tabs (ex. 3000 or more) with full tree format may eat too much RAM while messagings and it may trigger GC too frequently.
+Light tree format expects reducing such performance issues.
+
 #### Bulk messages from TST
 
 For better performance, TST 4.0 and later may send multiple messages with [some one-way notification types](https://github.com/piroor/treestyletab/blob/700fecef268e9ed5124a8a9c6b749b6d3d51f93c/webextensions/common/tst-api.js#L180-L204) in bulk, if you registered your addon with the flag `allowBulkMessaging: true`.
@@ -527,7 +552,8 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
    * `lastDescendant-of-<Integer:id>`:
      the last descendant tab of the specified tab.
  * `senderTab` (TST 2.4.9-): the tab containing the content script which calls the API.
- * `highlighted` (TST 2.6.9-, with Firefox 63 or later) / `multiselected` (TST 2.6.9-, with Firefox 63 or later): multiselected tabs in the last focused window.
+ * `highlighted` (TST 2.6.9-, with Firefox 63 or later) / `multiselected` (TST 2.6.9-, with Firefox 63 or later): multiselected tabs in the specified or last focused window.
+ * `allVisibles` (TST 4.0-): not hidden, not collapsed tabs in the specified or last focused window.
 
 Note:
 
