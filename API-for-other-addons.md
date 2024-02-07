@@ -185,6 +185,8 @@ async function registerToTST() {
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
     // Accept bulk messages from TST (works on TST 4.0 and later)
     allowBulkMessaging: true,
+    // Receive notified messages with light tree (works on TST 4.0 and later)
+    lightTree: true,
     // Extra style rules applied in the sidebar (string, optional)
     style: `
       .tab.unread {
@@ -1146,6 +1148,7 @@ TST API provides ability to get tree information.
 Each tree item is presented as an object with following properties:
 
  * `id`: an integer, the `id` of the tab.
+ * `windowId`: an integer, the `windowId` of the tab.
  * `states`: an array of TST-specific states applied to the tab. Possible values are:
    * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
@@ -1157,37 +1160,64 @@ Each tree item is presented as an object with following properties:
  * `bundledTabId`: the bundled tab's `tabs.Tab.id` (integer). If the tab has no bundled tab, this becomes `-1`. (Note: this property is available on Tree Style Tab 3.2.6 and later.) What the bundled tab is:
    * For a pinned tab, the related group tab opened to group regular child tabs opened from the pinned tab.
    * For a group tab, the related pinned tab which is the real parent tab of children tabs under the group tab itself.
- * Properties of corresponding `tabs.Tab` object except `title`, `url`, `favIconUrl`, and `cookieStoreId`.
+
+On TST 4.0 and later, "Light tree", responses for `get-light-tree` request or tab-like properties contained in notifications to an addon registered with an option `lightTree:true`, will have only properties described above.
+"Full tree", responses for `get-tree` request or tab-like properties contained in notifications to an addon registered without `lightTree:true`, will have more properties corresponding to ones of `tabs.Tab` object except `title`, `url`, `favIconUrl`, and `cookieStoreId`.
 
 For example:
 
 ```javascript
+browser.runtime.sendMessage(TST_ID, { type: 'get-light-tree', tabId: 2 });
+=>
 { id: 2,
-  ...
+  windowId: 1,
   states: [],
   indent: 0,
+  ancestorTabIds: [],
   children: [
     { id: 3,
+      windowId: 1,
+      states: [],
+      indent: 1,
+      ancestorTabIds: [2],
+      children: [] },
+    { id: 4,
+      windowId: 1,
+      states: ["subtree-collapsed"],
+      indent: 1,
+      ancestorTabIds: [2],
+      children: [
+        { id: 5,
+          windowId: 1,
+          states: ["collapsed"],
+          indent: 2,
+          ancestorTabIds: [4, 2],
+          children: [] }
+      ] }
+  ] }
+
+browser.runtime.sendMessage(TST_ID, { type: 'get-tree', tabId: 2 });
+=>
+{ id: 2,
+  windowId: 1,
+  pinned: false, // from tabs.Tab
+  attention: false, // from tabs.Tab
+  ... // more other properties are available
+  states: [],
+  indent: 0,
+  ancestorTabIds: [],
+  children: [
+    { id: 3,
+      windowId: 1,
+      pinned: false,
+      attention: false,
       ...
       states: [],
       indent: 1,
-      children: [],
-      ancestorTabIds: [2] },
-    { id: 4,
-      ...
-      states: ["subtree-collapsed"],
-      indent: 1,
-      children: [
-        { id: 5,
-          ...
-          states: ["collapsed"],
-          indent: 2,
-          children: [],
-          ancestorTabIds: [4, 2] }
-      ],
-      ancestorTabIds: [2] }
-  ],
-  ancestorTabIds: [] }
+      ancestorTabIds: [2],
+      children: [] },
+    ...
+  ] }
 ```
 
 On TST 3.0.12 and later, you need to call `tabs.get()`, `tabs.query()` or other WebExtensions APIs to get full tab information of tree items. However, if your addon has [special permissions](#extra-permissions), each tree item will have more properties inherited from the `tabs.Tab` object corresponding to it.
@@ -1216,7 +1246,7 @@ async function resolveTreeItemToTab(treeItem, windowId) {
 
 ### APIs to get tree information
 
-There are an API `get-tree`, to collect tab information with their tree structure.
+There are APIs `get-tree` and `get-light-tree`, to collect tab information with their tree structure.
 For descriptions, now we assume that there a set of tabs with tree structure:
 
  * Window A (id:1)
@@ -1235,7 +1265,7 @@ For example:
 
 ```javascript
 let tab = await browser.runtime.sendMessage(TST_ID, {
-  type: 'get-tree',
+  type: 'get-light-tree',
   tab:  2
 });
 /* tab =>
@@ -1271,7 +1301,7 @@ For example:
 
 ```javascript
 let tabs = await browser.runtime.sendMessage(TST_ID, {
-  type: 'get-tree',
+  type: 'get-light-tree',
   tabs:  [1, 2]
 });
 /* tabs =>
@@ -1291,7 +1321,7 @@ For example:
 
 ```javascript
 let tabs = await browser.runtime.sendMessage(TST_ID, {
-  type:   'get-tree',
+  type:   'get-light-tree',
   window: 1
 });
 /* tabs =>
@@ -1324,7 +1354,7 @@ For example:
 
 ```javascript
 let tabs = await browser.runtime.sendMessage(TST_ID, {
-  type:   'get-tree',
+  type:   'get-light-tree',
   window: 1,
   tabs:   '*'
 });
@@ -1367,7 +1397,7 @@ You can get tree information for already rendered tabs with a boolean parameter 
 
 ```javascript
 let tabs = await browser.runtime.sendMessage(TST_ID, {
-  type:   'get-tree',
+  type:   'get-light-tree',
   window: 1,
   tabs:   '*',
   rendered: true,
@@ -2074,6 +2104,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`focus`](#focus-to-the-nextprevious-sibling-tab)
 * [`indent`](#indent-demote-tab)
 * [`get-drag-data`](https://github.com/piroor/treestyletab/wiki/SubPanel-API#transfer-drag-data-from-a-subpanel-to-tst)
+* [`get-light-tree`](#apis-to-get-tree-information)
 * [`get-tree`](#apis-to-get-tree-information)
 * [`get-tree-structure`](#take-a-tree-structure-snapshot-of-tabs)
 * [`grant-to-remove-tabs`](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
