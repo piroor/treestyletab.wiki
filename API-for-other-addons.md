@@ -1600,6 +1600,7 @@ Here is a list of properties the message object has:
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
  * `closebox`: A boolean, the event happens on the closebox or not.
+ * `sharingState`: A boolean, the event happens on the sharing state icon or not. (This property is available on TST 4.0 or later.)
  * `soundButton`: A boolean, the event happens on the mute/unmute button or not. (This property is available on TST 2.5.3 or later.)
  * `twisty`: A boolean, the event happens on the twisty or not. (This property is available on TST 2.7.8 or later.)
  * ~~`originalTarget`~~ (deprecated): A string, indicate the operated extra tab contents inserted via [Extra Tab Contents API](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API). (This property is available on TST 3.3.7 or later and deprecated at TST 3.9.0. Currently it is left for backward compatibility.)
