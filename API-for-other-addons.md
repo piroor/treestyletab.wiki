@@ -558,8 +558,8 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
 
 And you can specify more optional parameters `states` and `statesNot` to filter results based on tree items' `states` property. (TST 4.0-)
 
-* `states`: an array of state strings. For example `states: ['collapsed']` will return only collapsed tree parent.
-* `statesNot`: an array of state strings. For example `statesNot: ['collapsed']` will return only expanded tree parent.
+* `states`: an array of state strings. For example `states: ["collapsed"]` will return collapsed descendant tabs.
+* `statesNot`: an array of state strings. For example `statesNot: ["collapsed"]` will return root, expanded descendants, and/or tree parent.
 
 Note:
 
