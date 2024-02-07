@@ -553,7 +553,13 @@ Most of TST's APIs accept `tabs.Tab.id` or some *alias names* to specify target 
      the last descendant tab of the specified tab.
  * `senderTab` (TST 2.4.9-): the tab containing the content script which calls the API.
  * `highlighted` (TST 2.6.9-, with Firefox 63 or later) / `multiselected` (TST 2.6.9-, with Firefox 63 or later): multiselected tabs in the specified or last focused window.
- * `allVisibles` (TST 4.0-): not hidden, not collapsed tabs in the specified or last focused window.
+ * `allVisibles` (TST 4.0-): visible (not hidden, not under any collapsed tree) tabs in the specified or last focused window.
+ * `normalVisibles` (TST 4.0-): visible (not hidden, not under any collapsed tree), and not pinned tabs in the specified or last focused window.
+
+And you can specify more optional parameters `states` and `statesNot` to filter results based on tree items' `states` property. (TST 4.0-)
+
+* `states`: an array of state strings. For example `states: ['collapsed']` will return only collapsed tree parent.
+* `statesNot`: an array of state strings. For example `statesNot: ['collapsed']` will return only expanded tree parent.
 
 Note:
 
