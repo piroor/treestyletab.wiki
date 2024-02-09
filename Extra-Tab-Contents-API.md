@@ -63,6 +63,8 @@ Parameters are:
 * `place`: String, tye place to insert. Possible values are:
   * `tab-front`:  Front of tab contents.
   * `tab-behind`: Background of tab contents.
+  * `tab-above`: Above tab contents. (TST 4.0 and later)
+  * `tab-below`: Below tab contents. (TST 4.0 and later)
   * `tab-indent`: Indent area of each tab.
   * `new-tab-button`: In the "New Tab" button.
   * `tabbar-top`: Above all tabs.
@@ -81,7 +83,8 @@ If you set different contents to a same tab, existing contents are updated to ne
 * It is recommended to *keep DOM structure, change only attributes and text contents* for more performance.
 * On TST 4.0 and later, *inserted extra contents will be cleared when the tab goes away from the viewport*.
   You'll need to listen [the `tabs-rendered` notification message type](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#when-one-or-more-tabs-are-renderedun-rendered) to restore extra contents to tabs re-appear in the viewport.
-
+* Contents inserted as `tab-above` and `tab-below` (available on TST 4.0 and later) will increase the height of the target tab.
+  To consistency of height of each tab, TST automatically adjusts height of all other tabs same to the tab you most recently inserted extra contents to.
 
 ## Insert extra contents to all tabs automatically
 
