@@ -307,7 +307,8 @@ They are similar to general event-like notifications ([`tab-mousedown`, `tab-mou
 Here is the full list of properties:
 
 * `targetType`: String, the type of the owner element. Possible values are: `tab`, `newtabbutton`, `selector` (TST's menu UI), `tabbar-top`, `tabbar-bottom`, `blank` (the blank area of the tab bar) or `outside` (non-TST-native UI, ex. confirmation dialog).
-* `originalTarget`: String, the *source of the actual element* which the event is fired on.
+* `originalTarget`: String, the *source of the actual element* which the event fired on.
+* `originalTargetPart`: String, the value of the `part` attribute of the closest element which the event fired on. (TST 4.0 and later)
 * `windowId` (and `window`): Integer, the ID of the browser window.
 * `tab`: [A tree item](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#data-format) corresponding to the operated tab. This will be blank if the event is fied on non-tab area.
 * `fieldValue`: Corresponding to the `value` of the input field (`input`, `textarea` or `select`) which the event is fired on. This won't be provided if the event is not fired on any input field.
