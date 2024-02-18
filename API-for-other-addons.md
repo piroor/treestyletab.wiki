@@ -28,6 +28,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Expand collapsed tree](#expand-collapsed-tree)
   * [Toggle collapsed state of tree](#toggle-collapsed-state-of-tree)
   * [Set "Locked as Collapsed" state of tree](#set-locked-as-collapsed-state-of-tree)
+  * [Control sticky state of tabs at tab bar edges](#control-sticky-state-of-tabs-at-tab-bar-edges)
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
@@ -757,6 +758,25 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 They always succeed if the tab has no child.
 
 </del>
+
+### Control sticky state of tabs at tab bar edges
+
+This API is available on TST 4.0 or later.
+
+You can control sticky state of tabs via messages with types `stick-tab`, `unstick-tab`, and `toggle-sticky-state`.
+
+* `stick-tab` sticks specified tab to tab bar adges.
+* `unstick-tab` unsticks specified tab from tab bar adges.
+* `toggle-sticky-state` toggles sticky state of tabs based on the first specified tab.
+
+For example:
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'toggle-sticky-state',
+  tab:  2 // required, tabs.Tab.id or alias
+});
+```
 
 ### Move tree to different position
 
@@ -2164,12 +2184,15 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * ~~[`set-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API/4807700c35b34decce4cca72eea3f787f73dfff2#how-to-insert-extra-contents-to-tabs)~~ (deprecated at TST 3.9.0)
 * ~~[`set-extra-new-tab-button-contents`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API/4807700c35b34decce4cca72eea3f787f73dfff2#extra-contents-in-the-new-tab-button)~~ (deprecated at TST 3.9.0)
 * [`set-tree-structure`](#apply-a-tree-structure-to-tabs)
+* [`stick-tab`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`stop-scroll`](#scroll-the-tab-bar)
 * [`toggle-lock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
+* [`toggle-sticky-state`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
 * [`unblock-grouping`](#suppress-auto-grouping-of-newly-opened-tabs)
 * [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
 * [`unregister-self`](#unregister-from-tst)
+* [`unstick-tab`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`wait-for-shutdown`](#wait-for-shutdown-type-message)
 
 ### Notified message types
