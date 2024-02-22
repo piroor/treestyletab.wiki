@@ -766,8 +766,8 @@ This API is available on TST 4.0 or later.
 
 You can control sticky state of tabs via messages with types `stick-tab`, `unstick-tab`, and `toggle-sticky-state`.
 
-* `stick-tab` sticks specified tab to tab bar adges.
-* `unstick-tab` unsticks specified tab from tab bar adges.
+* `stick-tab` marks specified tab to be sticked to tab bar edges.
+* `unstick-tab` unmarks specified tab to be sticked.
 * `toggle-sticky-state` toggles sticky state of tabs based on the first specified tab.
 
 For example:
@@ -778,6 +778,8 @@ let success = await browser.runtime.sendMessage(TST_ID, {
   tab:  2 // required, tabs.Tab.id or alias
 });
 ```
+
+Please note that this API just marks the tab as "to be sticked" or unmarks, so the tab won't be sticked to tab bar edges while it is in the viewport. The tab will be sticked when it is scrolled out, and unsticked when it moves into the viewport.
 
 See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
 
@@ -1209,6 +1211,7 @@ Each tree item is presented as an object with following properties:
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
    * `locked-collapsed`: The subtree of the tab is locked as collapsed. (Available on TST 3.2.7 and later.)
    * `group-tab`: A special class on a dummy tab for grouping.
+   * `sticky`: The tab is marked to be sticked to tab bar edges. (Available on TST 4.0 and later.)
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
  * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer). The first item is the direct parent of the tab, the last item is the root level parent. (Note: this property is available on Tree Style Tab 2.4.17 and later.)
@@ -1840,12 +1843,12 @@ This notification won't be delivered if it happens on a private window and [your
 
 This API is available on TST 4.0 or later.
 
-When a tab is sticked or unsticked, a notification message with the type `tab-sticky-state-changed` will be delivered to listeners. The message object will have properties:
+When a tab is marked to be sticked or unmarked, a notification message with the type `tab-sticky-state-changed` will be delivered to listeners. The message object will have properties:
 
- * `tab`: [A tree item](#data-format) corresponding to the tab, sticked or unsticked.
- * `sticky`: A boolean, indicating the tab is sticked (`true`) or not (`false`).
+ * `tab`: [A tree item](#data-format) corresponding to the tab which is changed its sticky state.
+ * `sticky`: A boolean, indicating the tab is marked to be sticked (`true`) or not (`false`).
 
-Please note that this notification will be delivered *when the user does something action to stick/unstick the tab*, not when the tab is moved away from the viewport and really sticked to a tab bar edge.
+Please note that this notification will be delivered *when the user does something action to mark a tab to be sticked or unmarked*, not when the tab is moved away from the viewport and really sticked to a tab bar edge.
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
