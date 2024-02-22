@@ -1845,6 +1845,8 @@ When a tab is sticked or unsticked, a notification message with the type `tab-st
  * `tab`: [A tree item](#data-format) corresponding to the tab, sticked or unsticked.
  * `sticky`: A boolean, indicating the tab is sticked (`true`) or not (`false`).
 
+Please note that this notification will be delivered *when the user does something action to stick/unstick the tab*, not when the tab is moved away from the viewport and really sticked to a tab bar edge.
+
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
 See also [message types to change tabs' sticky state](#control-sticky-state-of-tabs-at-tab-bar-edges).
