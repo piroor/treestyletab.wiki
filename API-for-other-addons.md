@@ -1833,6 +1833,17 @@ When a tree is collapsed or expanded, a notification message with the type `tree
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+### When a tab is sticked or unsticked to/from tab bar edges
+
+This API is available on TST 4.0 or later.
+
+When a tab is sticked or unsticked, a notification message with the type `tab-sticky-state-changed` will be delivered to listeners. The message object will have properties:
+
+ * `tab`: [A tree item](#data-format) corresponding to the tab, sticked or unsticked.
+ * `sticky`: A boolean, indicating the tab is sticked (`true`) or not (`false`).
+
+This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
 ### When permissions for your addon are changed
 
 This API is available on TST 3.0.12 or later.
