@@ -67,6 +67,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the tab bar becomes scrollable or unscrollable](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
+  * [When a tab is sticked or unsticked to/from tab bar edges](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
   * [Suppress handling of new tabs by TST](#suppress-handling-of-new-tabs-by-tst)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
@@ -777,6 +778,8 @@ let success = await browser.runtime.sendMessage(TST_ID, {
   tab:  2 // required, tabs.Tab.id or alias
 });
 ```
+
+See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges).
 
 ### Move tree to different position
 
@@ -1844,6 +1847,8 @@ When a tab is sticked or unsticked, a notification message with the type `tab-st
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
+See also [message types to change tabs' sticky state](#control-sticky-state-of-tabs-at-tab-bar-edges).
+
 ### When permissions for your addon are changed
 
 This API is available on TST 3.0.12 or later.
@@ -2247,6 +2252,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tab-mouseout`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseover`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseup`](#when-a-tab-is-clicked)
+* [`tab-sticky-state-changed`](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges)
 * [`tabs-rendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tree-attached`](#when-tree-structure-is-modified)
