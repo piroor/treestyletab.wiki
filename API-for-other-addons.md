@@ -67,7 +67,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the tab bar becomes scrollable or unscrollable](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
-  * [When a tab is sticked or unsticked to/from tab bar edges](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges)
+  * [When a tab is sticked or unsticked to/from tab bar edges](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
   * [Suppress handling of new tabs by TST](#suppress-handling-of-new-tabs-by-tst)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
@@ -779,7 +779,7 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
-See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges).
+See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
 
 ### Move tree to different position
 
@@ -2252,7 +2252,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tab-mouseout`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseover`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseup`](#when-a-tab-is-clicked)
-* [`tab-sticky-state-changed`](#when-a-tab-is-sticked-or-unsticked-to-from-tab-bar-edges)
+* [`tab-sticky-state-changed`](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges)
 * [`tabs-rendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tree-attached`](#when-tree-structure-is-modified)
