@@ -29,6 +29,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Toggle collapsed state of tree](#toggle-collapsed-state-of-tree)
   * [Set "Locked as Collapsed" state of tree](#set-locked-as-collapsed-state-of-tree)
   * [Control sticky state of tabs at tab bar edges](#control-sticky-state-of-tabs-at-tab-bar-edges)
+  * [Set custom tooltip text to tabs](#set-custom-tooltip-text-to-tabs)
   * [Move tree to different position](#move-tree-to-different-position)
   * [Focus to the next/previous sibling tab](#focus-to-the-nextprevious-sibling-tab)
   * [Duplicate tab as child/sibling tab](#duplicate-tab-as-childsibling-tab)
@@ -782,6 +783,39 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 Please note that this API just marks the tab as "to be sticked" or unmarks, so the tab won't be sticked to tab bar edges while it is in the viewport. The tab will be sticked when it is scrolled out, and unsticked when it moves into the viewport.
 
 See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
+
+### Set custom tooltip text to tabs
+
+This API is available on TST 4.0 or later.
+
+You can set custom tooltip text to each tab by a message with the type `set-tooltip-text`.
+It accepts some parameters:
+
+* `tab` (required): A `tabs.Tab.id` or an [alias](#basics-to-specify-tabs) of the tab to be changed its tooltip text.
+* `text` (required): A string which should be used as the tooltip text. Blank string means "disable tooltip text".
+* `force` (optional, default=`false`): A boolean, indicating the tooltip text to be applied always (`true`) or applied only when the title is short (`false`).
+
+For example:
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'set-tooltip-text',
+  tab:  2, // required, tabs.Tab.id or alias
+  text: tab.url, // use the URL as the tooltip
+});
+```
+
+Please note that blank `text` means "show no tooltip text on the tab". Call `clear-tooltip-text` instead, if you hope to restore the default tooltip text applied by TST.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type: 'clear-tooltip-text',
+  tab:  2, // required, tabs.Tab.id or alias
+});
+```
+
+The final caller will win if multiple addons call these APIs for a specific tab.
+
 
 ### Move tree to different position
 
@@ -2160,6 +2194,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`clear-extra-contents`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API#how-to-clear-extra-contents)
 * ~~[`clear-extra-tab-contents`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API/4807700c35b34decce4cca72eea3f787f73dfff2#how-to-clear-extra-contents-from-tabs)~~ (deprecated at TST 3.9.0)
 * ~~[`clear-extra-new-tab-button-contents`](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API/4807700c35b34decce4cca72eea3f787f73dfff2#extra-contents-in-the-new-tab-button)~~ (deprecated at TST 3.9.0)
+* [`clear-tooltip-text`](#set-custom-tooltip-text-to-tabs)
 * [`collapse-tree`](#collapse-expanded-tree)
 * [`contextMenu-create`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#add-new-item-to-the-context-menu-on-tabs)
 * [`contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
@@ -2198,6 +2233,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`register-self`](#basics) ([for unregistration](#unregister-from-tst))
 * [`remove-tab-state`](#remove-states)
 * [`reopen-in-container`](#reopen-tabs-in-a-container)
+* [`set-tooltip-text`](#set-custom-tooltip-text-to-tabs)
 * [`scroll`](#scroll-the-tab-bar)
 * [`scroll-lock`](#stop-and-restart-scrolling-of-the-tab-bar)
 * [`scroll-unlock`](#stop-and-restart-scrolling-of-the-tab-bar)
