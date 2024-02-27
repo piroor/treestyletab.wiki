@@ -332,7 +332,7 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 But actually you may not send such a message effectively, because [`beforeunload`, `unload` and any other DOM event, or `runtime.connect()` way is not available to detect unloading of your addon](https://github.com/piroor/treestyletab/issues/2313).
 Therefore TST provides another way for unregisteration that detects when your extension is no longer available: a `wait-for-shutdown` type notification, on Tree Style Tab 3.1.2 and later.
 
-This method is similair to how the [`wait-for-shutdown` message that can be sent to TST works](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#wait-for-shutdown-type-message). Your extension needs to add the value `wait-for-shutdown` to `listeningTypes` of the 'register-self' message, and respond to the notification with a *never-resolved promise*:
+This method is similar to how the [`wait-for-shutdown` message that can be sent to TST works](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#wait-for-shutdown-type-message). Your extension needs to add the value `wait-for-shutdown` to `listeningTypes` of the 'register-self' message, and respond to the notification with a *maybe never-resolved promise*:
 
 ```javascript
 async function registerToTST() {
@@ -355,7 +355,9 @@ function onMessageExternal(message, sender) {
       switch (message.type) {
         ...
         case 'wait-for-shutdown': // IMPORTANT!
-          return new Promise(() => {}); // Yes, this won't be resolved never.
+          return new Promise(() => { // Yes, this may not be resolved never.
+            window.addEventListener('beforeunload', () => resolve(true)); // IMPORTANT!
+          });
         ...
       }
       break;
@@ -371,16 +373,14 @@ For more details: the returned promise can be resolved or rejected manually if y
 * If the promise is resolved with a `true` value or rejected with an error, then TST will unregister your extension automatically.
 * If the promise is resolved with a `false` value, then TST will not unregister your extension, so this way will effective for reloading or other cases.
 * The promise is rejected by Firefox itself automatically, when your addon is unloaded. (The example above aspects this case.)
+* *A completely blank promise like `new Promise(() => {})` won't work as you expected due to something "timeout" mechanism of FIrefox itself*.
+  If the returned promise doesn't do anything then there seems to be a timeout by Firefox, so it only works if tracked your extension  is disabled within about 10 seconds after this promise is used as a response to a message. After that it will not throw an error for the waiting extension.
+  Thus *you should put something code to call the resolver function, even if the code may not be performed*.
 
 Here is a complex case example:
 
 ```javascript
 const promisedShutdown = new Promise((resolve, reject) => {
-  // If this promise doesn't do anything then there seems to be a timeout
-  // so it only works if the tracked extension (this extension) is disabled
-  // within about 10 seconds after this promise is used as a response to a
-  // message. After that it will not throw an error for the waiting extension.
-
   // If we use the following then the returned promise will be rejected when
   // this extension is disabled even for longer times:
   window.addEventListener('beforeunload', () => resolve(true));
