@@ -1245,6 +1245,12 @@ Each tree item is presented as an object with following properties:
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
    * `locked-collapsed`: The subtree of the tab is locked as collapsed. (Available on TST 3.2.7 and later.)
    * `group-tab`: A special class on a dummy tab for grouping.
+   * `newtab-command-tab`: The tab is detected as a tab opened from any "New Tab" command. (Available on TST 4.0 and later.)
+   * `duplicated`: The tab is detected as a tab duplicated from any other tab. (Available on TST 4.0 and later.)
+   * `restored`: The tab is detected as a tab reopened from Ctrl-Shift-T or something other triggers. (Available on TST 4.0 and later.)
+   * `from-external`: The tab is detected as a tab opened from any external application. (Available on TST 4.0 and later.)
+   * `from-firefox-view`: The tab is detected as a tab opened from Firefox View. (Available on TST 4.0 and later.)
+   * `opened-for-same-website`: The tab is detected as a tab opened with a URL which the domain is same to the active tab. (Available on TST 4.0 and later.)
    * `sticky`: The tab is marked to be sticked to tab bar edges. (Available on TST 4.0 and later.)
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
