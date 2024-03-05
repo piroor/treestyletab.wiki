@@ -1245,6 +1245,7 @@ Each tree item is presented as an object with following properties:
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
    * `locked-collapsed`: The subtree of the tab is locked as collapsed. (Available on TST 3.2.7 and later.)
    * `group-tab`: A special class on a dummy tab for grouping.
+   * `creating`: The tab is in the creating process. (Available on TST 4.0 and later.)
    * `newtab-command-tab`: The tab is detected as a tab opened from any "New Tab" command. (Available on TST 4.0 and later.)
    * `duplicated`: The tab is detected as a tab duplicated from any other tab. (Available on TST 4.0 and later.)
    * `restored`: The tab is detected as a tab reopened from Ctrl-Shift-T or something other triggers. (Available on TST 4.0 and later.)
