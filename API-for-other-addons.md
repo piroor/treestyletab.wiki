@@ -2029,7 +2029,8 @@ TST automatically expands existing collapsed trees by default on some situations
 
 Here is a list of properties the message object has:
 
- * `tab`: [A tree item](#data-format) corresponding to the focused tab.
+ * `tab`: [A tree item](#data-format) corresponding to the tab trying to expand its tree. In other words, it is a parent tab.
+ * `child`: [A tree item](#data-format) (available only for `try-expand-tree-from-attached-child`, on TST 4.0 and later) corresponding to the tab attached to the parent.
  * `focusDirection` (available only for `try-expand-tree-from-focused-collapsed-tab`, on TST 3.4.5 and later): A number indicating the guessed focus direciton. `-1` means "focus from a following tab by Ctrl-Shift-Tab", `1` means "focus from a preceding tab by Ctrl-Tab".
  * `recursivelyExpanded` (available only for `try-expand-tree-from-expand-command`, on TST 3.9.13 and later): A boolean indicating that the notified tab is expanded recursively. In other words, `false` means that the context menu (or shortcut) command "Expand this Tree recursively" is invoked on the notified tab.
 
