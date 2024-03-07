@@ -784,6 +784,23 @@ Please note that this API just marks the tab as "to be sticked" or unmarks, so t
 
 See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
 
+And, there are more message types `register-auto-sticky-states` and `unregister-auto-sticky-states` to make tabs with something states sticky automatically.
+They accepts some parameters:
+
+* `state` (required): An array of strings or a string to be registered/unregistered as "auto sticky state".
+* `windowId` (optional): A `windows.Window.id` to be modified. Sidebars in all windows will be affected if you omit this parameter.
+
+Here is an example to make tabs sharing something sticky:
+
+```javascript
+await browser.runtime.sendMessage(TST_ID, {
+  type:  'register-auto-sticky-states',
+  state: ['sharing-camera', 'sharing-microphone', 'sharing-screen'],
+});
+```
+
+Please note that registered states are cleared when the sidebar panel is reloaded, so you need to register them again with `sidebar-shown` notification.
+
 ### Set custom tooltip text to tabs
 
 This API is available on TST 4.0 or later.
@@ -2239,6 +2256,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`ping`](#ping-type-message)
 * [`promote`](#outdent-promote-tab)
 * [`register-self`](#basics) ([for unregistration](#unregister-from-tst))
+* [`register-auto-sticky-states`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`remove-tab-state`](#remove-states)
 * [`reopen-in-container`](#reopen-tabs-in-a-container)
 * [`set-tooltip-text`](#set-custom-tooltip-text-to-tabs)
@@ -2256,6 +2274,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`toggle-tree-collapsed`](#toggle-collapsed-state-of-tree)
 * [`unblock-grouping`](#suppress-auto-grouping-of-newly-opened-tabs)
 * [`unlock-tree-collapsed`](#set-locked-as-collapsed-state-of-tree)
+* [`unregister-auto-sticky-states`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`unregister-self`](#unregister-from-tst)
 * [`unstick-tab`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`wait-for-shutdown`](#wait-for-shutdown-type-message)
