@@ -14,6 +14,7 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [TST Tab Drag Handle](https://addons.mozilla.org/firefox/addon/tst-tab-drag-handle/) タブをブックマークするか別ウィンドウに切り離すかを選んでドラッグ操作を開始するためのつまみをタブの上に表示します。（この機能はTST 2.6.0～3.3.6の組み込みの機能でしたが、分離されました）
 * [TST Indent Line](https://addons.mozilla.org/firefox/addon/tst-indent-line/) Visual Studio Codeのようなインデントの線を表示します。
 * [TST Open Bookmarks as Partial Tree](https://addons.mozilla.org/firefox/addon/tst-open-bookmarks-as-partial-/) ブックマークフォルダ内の一部の項目のみを部分的なツリーとして開く機能を提供します。また、ブックマークからコンテナーを指定してタブのツリーを開く事もできます。
+* [TST Auto Sticky Tabs](https://addons.mozilla.org/firefox/addon/tst-auto-sticky-tabs/) 特定の状態のタブを自動的にタブの端に貼り付けられるようにします。
 
 ## サードーパーティによるヘルパーアドオン
 
