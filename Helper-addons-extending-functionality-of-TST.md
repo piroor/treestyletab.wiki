@@ -15,6 +15,7 @@ Some extend the behavior of TST's sidebar panel:
 * [TST Tab Drag Handle](https://addons.mozilla.org/firefox/addon/tst-tab-drag-handle/) provides a small tooltip on tab labels to start dragging of tabs for specific operations. (This was a built-in feature on TST 2.6.0-3.3.6, and now separated.)
 * [TST Indent Line](https://addons.mozilla.org/firefox/addon/tst-indent-line/) provides indent line like Visual Studio Code. This requires TST 3.9.0 and later.
 * [TST Open Bookmarks as Partial Tree](https://addons.mozilla.org/firefox/addon/tst-open-bookmarks-as-partial-/) allows you to open only some bookmarks in a folder as a partial tree. Moreover, it also provides ability to open tree of container tabs from bookmarks.
+* [TST Auto Sticky Tabs](https://addons.mozilla.org/firefox/addon/tst-auto-sticky-tabs/) provides ability to stick some state tabs to tab bar edges automatically.
 
 ## Third party helper addons
 
