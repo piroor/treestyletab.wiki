@@ -785,10 +785,9 @@ Please note that this API just marks the tab as "to be sticked" or unmarks, so t
 See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
 
 And, there are more message types `register-auto-sticky-states` and `unregister-auto-sticky-states` to make tabs with something states sticky automatically.
-They accepts some parameters:
+They accepts only one parameter:
 
 * `state` (required): An array of strings or a string to be registered/unregistered as "auto sticky state".
-* `windowId` (optional): A `windows.Window.id` to be modified. Sidebars in all windows will be affected if you omit this parameter.
 
 Here is an example to make tabs sharing something sticky:
 
