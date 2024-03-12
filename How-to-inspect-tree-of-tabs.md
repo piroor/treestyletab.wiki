@@ -59,6 +59,23 @@ On TST 2.4.22 or later, you can collect recent 1000 logs after things happened. 
 
 # How to collect a performance profile?
 
+On recent versions Firefox, you need to use the browser toolbox of TST itself instead of debugger for TST.
+
+1. Hit F12 key to open the web developer tool.
+2. Hit F1 key, or click the "..." button and choose the "Settings" item.
+3. Scroll down and turn checkboxes on: Enable browser chrome and add-on debugging toolboxes" and "Enable remote debugging".
+4. Hit Alt-Ctrl-Shift-I to open the browser toolbox.
+5. Choose "Performance" tab in the browser toolbox window.
+6. Choose "Firefox" from the "Settings" list, and click the "Start recording" button, in the browser toolbox window.
+7. Try scrolling the tab bar and confirm it is slow.
+8. Click the "Capture recording" button in the browser toolbox window.
+9. Click the "Upload Local Profile" button in the top area.
+10. A popup dialog appears so click the "Download" button.
+11. Share the downloaded file.
+
+
+On old version Firefox you can collect performance profile with the debugger for TST.
+
  1. [Start debugger for TST.](#how-to-start-debugger-for-tree-style-tab)
  2. Choose the "Performance" tab. If there is no such tab, you'll activate the panel by these steps: click the three dots at the top-right edge of the debugger, choose "Settings", and activate "Performance" listed in the "Default Developer Tools".
  3. Click the "Start Recording Performance" button.
