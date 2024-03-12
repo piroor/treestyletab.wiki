@@ -1104,6 +1104,12 @@ Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywo
 ```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+<!--
+#### [TST 4.0.1] or later
+-->
+```css
+#normal-tabs-container { scrollbar-width: none; }
+```
 
 <!--
 #### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
