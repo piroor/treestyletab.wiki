@@ -354,14 +354,15 @@ tab-item {
 }
 tab-item  tab-item-substance {
   max-height: var(--tab-size) !important;
-  min-height: var(--tab-size) !important; /* added */
-  padding-top: 0 !important; /* added */
-  padding-bottom: 0 !important; /* added */
+  min-height: var(--tab-size) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 ```
 
 Old ways
 ```css
+/* Change tab height */
 tab-item {
   --tab-size: 25px !important;
 }
