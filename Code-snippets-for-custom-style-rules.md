@@ -874,10 +874,17 @@ tab-favicon::before {
   top: calc(var(--newtab-button-size) + 1px) !important;
   bottom: 0 !important;
 }
-tab-item.pinned {
-  margin-top: calc(var(--newtab-button-size) + 1px) !important;
+#pinned-tabs-container {
+  top: calc(var(--newtab-button-size) + 1px) !important;
+}
+.overflow-indicator.start {
+  top: calc(var(--newtab-button-size) + 1px + var(--tabbar-top-area-size) + var(--pinned-tabs-area-size));
+}
+.overflow-indicator.end {
+  bottom: calc(var(--subpanel-area-size) + var(--tabbar-bottom-area-size));
 }
 ```
+
 
 ### Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
 
