@@ -1105,7 +1105,7 @@ It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/e
 Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywords are available.
 
 ```css
-#tabbar { scrollbar-width: auto; }
+#normal-tabs-container { scrollbar-width: auto; }
 ```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
@@ -1139,8 +1139,8 @@ To remove the setting from Firefox, use:
 
 ```css
 /* hide scrollbar until hovering over tabs */
-#tabbar.overflow { scrollbar-width: none; } 
-#tabbar.overflow:hover { scrollbar-width: thin; } 
+#tabbar.overflow #normal-tabs-container { scrollbar-width: none; } 
+#tabbar.overflow:hover #normal-tabs-container { scrollbar-width: thin; } 
 ```
 
 <!--
@@ -1206,7 +1206,7 @@ It can be controlled via [`scrollbar-color`](https://developer.mozilla.org/en-US
 The first value is for the thumb, the second value is for the background.
 
 ```css
-#tabbar {
+#normal-tabs-container {
   scrollbar-color: red blue;
 }
 ```
