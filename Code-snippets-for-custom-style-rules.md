@@ -1112,12 +1112,14 @@ Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywo
 [TST 4.0.1] or later
 ```css
 #normal-tabs-container { scrollbar-width: none; }
+:root { --shift-tabs-for-scrollbar-distance: 0px; }
 ```
 
 [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
 
 ```css
 #tabbar { scrollbar-width: none; }
+:root { --shift-tabs-for-scrollbar-distance: 0px; }
 ```
 
 <!--
