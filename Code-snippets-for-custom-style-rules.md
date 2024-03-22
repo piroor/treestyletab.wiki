@@ -537,9 +537,14 @@ tab-item tab-twisty {
   position: relative;
   z-index: 10000;
 }
+
+/* This is also needed for TST 4.0.1 and later */
+tab-item-substance .ui {
+  max-width: 100%;
+}
 ```
 
-For TST 3.2.6 or older:
+For TST 3.2.6 and older:
 
 ```css
 tab-item tab-twisty {
@@ -1098,7 +1103,7 @@ It is not recommended to use any remote image directly for traffic and security 
 ### Show scrollbar with regular width
 
 <!--
-#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
 -->
 
 It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width).
@@ -1109,13 +1114,13 @@ Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywo
 ```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
-[TST 4.0.1] or later
+[TST 4.0.1](https://github.com/piroor/treestyletab/blob/b2d2ff3afb10a0663690dab331036c06f675364f/history.en.md) and later
 ```css
 #normal-tabs-container { scrollbar-width: none; }
 :root { --shift-tabs-for-scrollbar-distance: 0px; }
 ```
 
-[TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) or later
+[TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
 
 ```css
 #tabbar { scrollbar-width: none; }
