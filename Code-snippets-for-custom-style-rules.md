@@ -891,14 +891,11 @@ tab-favicon::before {
 ```
 
 
-### Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+### Always show the "new tab" button at the bottom edge of the tab bar [#](https://github.com/piroor/treestyletab/issues/1376)
 
 ```css
 #tabbar:not(.overflow) .after-tabs {
-  display: none;
-}
-#tabbar:not(.overflow) ~ .after-tabs {
-  display: block;
+  margin-top: auto;
 }
 ```
 
