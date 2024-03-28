@@ -897,6 +897,9 @@ tab-favicon::before {
 #tabbar:not(.overflow) .after-tabs {
   margin-top: auto;
 }
+tab-item:last-of-type {
+  margin-bottom: 0;
+}
 ```
 
 ### Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
