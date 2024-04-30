@@ -13,6 +13,7 @@ CSS customization is split between customizing [within the sidebar](#for-version
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
     * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
   * [Tab](#tab)
+    * [Set font size](#set-font-size)
     * [Change tab margin](#change-tab-margin)
     * [Change tab indentation #3081](#change-tab-indentation-3081)
     * [Change tab border](#change-tab-border)
@@ -276,6 +277,35 @@ If you see "too dark background color of the sidebar" on Linux, it is intentiona
 
 ## Tab
 
+### Set font size
+
+For the font size in TST, use *one* of these code blocks:
+
+```css 
+tab-item-substance {
+    font-size: 10px;
+}
+
+
+tab-label {
+    font-size: 10px;
+}
+
+
+tab-item .label {
+    font-size: 10px; 
+}
+```
+_Note_
+
+What size is set where can be confusing: In `about:config`, the `layout.css.devPixelsPerPx` sets the scaling for _all of Firefox_ (not just the fonts). The number is the number of screen pixels used for one FF pixel. Check/set this first.
+
+The `Zoom` in FF's hamburger menu (the same as `Settings > Zoom`) affects only _the displayed pages_, but _not the sidebar_. (For more fine-grained control leave it at 100% and set the zoom on a per-site basis with the Zoom Page WE extension.) Check/set this second.
+
+The font sizes at `Settings > Font` affect also only _the displayed pages_, but with a catch: _The `Minimum font size` here cannot be overridden by TST Advanced CSS font size settings._ Set it to `None`, if you want to set a different font size for TST. (Web pages with no encoding set will default to `Other Writing Settings`, so you'd want to always set the font sizes there, too.)
+
+
+
 ### Change tab margin
 
 TST uses margins of tabs to apply visual indentation and collapsion/expansion of subtree, thus overriding of `margin` and `margin-*` properties may break TST's functionalities. Instead please use custom properties `--tab-margin-left`, `--tab-margin-right`, `--tab-margin-top` and `--tab-margin-bottom` like as:
@@ -447,6 +477,9 @@ tab-label {
 }
 :root.group-tab .default-favicon,
 :root.group-tab img, 
+### Change tab border
+
+Make
 :root.group-tab .label {
   z-index: 100;
 }
