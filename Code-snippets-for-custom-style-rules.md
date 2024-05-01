@@ -1,72 +1,83 @@
+
+
 Tree Style Tab only has a few options for its appearance, but you can further customize its UI with CSS. 
 
 CSS customization is split between customizing [within the sidebar](#for-version-20-and-later) (via this extension's preferences) and [the surrounding container](#for-userchromecss) (via userChrome.css) due to browser limitations.
 
 (Please note that new options won't be added if they are easily done with CSS.)
 
+
+
 <!--ToC-->
-* [For version 2.0 and later](#for-version-20-and-later)
+* [For TST's options page (version 2.0 and later)](#for-tsts-options-page-version-20-and-later)
   * [General](#general)
     * [Disable all animation](#disable-all-animation)
     * [Disable browser theme colors and images #2662](#disable-browser-theme-colors-and-images-2662)
     * [Restore old built-in themes](#restore-old-built-in-themes)
     * [Apply tab colors exactly same to Firefox's native #2780](#apply-tab-colors-exactly-same-to-firefoxs-native-2780)
     * [Change background and foreground color of the sidebar on the combination Proton and Linux #2942](#change-background-and-foreground-color-of-the-sidebar-on-the-combination-proton-and-linux-2942)
-  * [Tab](#tab)
-    * [Set font size](#set-font-size)
-    * [Change tab margin](#change-tab-margin)
-    * [Change tab indentation #3081](#change-tab-indentation-3081)
-    * [Change tab border](#change-tab-border)
-    * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
-    * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
-    * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
-    * [Change tab height #236, #2389](#change-tab-height-236-2389)
-    * [Highlight active tab](#highlight-active-tab)
-    * [Color tabs from specific domain](#color-tabs-from-specific-domain)
-    * [Hovered tab](#hovered-tab)
-    * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
-    * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
-    * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
-    * [Container icon instead of colored line for tab #2857](#container-icon-instead-of-colored-line-for-tab-2857)
-    * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
-    * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
-    * [Wrap tab titles (instead of cropping) #2929](#wrap-tab-titles-instead-of-cropping-2929)
-    * [Invert fade-out effect of too long labels (to show their tail instead of head)](#invert-fade-out-effect-of-too-long-labels-to-show-their-tail-instead-of-head)
-    * [Show page url beside title](#show-page-url-beside-title)
-  * [Tab numbering and counting](#tab-numbering-and-counting)
-    * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
-      * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
-    * [Tab counts in new tab button #1661 (Updated from #3153)](#tab-counts-in-new-tab-button-1661-updated-from-3153)
-      * [Total tab count](#total-tab-count)
-      * [Combined active and total tab count](#combined-active-and-total-tab-count)
-    * [Hide active and total tab count](#hide-active-and-total-tab-count)
-  * [Favicon of tabs](#favicon-of-tabs)
-    * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
-    * [Hide the favicon on all tabs #2809](#hide-the-favicon-on-all-tabs-2809)
-    * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
-    * [Change favicon for "group tab"'s folder icon](#change-favicon-for-group-tabs-folder-icon)
-    * [Hide the "unread" dot 3290](#hide-the-unread-dot-3290)
-  * [New tab button](#new-tab-button)
-    * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
-    * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
-    * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
-    * [Hide the "new tab" button at the bottom edge of the tab bar #1591](#hide-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1591)
-  * [Closebox](#closebox)
-    * [Put closebox left side, even if I choose "Left side" style](#put-closebox-left-side-even-if-i-choose-left-side-style)
-    * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
-    * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
-    * [Change close button style #1564](#change-close-button-style-1564)
-    * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
-    * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
-    * [Show closebox for pinned tabs #2625](#show-closebox-for-pinned-tabs-2625)
-  * [Tab Bar](#tab-bar)
-    * [Custom background of the tab bar #2731](#custom-background-of-the-tab-bar-2731)
-  * [Scrollbar](#scrollbar)
+  * [Sidebar scrollbar](#sidebar-scrollbar)
     * [Show scrollbar in the tab bar rightside #1362](#show-scrollbar-in-the-tab-bar-rightside-1362)
     * [Show scrollbar with regular width](#show-scrollbar-with-regular-width)
     * [Hide scrollbar #1507](#hide-scrollbar-1507)
     * [Auto hide scrollbar #1923](#auto-hide-scrollbar-1923)
     * [Custom scrollbar colors #2911](#custom-scrollbar-colors-2911)
+  * [Tab pane, tree, separators](#tab-pane-tree-separators)
+    * [Custom background of the tab pane/bar #2731](#custom-background-of-the-tab-panebar-2731)
+    * [Hide twisty and collapse/expand tree by clicking on tab's icon #1743](#hide-twisty-and-collapseexpand-tree-by-clicking-on-tabs-icon-1743)
+    * [Grouping tabs with spaces instead of indented tree #2777](#grouping-tabs-with-spaces-instead-of-indented-tree-2777)
+  * [New tab button](#new-tab-button)
+    * [Put "new tab" button at the top of the tab bar #1376](#put-new-tab-button-at-the-top-of-the-tab-bar-1376)
+    * [Always show the "new tab" button at the bottom edge of the tab bar #1376](#always-show-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1376)
+    * [Always show the "new tab" button at next to the last tab #1376](#always-show-the-new-tab-button-at-next-to-the-last-tab-1376)
+    * [Hide the "new tab" button at the bottom edge of the tab bar #1591](#hide-the-new-tab-button-at-the-bottom-edge-of-the-tab-bar-1591)
+  * [Tab numbering and counting](#tab-numbering-and-counting)
+    * [On Tabs](#on-tabs)
+      * [Numbering of tabs #1601, #2220](#numbering-of-tabs-1601-2220)
+      * [Tab numbering on hovered tabs](#tab-numbering-on-hovered-tabs)
+    * [Tab counts in new tab button #1661 (Updated from #3153)](#tab-counts-in-new-tab-button-1661-updated-from-3153)
+      * [Total tab count](#total-tab-count)
+      * [Combined active and total tab count](#combined-active-and-total-tab-count)
+      * [Hide active and total tab count](#hide-active-and-total-tab-count)
+  * [Tab general appearance](#tab-general-appearance)
+    * [Static](#static)
+      * [Set font size](#set-font-size)
+      * [Change tab margin](#change-tab-margin)
+      * [Change tab indentation #3081](#change-tab-indentation-3081)
+      * [Change tab border](#change-tab-border)
+      * [Change tab height #236, #2389](#change-tab-height-236-2389)
+      * [Wrap tab titles (instead of cropping) #2929](#wrap-tab-titles-instead-of-cropping-2929)
+      * [Leave as little space before the tab name as possible](#leave-as-little-space-before-the-tab-name-as-possible)
+      * [Invert fade-out effect of too long labels (to show their tail instead of head)](#invert-fade-out-effect-of-too-long-labels-to-show-their-tail-instead-of-head)
+    * [Indicating state, domain, containers](#indicating-state-domain-containers)
+      * [State](#state)
+        * [Change styling of pending (unloaded) tabs #1363](#change-styling-of-pending-unloaded-tabs-1363)
+        * [Show title of unread tabs in italic #1363](#show-title-of-unread-tabs-in-italic-1363)
+        * [Highlight active tab](#highlight-active-tab)
+      * [Color tabs from specific domain](#color-tabs-from-specific-domain)
+      * [Containers](#containers)
+        * [Container colored background for tab #1879](#container-colored-background-for-tab-1879)
+        * [Container colored background for tab only in the sidebar #2686](#container-colored-background-for-tab-only-in-the-sidebar-2686)
+        * [Container colored underline for tab #2346](#container-colored-underline-for-tab-2346)
+    * [Interactive](#interactive)
+      * [Hovered tab](#hovered-tab)
+  * [Tab elements](#tab-elements)
+    * [Tab Label content](#tab-label-content)
+      * [Show page url beside title](#show-page-url-beside-title)
+    * [Closebox](#closebox)
+      * [Put closebox left side, even if I choose "Left side" style](#put-closebox-left-side-even-if-i-choose-left-side-style)
+      * [Put closebox right side, even if I choose "Right side" style #1387](#put-closebox-right-side-even-if-i-choose-right-side-style-1387)
+      * [Hide tab close button always #1524](#hide-tab-close-button-always-1524)
+      * [Change close button style #1564](#change-close-button-style-1564)
+      * [Only show tab close button on hover #1448](#only-show-tab-close-button-on-hover-1448)
+      * [Colored background for closebox on hover](#colored-background-for-closebox-on-hover)
+      * [Show closebox for pinned tabs #2625](#show-closebox-for-pinned-tabs-2625)
+    * [Favicon](#favicon)
+      * [Pre-Photon "no favicon" tab icon #1822](#pre-photon-no-favicon-tab-icon-1822)
+      * [Hide the favicon on all tabs #2809](#hide-the-favicon-on-all-tabs-2809)
+      * [Hide the favicon on new tabs #1890](#hide-the-favicon-on-new-tabs-1890)
+      * [Change favicon for "group tab"'s folder icon](#change-favicon-for-group-tabs-folder-icon)
+      * [Hide the "unread" dot 3290](#hide-the-unread-dot-3290)
 * [For userChrome.css](#for-userchromecss)
   * [On Firefox 69 and later](#on-firefox-69-and-later)
   * [Hide horizontal tabs at the top of the window #1349, #1672, #2147](#hide-horizontal-tabs-at-the-top-of-the-window-1349-1672-2147)
@@ -74,7 +85,7 @@ CSS customization is split between customizing [within the sidebar](#for-version
     * [slightly better/worse option for hiding tabs, depending on what you want.](#slightly-betterworse-option-for-hiding-tabs-depending-on-what-you-want)
     * [Show title of current tab at the top of the window instead](#show-title-of-current-tab-at-the-top-of-the-window-instead)
     * [Move Minimize/Restore/Close window buttons to the right of Hamburger menu (after hiding horizontal tabs)](#move-minimizerestoreclose-window-buttons-to-the-right-of-hamburger-menu-after-hiding-horizontal-tabs)
-    * [Hide top bar and move close, minimize, restore buttons to top left (MacOS Big Sur, Firefox 89+)](#hide-top-bar-and-move-close-minimize-restore-buttons-to-top-left-macos-big-sur-firefox-89) 
+    * [Hide top bar and move close, minimize, restore buttons to top left (MacOS Big Sur, Firefox 89+)](#hide-top-bar-and-move-close-minimize-restore-buttons-to-top-left-macos-big-sur-firefox-89)
   * [Move the sidebar header to the bottom of the sidebar](#move-the-sidebar-header-to-the-bottom-of-the-sidebar)
   * [Hide the "Tree Style Tab" header at the top of the sidebar](#hide-the-tree-style-tab-header-at-the-top-of-the-sidebar)
     * [For only Tree Style Tab sidebar #1397](#for-only-tree-style-tab-sidebar-1397)
@@ -94,7 +105,8 @@ CSS customization is split between customizing [within the sidebar](#for-version
 <small>(generated by [Table of Contents Generator for GitHub Wiki](https://addons.mozilla.org/firefox/addon/toc-generator-for-github-wiki/))</small>
 <!--/ToC-->
 
-# For version 2.0 and later
+
+# For TST's options page (version 2.0 and later)
 
 TST's options page has a text field "Extra style rules for contents provided by Tree Style Tab" ("Extra style rules for sidebar contents" in old versions) to put custom CSS codes, under the "Advanced" section.  
 [![(Screenshot of the input field)](https://github.com/piroor/treestyletab/wiki/images/user-styles-field-small.png)](https://github.com/piroor/treestyletab/wiki/images/user-styles-field.png)  
@@ -133,7 +145,6 @@ TST's options page has a text field "Extra style rules for contents provided by 
 ### Disable all animation
 
 The "Disable animation effect" option just controls animation of opening/closing/collapsing/expanding tabs. You need to custom css to deactivate other all animations as:
-
 ```css
 @keyframes throbber {}
 @keyframes tab-burst-animation {}
@@ -142,9 +153,7 @@ The "Disable animation effect" option just controls animation of opening/closing
 ```
 
 ### Disable browser theme colors and images [#2662](https://github.com/piroor/treestyletab/issues/2662)
-
 On TST 3.5.14 and later TST always applies browser's active theme if you choose one of styles Photon and Proton. If you don't like colors from browser's theme, you can deactivate it.
-
 ```css
 :root {
   --browser-background: unset;
@@ -174,7 +183,6 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
   --theme-colors-frame: unset;
   --theme-colors-tab_background_text: unset;
   --theme-images-theme_frame: unset;
-
   --theme-colors-bookmark_text: unset;
   --theme-colors-button_background_active: unset;
   --theme-colors-button_background_hover: unset;
@@ -215,18 +223,15 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 ```
 
 ### Restore old built-in themes
-
 1. Choose the base theme from "Appearance" => "Theme".
 2. Copy style declarations you want to use.
 3. Paste it to the field "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
-
 * [[Plain Dark theme (patch for the theme "Photon")]]: based on the theme "Photon"
 * [[Mixed theme (patch for the theme "Photon")]] based on the theme "Photon"
 * [[Vertigo theme (patch for the theme "Photon")]] based on the theme "Photon"
 * [[Metal theme]] based on the theme "No Decoration"
 
 ### Apply tab colors exactly same to Firefox's native [#2780](https://github.com/piroor/treestyletab/issues/2780)
-
 ```css
 :root {
   --tab-surface-regular: var(--theme-colors-tab,
@@ -255,9 +260,7 @@ On TST 3.5.14 and later TST always applies browser's active theme if you choose 
 ```
 
 ### Change background and foreground color of the sidebar on the combination Proton and Linux [#2942](https://github.com/piroor/treestyletab/issues/2942)
-
 If you see "too dark background color of the sidebar" on Linux, it is intentional.  Sadly Firefox doesn't provide ability to know the exact background color of the native tab bar on GNOME3 to extensions, thus TST needs to choice just one from possible colors, and TST 3.8.x uses inverted menu color, because it looks natural on Ubuntu 20.04LTS's default GNOME3 theme (Ambience). You can override the color with user styles like:
-
 ```css
 :root[color-scheme="system-color"][data-user-agent*="Linux"]
   tab-item:not(.active):not(.bundled-active):not(.highlighted),
@@ -274,24 +277,363 @@ If you see "too dark background color of the sidebar" on Linux, it is intentiona
 }
 ```
 
+## Sidebar scrollbar
 
-## Tab
+### Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
+```css
+:root.left #tabbar {
+  direction: ltr;
+  overflow-x: hidden;
+}
+/* If you use "TST Active Tab on Scroll Bar" https://addons.mozilla.org/firefox/addon/tst-active-tab-on-scroll-bar/
+   you also need to move the active tab marker to the right. */
+/*
+:root.left #tabbar.overflow .tabs::after {
+  right: 0;
+  left: unset;
+}
+*/
+```
 
-### Set font size
+### Show scrollbar with regular width
+<!--
 
+#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
+-->
+It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width).
+Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywords are available.
+```css
+
+#normal-tabs-container { scrollbar-width: auto; }
+```
+
+### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
+[TST 4.0.1](https://github.com/piroor/treestyletab/blob/b2d2ff3afb10a0663690dab331036c06f675364f/history.en.md) and later
+```css
+
+#normal-tabs-container { scrollbar-width: none; }
+:root { --shift-tabs-for-scrollbar-distance: 0px; }
+```
+[TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
+```css
+
+#tabbar { scrollbar-width: none; }
+:root { --shift-tabs-for-scrollbar-distance: 0px; }
+```
+<!--
+
+#### Before TST 3.0.15
+There was a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
+To use it on macOS, you must set "Show scroll bars: Always" in System Preferences / General, or use this command in Terminal to set it only for Firefox:
+`defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
+To remove the setting from Firefox, use:
+`defaults delete org.mozilla.firefox AppleShowScrollBars`
+-->
+
+### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
+<!--
+
+#### TST 3.2.5 and later
+-->
+```css
+/* hide scrollbar until hovering over tabs */
+
+#tabbar.overflow #normal-tabs-container { scrollbar-width: none; } 
+
+#tabbar.overflow:hover #normal-tabs-container { scrollbar-width: thin; } 
+```
+<!--
+
+#### TST 3.0.5 and later
+```css
+/* please update sizes for your environment. */
+:root {
+  --scrollbar-size: 16px;
+}
+:root.narrow-scrollbar {
+  --scrollbar-size: 8px;
+}
+:root.left-scrollbar #tabbar.overflow {
+  margin-left: calc(0px - var(--scrollbar-size));
+  transition: margin-left ease 0.25s 0.4s;
+}
+:root.right-scrollbar #tabbar.overflow {
+  margin-right: calc(0px - var(--scrollbar-size));
+  transition: margin-right ease 0.25s 0.4s;
+}
+:root.left-scrollbar #tabbar.overflow:hover {
+  margin-left: 0;
+}
+:root.right-scrollbar #tabbar.overflow:hover {
+  margin-right: 0;
+}
+```
+
+#### TST 3.0.4 and older
+```css
+:root.left-scrollbar #tabbar.overflow {
+  margin-left: calc(0px - var(--scrollbar-size));
+  transition: margin-left ease 0.25s 0.4s;
+}
+:root.right-scrollbar #tabbar.overflow {
+  margin-right: calc(0px - var(--scrollbar-size));
+  transition: margin-right ease 0.25s 0.4s;
+}
+:root.left-scrollbar #tabbar.overflow:hover {
+  margin-left: 0;
+}
+:root.right-scrollbar #tabbar.overflow:hover {
+  margin-right: 0;
+}
+:root.left-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-left: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
+}
+:root.right-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
+  margin-right: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
+}
+```
+-->
+
+### Custom scrollbar colors [#2911](https://github.com/piroor/treestyletab/issues/2911)
+It can be controlled via [`scrollbar-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color).
+The first value is for the thumb, the second value is for the background.
+```css
+
+#normal-tabs-container {
+  scrollbar-color: red blue;
+}
+```
+
+## Tab pane, tree, separators
+
+### Custom background of the tab pane/bar [#2731](https://github.com/piroor/treestyletab/issues/2731)
+```css
+:root.sidebar #background {
+  background: url("data:image/png,...");
+}
+```
+It is not recommended to use any remote image directly for traffic and security reasons, instead you should embed images as a [Data: URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs). On TST 3.5.29 and later "Load from File" button allows you to embed a Data: URL from a chosen image file.
+
+### Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
+```css
+tab-item tab-twisty {
+  margin-right: -1em;
+  opacity: 0 !important;
+  position: relative;
+  z-index: 10000;
+}
+/* This is also needed for TST 4.0.1 and later */
+tab-item-substance .ui {
+  max-width: 100%;
+}
+```
+For TST 3.2.6 and older:
+```css
+tab-item tab-twisty {
+  margin-right: -1.5em;
+  opacity: 0;
+  position: relative;
+  z-index: 10000;
+}
+```
+
+### Grouping tabs with spaces instead of indented tree [#2777](https://github.com/piroor/treestyletab/issues/2777)
+```css
+/* show separator space between root level tabs */
+tab-item[data-level="0"] {
+  margin-top: calc(var(--tab-size) / 3); /* please change this as you like */
+}
+/* cancel needless separators on exceptions */
+tab-item[data-level="0"].pinned,
+tab-item[data-level="0"].pinned + tab-item[data-level="0"],
+tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
+  margin-top: 0;
+}
+```
+
+## New tab button
+
+### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
+```css
+:root {
+  --newtab-button-size: 20px;
+}
+.newtab-button-box {
+  border-bottom: 1px solid var(--tab-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--newtab-button-size);
+}
+
+#tabbar {
+  top: calc(var(--newtab-button-size) + 1px) !important;
+  bottom: 0 !important;
+}
+
+#pinned-tabs-container {
+  top: calc(var(--newtab-button-size) + 1px) !important;
+}
+.overflow-indicator.start {
+  top: calc(var(--newtab-button-size) + 1px + var(--tabbar-top-area-size) + var(--pinned-tabs-area-size));
+}
+.overflow-indicator.end {
+  bottom: calc(var(--subpanel-area-size) + var(--tabbar-bottom-area-size));
+}
+```
+
+### Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376#issuecomment-350784695)
+```css
+
+#tabbar:not(.overflow) .after-tabs {
+  margin-top: auto;
+}
+tab-item:last-of-type {
+  margin-bottom: 0;
+}
+```
+
+### Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
+```css
+
+#tabbar.overflow .after-tabs {
+  display: block;
+}
+
+#tabbar.overflow ~ .after-tabs {
+  display: none;
+}
+```
+
+### Hide the "new tab" button at the bottom edge of the tab bar [#1591](https://github.com/piroor/treestyletab/issues/1591)
+```css
+.newtab-button-box {
+  display: none;
+}
+
+#tabbar {
+  bottom: 0 !important; /* Eliminate dead space on bottom */
+}
+```
+
+## Tab numbering and counting
+All of the options in this section need the raw count of tabs available. This is done using CSS counters:
+```css
+
+#tabbar {
+  counter-reset: vtabs atabs tabs;
+  /* vtabs tracks visible tabs, atabs tracks active tabs, tabs tracks all tabs */
+}
+tab-item:not(.collapsed):not(.discarded) {
+  counter-increment: vtabs atabs tabs;
+}
+tab-item:not(.collapsed) {
+  counter-increment: vtabs tabs;
+}
+tab-item:not(.discarded) {
+  counter-increment: atabs tabs;
+}
+tab-item {
+  counter-increment: tabs;
+}
+```
+
+### On Tabs
+
+#### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601), [#2220](https://github.com/piroor/treestyletab/issues/2220)
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting).
+This displays the number of each visible tab along side each tab.
+```css
+tab-item .extra-items-container.behind {
+  z-index: unset !important;
+}
+tab-item .extra-items-container.behind::after {
+  background: Highlight;
+  color: HighlightText;
+  content: counter(vtabs);
+  font-size: x-small;
+  right: 0.2em;
+  padding: 0.2em;
+  pointer-events: none;
+  position: absolute;
+  bottom: 0.2em;
+  z-index: 1000;
+}
+```
+
+#### Tab numbering on hovered tabs
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601-2220).
+To show tab numbering only on hovered tabs, use this CSS:
+```css
+tab-item .extra-items-container.behind::after {
+  opacity: 0;
+  transition: 0.2s;
+}
+tab-item tab-item-substance:hover .extra-items-container.behind::after {
+  opacity: 1;
+}
+```
+
+### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661) (Updated from [#3153](https://github.com/piroor/treestyletab/issues/3153))
+Both of the options in this section use the following block of CSS to position some text in the New Tab button. The text that is displayed is specified in each option below.
+```css
+:root.simulate-svg-context-fill .newtab-button::after {
+  content: var(--tab-count-text);
+  pointer-events: none;
+    
+  width: 100%;
+  /* TST 2.4.0 - Fix for Issue #1664 */
+  background: transparent !important;
+  mask: none !important;
+}
+```
+
+#### Total tab count
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
+To show only the total tab count, use this CSS:
+```css
+.newtab-button {
+  --tab-count-text: counter(tabs) " tabs";
+}
+```
+
+####  Combined active and total tab count
+> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
+To show both the active tab and total count, use this CSS:
+```css
+.newtab-button {
+  --tab-count-text: counter(atabs) "/" counter(tabs) " tabs";
+}
+```
+
+####  Hide active and total tab count
+Hide but still take up space:
+```css
+tab-item tab-counter {
+  opacity: 0;
+}
+```
+Hide and don't take up any space:
+```css
+tab-item tab-counter {
+  display: none;
+}
+```
+
+## Tab general appearance
+
+### Static
+
+#### Set font size
 For the font size in TST, use *one* of these code blocks:
-
 ```css 
 tab-item-substance {
     font-size: 10px;
 }
-
-
 tab-label {
     font-size: 10px;
 }
-
-
 tab-item .label {
     font-size: 10px; 
 }
@@ -304,12 +646,8 @@ The `Zoom` in FF's hamburger menu (the same as `Settings > Zoom`) affects only _
 
 The font sizes at `Settings > Font` affect also only _the displayed pages_, but with a catch: _The `Minimum font size` here cannot be overridden by TST Advanced CSS font size settings._ Set it to `None`, if you want to set a different font size for TST. (Web pages with no encoding set will default to `Other Writing Settings`, so you'd want to always set the font sizes there, too.)
 
-
-
-### Change tab margin
-
+#### Change tab margin
 TST uses margins of tabs to apply visual indentation and collapsion/expansion of subtree, thus overriding of `margin` and `margin-*` properties may break TST's functionalities. Instead please use custom properties `--tab-margin-left`, `--tab-margin-right`, `--tab-margin-top` and `--tab-margin-bottom` like as:
-
 ```css
 tab-item {
   --tab-margin-left: 30px;
@@ -317,8 +655,7 @@ tab-item {
 }
 ```
 
-### Change tab indentation [#3081](https://github.com/piroor/treestyletab/issues/3081)
-
+#### Change tab indentation [#3081](https://github.com/piroor/treestyletab/issues/3081)
 To change how far subtrees are indented, it is possible to override the indentation depth calculation. Eg. for half of the normal indentation, use this:
 ```css
 :root.left tab-item-substance {
@@ -326,10 +663,8 @@ To change how far subtrees are indented, it is possible to override the indentat
 }
 ```
 
-### Change tab border
-
+#### Change tab border
 Make the dividing line less (or more) prominent.
-
 ```css
 /* Less visible tab dividers. 
    A black border with a very low alpha slightly darkens any color. */
@@ -338,45 +673,7 @@ tab-item-substance {
 }
 ```
 
-### Leave as little space before the tab name as possible
-
-```css
-/* As little space before the tab name as possible.
-   The fold/unfold icon is not affected. */
-tab-item:not(.pinned) tab-item-substance {
-  padding-left: 0px !important; /* !important is required when there are enough tabs to cause a scrollbar */
-}
-```
-
-### Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
-
-```css
-/* Change styling of pending (unloaded) tabs */
-tab-item.discarded tab-item-substance {
-  opacity: 0.75;
-}
-
-tab-item.discarded .label-content {
-  color: red;
-}
-```
-
-Only favicon:
-```css
-/* Change styling of the favicon of pending (unloaded) tabs */
-tab-item.discarded tab-favicon {
-  opacity: 0.5 !important;
-}
-```
-
-### Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
-```css
-tab-item.unread .label-content {
-  font-style: italic;
-}
-```
-
-### Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
+#### Change tab height [#236](https://github.com/piroor/treestyletab/issues/236), [#2389](https://github.com/piroor/treestyletab/issues/2389)
 ```css
 tab-item {
   --tab-size: 18px !important;
@@ -388,7 +685,6 @@ tab-item  tab-item-substance {
   padding-bottom: 0 !important;
 }
 ```
-
 Old ways
 ```css
 tab-item {
@@ -399,10 +695,74 @@ tab-item  tab-item-substance {
 }
 ```
 
-### Highlight active tab
+#### Wrap tab titles (instead of cropping) [#2929](https://github.com/piroor/treestyletab/issues/2929)
+```css
+tab-item:not(.collapsed) tab-label {
+  overflow: unset;
+  white-space: unset;
+}
+```
 
+#### Leave as little space before the tab name as possible
+```css
+/* As little space before the tab name as possible.
+   The fold/unfold icon is not affected. */
+tab-item:not(.pinned) tab-item-substance {
+  padding-left: 0px !important; /* !important is required when there are enough tabs to cause a scrollbar */
+}
+```
+
+#### Invert fade-out effect of too long labels (to show their tail instead of head)
+For people using a LTR language:
+```css
+tab-label.overflow:not(.rtl) {
+   direction: rtl !important;
+}
+:root[data-label-overflow="fade"] tab-item tab-label.overflow:not(.rtl) {
+   mask-image: linear-gradient(to right, transparent 0, black 2em) !important;
+}
+```
+For people using an RTL language:
+```css
+tab-label.overflow.rtl {
+   direction: ltr !important;
+}
+:root[data-label-overflow="fade"] tab-item tab-label.overflow.rtl {
+   mask-image: linear-gradient(to left, transparent 0, black 2em) !important;
+}
+```
+
+### Indicating state, domain, containers
+
+#### State
+
+#####  Change styling of pending (unloaded) tabs [#1363](https://github.com/piroor/treestyletab/issues/1363)
+```css
+/* Change styling of pending (unloaded) tabs */
+tab-item.discarded tab-item-substance {
+  opacity: 0.75;
+}
+tab-item.discarded .label-content {
+  color: red;
+}
+```
+Only favicon:
+```css
+/* Change styling of the favicon of pending (unloaded) tabs */
+tab-item.discarded tab-favicon {
+  opacity: 0.5 !important;
+}
+```
+
+##### Show title of unread tabs in italic [#1363](https://github.com/piroor/treestyletab/issues/1363)
+```css
+tab-item.unread .label-content {
+  font-style: italic;
+}
+```
+
+##### Highlight active tab
 This makes the active tab very noticeable increasing its height and modifying the color and font
-
 ```css
 tab-item.active tab-item-substance {
   height: 39px !important;
@@ -425,31 +785,18 @@ When the container colored background is being used, the active tab highlight ca
 tab-item:not(.active) .contextual-identity-marker
 ```
 
-### Color tabs from specific domain
-
+#### Color tabs from specific domain
 This snippet changes the color for all tabs from a given domain (https://github.com in the example)
-
 ```css
 tab-item[data-current-uri^="https://github.com"] tab-item-substance {
   background-color: hsl(300, 30%, 75%);
 }
 ```
 
-### Hovered tab
+#### Containers
 
-This makes the hovered tab noticeable by modifying the color and font
-
-```css
-tab-item tab-item-substance:hover {
-  background: #193B99 !important;
-  opacity: 1;
-}
-```
-
-### Container colored background for tab [#1879](https://github.com/piroor/treestyletab/issues/1879)
-
+##### Container colored background for tab [#1879](https://github.com/piroor/treestyletab/issues/1879)
 This colors a tab based on its container's color.
-
 ```css
 .contextual-identity-marker {
   margin: 0 !important;
@@ -470,25 +817,22 @@ This colors a tab based on its container's color.
 tab-label {
   z-index: 1000;
 }
-
 /* change the base box to layout position:absolute box, from the root container box to the tab item */
 :root.group-tab li {
   position: relative;
 }
 :root.group-tab .default-favicon,
 :root.group-tab img, 
-### Change tab border
 
+### Change tab border
 Make
 :root.group-tab .label {
   z-index: 100;
 }
 ```
 
-### Container colored background for tab only in the sidebar [#2686](https://github.com/piroor/treestyletab/issues/2686)
-
+##### Container colored background for tab only in the sidebar [#2686](https://github.com/piroor/treestyletab/issues/2686)
 This colors a tab based on its container's color.
-
 ```css
 :root.sidebar .contextual-identity-marker {
   margin: 0 !important;
@@ -511,8 +855,7 @@ This colors a tab based on its container's color.
 }
 ```
 
-### Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
-
+##### Container colored underline for tab [#2346](https://github.com/piroor/treestyletab/issues/2346)
 ```css
 .contextual-identity-marker {
   top: auto !important;
@@ -524,16 +867,14 @@ This colors a tab based on its container's color.
   max-width: none !important;
   height: calc(var(--favicon-size) / 10) !important;
 }
-
 /* change the base box to layout position:absolute box, from the root container box to the tab item */
 :root.group-tab li {
   position: relative;
 }
 ```
 
-### Container icon instead of colored line for tab [#2857](https://github.com/piroor/treestyletab/issues/2857)
+#####Container icon instead of colored line for tab [#2857](https://github.com/piroor/treestyletab/issues/2857)
 You can find more icon names in the [official Firefox source code](https://searchfox.org/mozilla-central/source/browser/components/contextualidentity/content/usercontext.css).
-
 ```css
 tab-item:not(.faviconized) .contextual-identity-marker {
   width: calc(var(--tab-size) - (var(--contextual-identity-marker-margin) * 2));
@@ -561,83 +902,22 @@ tab-item[data-contextual-identity-name="Facebook"] .contextual-identity-marker {
 }
 ```
 
-### Hide twisty and collapse/expand tree by clicking on tab's icon [#1743](https://github.com/piroor/treestyletab/issues/1743)
+### Interactive
 
+#### Hovered tab
+This makes the hovered tab noticeable by modifying the color and font
 ```css
-tab-item tab-twisty {
-  margin-right: -1em;
-  opacity: 0 !important;
-  position: relative;
-  z-index: 10000;
-}
-
-/* This is also needed for TST 4.0.1 and later */
-tab-item-substance .ui {
-  max-width: 100%;
+tab-item tab-item-substance:hover {
+  background: #193B99 !important;
+  opacity: 1;
 }
 ```
 
-For TST 3.2.6 and older:
+## Tab elements
 
-```css
-tab-item tab-twisty {
-  margin-right: -1.5em;
-  opacity: 0;
-  position: relative;
-  z-index: 10000;
-}
-```
+### Tab Label content
 
-### Grouping tabs with spaces instead of indented tree [#2777](https://github.com/piroor/treestyletab/issues/2777)
-
-```css
-/* show separator space between root level tabs */
-tab-item[data-level="0"] {
-  margin-top: calc(var(--tab-size) / 3); /* please change this as you like */
-}
-/* cancel needless separators on exceptions */
-tab-item[data-level="0"].pinned,
-tab-item[data-level="0"].pinned + tab-item[data-level="0"],
-tab-item[data-level="0"] + tab-item[data-level="0"]:not([data-child-ids]) {
-  margin-top: 0;
-}
-```
-
-### Wrap tab titles (instead of cropping) [#2929](https://github.com/piroor/treestyletab/issues/2929)
-
-```css
-tab-item:not(.collapsed) tab-label {
-  overflow: unset;
-  white-space: unset;
-}
-```
-
-### Invert fade-out effect of too long labels (to show their tail instead of head)
-
-For people using a LTR language:
-
-```css
-tab-label.overflow:not(.rtl) {
-   direction: rtl !important;
-}
-:root[data-label-overflow="fade"] tab-item tab-label.overflow:not(.rtl) {
-   mask-image: linear-gradient(to right, transparent 0, black 2em) !important;
-}
-```
-
-For people using an RTL language:
-
-```css
-tab-label.overflow.rtl {
-   direction: ltr !important;
-}
-:root[data-label-overflow="fade"] tab-item tab-label.overflow.rtl {
-   mask-image: linear-gradient(to left, transparent 0, black 2em) !important;
-}
-```
-
-### Show page url beside title
-
+#### Show page url beside title
 ```css
 tab-item:not(.faviconized)::after {
   bottom: 0;
@@ -655,312 +935,9 @@ tab-item:not(.faviconized)::after {
 }
 ```
 
+### Closebox
 
-
-## Tab numbering and counting
-
-All of the options in this section need the raw count of tabs available. This is done using CSS counters:
-```css
-#tabbar {
-  counter-reset: vtabs atabs tabs;
-  /* vtabs tracks visible tabs, atabs tracks active tabs, tabs tracks all tabs */
-}
-tab-item:not(.collapsed):not(.discarded) {
-  counter-increment: vtabs atabs tabs;
-}
-tab-item:not(.collapsed) {
-  counter-increment: vtabs tabs;
-}
-tab-item:not(.discarded) {
-  counter-increment: atabs tabs;
-}
-tab-item {
-  counter-increment: tabs;
-}
-```
-
-### Numbering of tabs [#1601](https://github.com/piroor/treestyletab/issues/1601), [#2220](https://github.com/piroor/treestyletab/issues/2220)
-
-> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting).
-
-This displays the number of each visible tab along side each tab.
-
-```css
-tab-item .extra-items-container.behind {
-  z-index: unset !important;
-}
-tab-item .extra-items-container.behind::after {
-  background: Highlight;
-  color: HighlightText;
-  content: counter(vtabs);
-  font-size: x-small;
-  right: 0.2em;
-  padding: 0.2em;
-  pointer-events: none;
-  position: absolute;
-  bottom: 0.2em;
-
-  z-index: 1000;
-}
-```
-
-#### Tab numbering on hovered tabs
-
-> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#numbering-of-tabs-1601-2220).
-
-To show tab numbering only on hovered tabs, use this CSS:
-
-```css
-tab-item .extra-items-container.behind::after {
-  opacity: 0;
-  transition: 0.2s;
-}
-tab-item tab-item-substance:hover .extra-items-container.behind::after {
-  opacity: 1;
-}
-```
-
-### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661) (Updated from [#3153](https://github.com/piroor/treestyletab/issues/3153))
-
-Both of the options in this section use the following block of CSS to position some text in the New Tab button. The text that is displayed is specified in each option below.
-
-```css
-:root.simulate-svg-context-fill .newtab-button::after {
-  content: var(--tab-count-text);
-  pointer-events: none;
-    
-  width: 100%;
-
-  /* TST 2.4.0 - Fix for Issue #1664 */
-  background: transparent !important;
-  mask: none !important;
-}
-```
-
-#### Total tab count
-
-> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
-
-To show only the total tab count, use this CSS:
-
-```css
-.newtab-button {
-  --tab-count-text: counter(tabs) " tabs";
-}
-```
-
-#### Combined active and total tab count
-
-> Note: this requires the counting CSS block listed [here](#tab-numbering-and-counting) and the label CSS block listed [here](#tab-counts-in-new-tab-button-1661).
-
-To show both the active tab and total count, use this CSS:
-
-```css
-.newtab-button {
-  --tab-count-text: counter(atabs) "/" counter(tabs) " tabs";
-}
-```
-
-### Hide active and total tab count
-
-Hide but still take up space:
-
-```css
-tab-item tab-counter {
-  opacity: 0;
-}
-```
-
-Hide and don't take up any space:
-
-```css
-tab-item tab-counter {
-  display: none;
-}
-```
-
-
-## Favicon of tabs
-
-### Pre-Photon "no favicon" tab icon [#1822](https://github.com/piroor/treestyletab/issues/1822)
-
-```css
-/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed new tab favicon */
-#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] {
-  display: none;
-}
-#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
-  display: inline-block !important;
-
-  background: url("chrome://branding/content/icon32.png") no-repeat center / 100% !important;
-  mask: none !important;
-}
-#tabbar tab-item:not(.loading)[data-current-uri="about:privatebrowsing"] tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
-  background: url("chrome://browser/skin/privatebrowsing/favicon.svg") no-repeat center / 100% !important;
-}
-
-
-
-/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed default favicon */
-tab-item:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-uri^="about:addons"]):not([data-current-uri^="about:preferences"]) 
-tab-favicon .favicon-default::before {
-  background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
-  mask: none !important;
-}
-```
-
-### Hide the favicon on all tabs [#2809](https://github.com/piroor/treestyletab/issues/2809)
-
-```css
-tab-item:not(.faviconized):not(.loading) tab-favicon {
-  display: none;
-}
-```
-
-### Hide the favicon on new tabs [#1890](https://github.com/piroor/treestyletab/issues/1890)
-
-```css
-/* Hide the favicon on new tabs. */
-tab-item:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) tab-favicon {
-  visibility: hidden;
-}
-```
-
-### Change favicon for "group tab"'s folder icon
-
-SVG flexible-color icon:
-
-```css
-:root {
-  /* The "Default Browser" icon at https://design.firefox.com/icons/viewer/ */
-  --icon-heart: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="context-fill" d="M8 6s0-4 3.5-4S15 5 15 6c0 4.5-7 9-7 9z"></path><path fill="context-fill" d="M8 6s0-4-3.5-4S1 5 1 6c0 4.5 7 9 7 9l1-6z"></path></svg>');
-}
-:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before {
-  background-image: var(--icon-heart) !important;
-}
-:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
-  mask-image: var(--icon-heart) !important;
-}
-/* header icon in the group tab's content area */
-:root.group-tab h1::before {
-  mask-image: var(--icon-heart) !important;
-}
-```
-
-Any image data icon:
-
-```css
-:root {
-  /* https://iconify.design/icon-sets/flat-color-icons/ */
-  --icon-folder: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><path fill="%23FFA000" d="M38 12H22l-4-4H8c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h31c1.7 0 3-1.3 3-3V16c0-2.2-1.8-4-4-4z"/><path fill="%23FFCA28" d="M42.2 18H15.3c-1.9 0-3.6 1.4-3.9 3.3L8 40h31.7c1.9 0 3.6-1.4 3.9-3.3l2.5-14c.5-2.4-1.4-4.7-3.9-4.7z"/><rect x="0" y="0" width="48" height="48" fill="rgba(0, 0, 0, 0)" /></svg>');
-}
-:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before,
-:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before,
-:root.group-tab h1::before /* header icon in the group tab's content area */ {
-  background: transparent var(--icon-folder) no-repeat center / 100%;
-  mask: none;
-}
-```
-
-Emoji:
-
-```css
-/* icons in the sidebar (only for group tabs with specific title) */
-tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon .favicon-builtin {
-  display: none;
-}
-tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon::before {
-  content: "🛒";
-  font-size: 16px;
-}
-
-/* header icon in the group tab's content area (for all group tabs) */
-:root.group-tab h1::before {
-  background: transparent;
-  content: "🛒";
-  mask: none;
-}
-```
-
-### Hide the "unread" dot [3290](https://github.com/piroor/treestyletab/issues/3290)
-```
-/* Remove unread dot */
-tab-item.faviconized.unread:not(.active)
-tab-item-substance:not(:hover) 
-tab-favicon::before {
-  background-image: none;
-}
-```
-
-## New tab button
-
-### Put "new tab" button at the top of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376)
-
-```css
-:root {
-  --newtab-button-size: 20px;
-}
-.newtab-button-box {
-  border-bottom: 1px solid var(--tab-border);
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--newtab-button-size);
-}
-#tabbar {
-  top: calc(var(--newtab-button-size) + 1px) !important;
-  bottom: 0 !important;
-}
-#pinned-tabs-container {
-  top: calc(var(--newtab-button-size) + 1px) !important;
-}
-.overflow-indicator.start {
-  top: calc(var(--newtab-button-size) + 1px + var(--tabbar-top-area-size) + var(--pinned-tabs-area-size));
-}
-.overflow-indicator.end {
-  bottom: calc(var(--subpanel-area-size) + var(--tabbar-bottom-area-size));
-}
-```
-
-
-### Always show the "new tab" button at the bottom edge of the tab bar [#1376](https://github.com/piroor/treestyletab/issues/1376#issuecomment-350784695)
-
-```css
-#tabbar:not(.overflow) .after-tabs {
-  margin-top: auto;
-}
-tab-item:last-of-type {
-  margin-bottom: 0;
-}
-```
-
-### Always show the "new tab" button at next to the last tab [#1376](https://github.com/piroor/treestyletab/issues/1376)
-
-```css
-#tabbar.overflow .after-tabs {
-  display: block;
-}
-#tabbar.overflow ~ .after-tabs {
-  display: none;
-}
-```
-
-### Hide the "new tab" button at the bottom edge of the tab bar [#1591](https://github.com/piroor/treestyletab/issues/1591)
-
-```css
-.newtab-button-box {
-  display: none;
-}
-#tabbar {
-  bottom: 0 !important; /* Eliminate dead space on bottom */
-}
-```
-
-## Closebox
-
-### Put closebox left side, even if I choose "Left side" style
-
+#### Put closebox left side, even if I choose "Left side" style
 ```css
 :root.left tab-item tab-twisty {
   order: 10000;
@@ -970,8 +947,7 @@ tab-item:last-of-type {
 }
 ```
 
-### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
-
+#### Put closebox right side, even if I choose "Right side" style [#1387](https://github.com/piroor/treestyletab/issues/1387)
 ```css
 :root.right tab-item tab-twisty {
   order: -1;
@@ -981,16 +957,14 @@ tab-item:last-of-type {
 }
 ```
 
-### Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
-
+#### Hide tab close button always [#1524](https://github.com/piroor/treestyletab/issues/1524)
 ```css
 tab-item tab-closebox {
   display: none;
 }
 ```
 
-### Change close button style [#1564](https://github.com/piroor/treestyletab/issues/1564)
-
+####  Change close button style [#1564](https://github.com/piroor/treestyletab/issues/1564)
 ```css
 tab-closebox::after {
   /*
@@ -1025,7 +999,6 @@ tab-closebox::after {
     So ⨉ (U+2A09) looks good for me on Windows, macOS, and Linux (tested on Ubuntu).
   */
   content: "⨉";
-
   background: none;
   line-height: 1;
   mask: none;
@@ -1034,20 +1007,19 @@ tab-closebox::after {
 }
 ```
 
-### Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
-
+#### Only show tab close button on hover [#1448](https://github.com/piroor/treestyletab/issues/1448)
 ```css
 /* "#tabbar" is required for TST 3.4.0 and later! */
+
 #tabbar tab-item tab-item-substance:not(:hover) tab-closebox {
   display: none;
 }
 ```
 
-### Colored background for closebox on hover
-
+#### Colored background for closebox on hover
 <!--
-#### before version 2.4.0
 
+#### before version 2.4.0
 ```css
 tab-closebox {
   border-radius: 10px; /* vary between 0 and 10 to make the background rounder */
@@ -1069,9 +1041,8 @@ tab-closebox:hover {
 }
 ```
 
-#### version 2.4.0+
+##### version 2.4.0+
 -->
-
 A background was added by default and the X was switched to an SVG.
 ```css
 tab-item tab-closebox::before {
@@ -1087,8 +1058,7 @@ tab-item.active tab-closebox:hover::before {
 }
 ```
 
-### Show closebox for pinned tabs [#2625](https://github.com/piroor/treestyletab/issues/2625)
-
+#### Show closebox for pinned tabs [#2625](https://github.com/piroor/treestyletab/issues/2625)
 ```css
 tab-item.pinned tab-item-substance:hover tab-closebox {
   display: inline-block;
@@ -1100,157 +1070,106 @@ tab-item.pinned tab-item-substance:hover tab-closebox {
 }
 ```
 
-## Tab Bar
+### Favicon
 
-### Custom background of the tab bar [#2731](https://github.com/piroor/treestyletab/issues/2731)
-
+####  Pre-Photon "no favicon" tab icon [#1822](https://github.com/piroor/treestyletab/issues/1822)
 ```css
-:root.sidebar #background {
-  background: url("data:image/png,...");
+/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed new tab favicon */
+
+#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] {
+  display: none;
+}
+
+#tabbar tab-item:not(.loading) tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+  display: inline-block !important;
+  background: url("chrome://branding/content/icon32.png") no-repeat center / 100% !important;
+  mask: none !important;
+}
+
+#tabbar tab-item:not(.loading)[data-current-uri="about:privatebrowsing"] tab-favicon .favicon-image[src^="moz-extension://"][src$="/resources/icons/globe-16.svg"] ~ .favicon-default::before {
+  background: url("chrome://browser/skin/privatebrowsing/favicon.svg") no-repeat center / 100% !important;
+}
+/* TST 2.4.17 - Fix for #1822 - Fix for Photon themed default favicon */
+tab-item:not(.group-tab):not([data-current-uri^="chrome:"]):not([data-current-uri^="about:addons"]):not([data-current-uri^="about:preferences"]) 
+tab-favicon .favicon-default::before {
+  background: url("/sidebar/styles/icons/moon.svg") no-repeat center / 100% !important;
+  mask: none !important;
 }
 ```
 
-It is not recommended to use any remote image directly for traffic and security reasons, instead you should embed images as a [Data: URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs). On TST 3.5.29 and later "Load from File" button allows you to embed a Data: URL from a chosen image file.
-
-
-## Scrollbar
-
-### Show scrollbar in the tab bar rightside [#1362](https://github.com/piroor/treestyletab/issues/1362)
-
+#### Hide the favicon on all tabs [#2809](https://github.com/piroor/treestyletab/issues/2809)
 ```css
-:root.left #tabbar {
-  direction: ltr;
-  overflow-x: hidden;
+tab-item:not(.faviconized):not(.loading) tab-favicon {
+  display: none;
 }
+```
 
-/* If you use "TST Active Tab on Scroll Bar" https://addons.mozilla.org/firefox/addon/tst-active-tab-on-scroll-bar/
-   you also need to move the active tab marker to the right. */
-/*
-:root.left #tabbar.overflow .tabs::after {
-  right: 0;
-  left: unset;
+####  Hide the favicon on new tabs [#1890](https://github.com/piroor/treestyletab/issues/1890)
+```css
+/* Hide the favicon on new tabs. */
+tab-item:not(.loading):-moz-any([data-current-uri="about:newtab"], [data-current-uri="about:home"], [data-current-uri="about:blank"]) tab-favicon {
+  visibility: hidden;
 }
-*/
 ```
 
-### Show scrollbar with regular width
-
-<!--
-#### [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
--->
-
-It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width).
-Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywords are available.
-
+#### Change favicon for "group tab"'s folder icon
+SVG flexible-color icon:
 ```css
-#normal-tabs-container { scrollbar-width: auto; }
-```
-
-### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
-[TST 4.0.1](https://github.com/piroor/treestyletab/blob/b2d2ff3afb10a0663690dab331036c06f675364f/history.en.md) and later
-```css
-#normal-tabs-container { scrollbar-width: none; }
-:root { --shift-tabs-for-scrollbar-distance: 0px; }
-```
-
-[TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
-
-```css
-#tabbar { scrollbar-width: none; }
-:root { --shift-tabs-for-scrollbar-distance: 0px; }
-```
-
-<!--
-#### Before TST 3.0.15
-
-There was a setting in the Preferences of Tree Style Tab to hide or narrow the scrollbar.
-
-To use it on macOS, you must set "Show scroll bars: Always" in System Preferences / General, or use this command in Terminal to set it only for Firefox:
-`defaults write org.mozilla.firefox AppleShowScrollBars -string Always`
-To remove the setting from Firefox, use:
-`defaults delete org.mozilla.firefox AppleShowScrollBars`
--->
-
-### Auto hide scrollbar [#1923](https://github.com/piroor/treestyletab/issues/1923)
-
-<!--
-#### TST 3.2.5 and later
--->
-
-```css
-/* hide scrollbar until hovering over tabs */
-#tabbar.overflow #normal-tabs-container { scrollbar-width: none; } 
-#tabbar.overflow:hover #normal-tabs-container { scrollbar-width: thin; } 
-```
-
-<!--
-#### TST 3.0.5 and later
-
-```css
-/* please update sizes for your environment. */
 :root {
-  --scrollbar-size: 16px;
+  /* The "Default Browser" icon at https://design.firefox.com/icons/viewer/ */
+  --icon-heart: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="context-fill" d="M8 6s0-4 3.5-4S15 5 15 6c0 4.5-7 9-7 9z"></path><path fill="context-fill" d="M8 6s0-4-3.5-4S1 5 1 6c0 4.5 7 9 7 9l1-6z"></path></svg>');
 }
-:root.narrow-scrollbar {
-  --scrollbar-size: 8px;
+:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before {
+  background-image: var(--icon-heart) !important;
 }
-
-:root.left-scrollbar #tabbar.overflow {
-  margin-left: calc(0px - var(--scrollbar-size));
-  transition: margin-left ease 0.25s 0.4s;
+:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before {
+  mask-image: var(--icon-heart) !important;
 }
-:root.right-scrollbar #tabbar.overflow {
-  margin-right: calc(0px - var(--scrollbar-size));
-  transition: margin-right ease 0.25s 0.4s;
-}
-
-:root.left-scrollbar #tabbar.overflow:hover {
-  margin-left: 0;
-}
-:root.right-scrollbar #tabbar.overflow:hover {
-  margin-right: 0;
+/* header icon in the group tab's content area */
+:root.group-tab h1::before {
+  mask-image: var(--icon-heart) !important;
 }
 ```
-
-#### TST 3.0.4 and older
-
+Any image data icon:
 ```css
-:root.left-scrollbar #tabbar.overflow {
-  margin-left: calc(0px - var(--scrollbar-size));
-  transition: margin-left ease 0.25s 0.4s;
+:root {
+  /* https://iconify.design/icon-sets/flat-color-icons/ */
+  --icon-folder: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><path fill="%23FFA000" d="M38 12H22l-4-4H8c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h31c1.7 0 3-1.3 3-3V16c0-2.2-1.8-4-4-4z"/><path fill="%23FFCA28" d="M42.2 18H15.3c-1.9 0-3.6 1.4-3.9 3.3L8 40h31.7c1.9 0 3.6-1.4 3.9-3.3l2.5-14c.5-2.4-1.4-4.7-3.9-4.7z"/><rect x="0" y="0" width="48" height="48" fill="rgba(0, 0, 0, 0)" /></svg>');
 }
-:root.right-scrollbar #tabbar.overflow {
-  margin-right: calc(0px - var(--scrollbar-size));
-  transition: margin-right ease 0.25s 0.4s;
-}
-
-:root.left-scrollbar #tabbar.overflow:hover {
-  margin-left: 0;
-}
-:root.right-scrollbar #tabbar.overflow:hover {
-  margin-right: 0;
-}
-
-:root.left-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
-  margin-left: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
-}
-:root.right-scrollbar.narrow-scrollbar #tabbar.overflow:hover {
-  margin-right: calc(var(--narrow-scrollbar-size) - var(--scrollbar-size));
+:root:not(.simulate-svg-context-fill) tab-item.group-tab .favicon-builtin::before,
+:root.simulate-svg-context-fill tab-item.group-tab .favicon-builtin::before,
+:root.group-tab h1::before /* header icon in the group tab's content area */ {
+  background: transparent var(--icon-folder) no-repeat center / 100%;
+  mask: none;
 }
 ```
--->
-
-### Custom scrollbar colors [#2911](https://github.com/piroor/treestyletab/issues/2911)
-
-It can be controlled via [`scrollbar-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color).
-The first value is for the thumb, the second value is for the background.
-
+Emoji:
 ```css
-#normal-tabs-container {
-  scrollbar-color: red blue;
+/* icons in the sidebar (only for group tabs with specific title) */
+tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon .favicon-builtin {
+  display: none;
+}
+tab-item.group-tab[data-current-uri*="/resources/group-tab.html?title=Shopping"] tab-favicon::before {
+  content: "🛒";
+  font-size: 16px;
+}
+/* header icon in the group tab's content area (for all group tabs) */
+:root.group-tab h1::before {
+  background: transparent;
+  content: "🛒";
+  mask: none;
 }
 ```
 
+#### Hide the "unread" dot [3290](https://github.com/piroor/treestyletab/issues/3290)
+```
+/* Remove unread dot */
+tab-item.faviconized.unread:not(.active)
+tab-item-substance:not(:hover) 
+tab-favicon::before {
+  background-image: none;
+}
+```
 
 # For [userChrome.css](https://web.archive.org/web/20200531130143/https://developer.mozilla.org/en-US/docs/Archive/Mozilla/XUL/Tutorial/Modifying_the_Default_Skin#Customize_with_userChrome.css)
 
@@ -1272,10 +1191,12 @@ You need to set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` 
 ## Hide horizontal tabs at the top of the window [#1349](https://github.com/piroor/treestyletab/issues/1349), [#1672](https://github.com/piroor/treestyletab/issues/1672#issuecomment-350940946), [#2147](https://github.com/piroor/treestyletab/issues/2147)
 
 ```css
+
 #main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar > .toolbar-items {
   opacity: 0;
   pointer-events: none;
 }
+
 #main-window:not([tabsintitlebar="true"]) #TabsToolbar {
     visibility: collapse !important;
 }
@@ -1287,6 +1208,7 @@ If you don't have title bar on mac OS you will also need to choose _Customize_ f
 If you still see a single, fine white line where the tabs used to be, you can remove it by also adding this rule:
 
 ```css
+
 #main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar .titlebar-spacer {
         border-inline-end: none;
 }
@@ -1308,12 +1230,14 @@ If you place buttons in the tab bar, before you execute this code, the bar and b
 
 ```css
 /* Hide horizontal tabs at the top of the window */
+
 #tabbrowser-tabs {
   visibility: collapse !important;
 }
 ```
 altered css-code for firefox version 106+
 ```css
+
 #tabbrowser-tabs {
 visibility: collapse !important;
 min-height: 0 !important;
@@ -1334,22 +1258,26 @@ or: hamburger menu -> Customize, check "Title Bar" at the bottom.
 
 ```css
 /* Adding empty space for buttons */
+
 #nav-bar {
 	margin-right:140px;
 }
 
 /* 15px for dragging whole window by mouse*/
+
 #titlebar {
 	appearance: none !important;
 	height: 15px;
 }
 
 /* Fix for main menu calling by Alt button */
+
 #titlebar > #toolbar-menubar {
 	margin-top: 10px;
 }
 
 /* Move minimize/restore/close buttons to empty space */
+
 #TabsToolbar > .titlebar-buttonbox-container {
 	display: block;
 	position: absolute;
@@ -1365,6 +1293,7 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 (You'll need to also use the "customize menu" to add "Flexible Space" on the left in order to leave empty space for the window buttons.)
 
 ```css
+
 #titlebar {
   appearance: none !important;
   height: 0px;
@@ -1386,9 +1315,11 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
   left: 0px;
 }
 ```
+
 ## Move the sidebar header to the bottom of the sidebar 
 
 ```css
+
 #sidebar-box {
   flex-direction: column-reverse;
 }
@@ -1399,6 +1330,7 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 ### For only Tree Style Tab sidebar [#1397](https://github.com/piroor/treestyletab/issues/1397)
 
 ```css
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
   display: none;
 }
@@ -1407,6 +1339,7 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 ### For all sidebars [#1373](https://github.com/piroor/treestyletab/issues/1373)
 
 ```css
+
 #sidebar-header {
   display: none;
 }
@@ -1415,6 +1348,7 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 ## Reduce minimum width of the sidebar [#1373](https://github.com/piroor/treestyletab/issues/1373)
 
 ```css
+
 #sidebar-box {
   min-width: 100px !important;
 }
@@ -1429,17 +1363,19 @@ You don't need any custom style rules. Click the header's dropdown menu and choo
 Note: this will also hide link title tooltips in web pages also.
 
 ```css
+
 #aHTMLTooltip,
+
 #remoteBrowserTooltip {
   display: none !important
 }
 ```
 
-
 ## Auto-show/hide sidebar by mouseover (hover)
 
 ```css
 /*Collapse in default state and add transition*/
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   overflow: hidden;
   min-width: 40px !important;
@@ -1450,7 +1386,9 @@ Note: this will also hide link title tooltips in web pages also.
 }
 
 /*Expand to 260px on hover*/
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover,
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar {
   min-width: 260px !important;
   max-width: 260px !important;
@@ -1461,24 +1399,29 @@ Note: this will also hide link title tooltips in web pages also.
 ## Full Auto-show/hide Theme
 ```css
 /* Hide main tabs toolbar */
+
 #main-window[tabsintitlebar="true"]:not([extradragspace="true"]) #TabsToolbar > .toolbar-items {
     opacity: 0;
     pointer-events: none;
 }
+
 #main-window:not([tabsintitlebar="true"]) #TabsToolbar {
     visibility: collapse !important;
 }
 
 /* Sidebar min and max width removal */
+
 #sidebar-box {
     max-width: none !important;
     min-width: 0px !important;
 }
 /* Hide splitter, when using Tree Style Tab. */
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] + #sidebar-splitter {
     display: none !important;
 }
 /* Hide sidebar header, when using Tree Style Tab. */
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
     visibility: collapse;
 }
@@ -1488,16 +1431,19 @@ Note: this will also hide link title tooltips in web pages also.
     --thin-tab-width: 30px;
     --wide-tab-width: 200px;
 }
+
 #sidebar-box:not([sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]) {
     min-width: var(--wide-tab-width) !important;
     max-width: none !important;
 }
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
     position: relative !important;
     transition: all 100ms !important;
     min-width: var(--thin-tab-width) !important;
     max-width: var(--thin-tab-width) !important;
 }
+
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
     transition: all 200ms !important;
     transition-delay: 0.2s !important;
@@ -1510,6 +1456,7 @@ Note: this will also hide link title tooltips in web pages also.
 And the associated tab theme to put into TST Addon preferences "Extra style rules for sidebar contents":
 ```css
 /* Hide border on tab bar, force its state to 'scroll', adjust margin-left for width of scrollbar. */ 
+
 #tabbar { border: 0; overflow-y: scroll !important; margin-left: -18px !important; scrollbar-width: auto; }
 
 /* Hide .twisty and adjust margins so favicons have 7px on left. */
@@ -1549,6 +1496,7 @@ tab-item:hover .closebox {
 :root {
     background-color: #383838;
 }
+
 #tabbar {
     border-right: 1px solid #1d1d1d;
     box-shadow: none !important;
@@ -1649,7 +1597,9 @@ Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compa
 ## Auto-hide sidebar when fullscreen [#1548](https://github.com/piroor/treestyletab/issues/1548)
 
 ```css
+
 #main-window[inFullscreen] #sidebar-box,
+
 #main-window[inFullscreen] #sidebar-splitter {
   display: none !important;
   width: 0px !important;
@@ -1661,6 +1611,7 @@ Taken from [reddit](https://www.reddit.com/r/FirefoxCSS/comments/7emhsq/my_compa
 It is possible to only apply some code when a certain [title preface](https://developer.mozilla.org/Add-ons/WebExtensions/API/windows/update) is set by a WebExtension. The title preface can be set to a windows' tab count with an extension like [Tab Count in Window Title](https://addons.mozilla.org/firefox/addon/tab-count-in-window-title) and when that extension is installed the following code will hide the sidebar for windows with one tab:
 
 ```css
+
 #main-window[titlepreface^="[1] "] #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   visibility: collapse !important;
 }
