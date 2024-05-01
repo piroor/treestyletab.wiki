@@ -87,4 +87,4 @@ Instructions for loading CSS for the sidebar internals [may be found here](https
 
 ---
 
-This wiki has a large amount of user-contributed CSS snippets. They may be found [here](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules).
+[This wiki has a large amount of user-contributed CSS snippets](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules).
