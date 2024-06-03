@@ -518,9 +518,13 @@ tab-item:last-of-type {
 ```
 
 ## Tab numbering and counting
-All of the options in this section need the raw count of tabs available. This is done using CSS counters:
-```css
 
+**Important note: CSS counter hack on this section is not effective on TST 4.0 and later. Instead there is a helper addon for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/).**
+
+All of the options in this section need the raw count of tabs available. This is done using CSS counters:
+
+
+```css
 #tabbar {
   counter-reset: vtabs atabs tabs;
   /* vtabs tracks visible tabs, atabs tracks active tabs, tabs tracks all tabs */
