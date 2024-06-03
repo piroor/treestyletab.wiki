@@ -38,6 +38,7 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [TST-MiddleClick](https://addons.mozilla.org/firefox/addon/tst-middleclick/) 「閉じたタブを開き直す」「現在アクティブなタブを閉じる」といった操作を、サイドバーの空の領域上でのミドルクリックで実行します。
 * [TST New Tabs First](https://addons.mozilla.org/firefox/addon/tst-new-tabs-first/) 子タブでない形で開かれた新しいタブを、サイドバーの最上部に配置するようにします。
 * [TST Select Random Tab](https://addons.mozilla.org/firefox/addon/tst-select-random-tab/) ツリー内のタブをランダムに選択するコンテキストメニュー項目を追加します。
+* [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) タブに番号を表示します。
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) よく訪れるタブをお気に入りに登録し、キーボードショートカットでそれらの間をフォーカス移動できるようにします。
 * [TST Tab Search](https://addons.mozilla.org/firefox/addon/tst-search/) サイドバー内のタブをフィルタリングして表示する検索窓を（サブパネルとして）追加します。
 * [UnloadTabs](https://addons.mozilla.org/firefox/addon/unload-tabs/) TSTのサイドバー上のコンテキストメニューに対応しています。
