@@ -39,7 +39,7 @@ Some extend the behavior of TST's sidebar panel:
 * [TST-MiddleClick](https://addons.mozilla.org/firefox/addon/tst-middleclick/) allows you to run "undo close tab" or "close currently active tab" command on middle click on the sidebar.
 * [TST New Tabs First](https://addons.mozilla.org/firefox/addon/tst-new-tabs-first/) puts a newly opened root level at the top of the sidebar.
 * [TST Select Random Tab](https://addons.mozilla.org/firefox/addon/tst-select-random-tab/) adds a context menu option for selecting a random tab in a Tree Style Tab tree.
-* [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) provides a tab number on each tab as an alternative of legacy CSS counter hack.
+* [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) places a tab number on each tab.
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) marks frequently visited tabs as favorites and quickly navigate between them using hotkeys.
 * [TST Tab Search](https://addons.mozilla.org/firefox/addon/tst-search/) provides a search field (as a subpanel) to filter opened tabs in the sidebar.
 * [UnloadTabs](https://addons.mozilla.org/firefox/addon/unload-tabs/) supports the fake context menu in the Tree Style Tab sidebar.
