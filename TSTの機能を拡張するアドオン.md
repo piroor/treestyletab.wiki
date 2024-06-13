@@ -37,6 +37,7 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [TST Lock](https://addons.mozilla.org/firefox/addon/tst-lock/) Ctrl-Shift-クリックしたタブをロックし、誤って閉じられないようにします。
 * [TST-MiddleClick](https://addons.mozilla.org/firefox/addon/tst-middleclick/) 「閉じたタブを開き直す」「現在アクティブなタブを閉じる」といった操作を、サイドバーの空の領域上でのミドルクリックで実行します。
 * [TST New Tabs First](https://addons.mozilla.org/firefox/addon/tst-new-tabs-first/) 子タブでない形で開かれた新しいタブを、サイドバーの最上部に配置するようにします。
+* [TST Number Navigation](https://addons.mozilla.org/firefox/addon/tst-number-navigation/) 表示されている（TSTのサイドバー内で折りたたまれていない）タブのみに番号順でフォーカスするためのショートカットを提供します。
 * [TST Select Random Tab](https://addons.mozilla.org/firefox/addon/tst-select-random-tab/) ツリー内のタブをランダムに選択するコンテキストメニュー項目を追加します。
 * [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) タブに番号を表示します。
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) よく訪れるタブをお気に入りに登録し、キーボードショートカットでそれらの間をフォーカス移動できるようにします。
