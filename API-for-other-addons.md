@@ -1047,7 +1047,36 @@ For example:
 let parentTab = await browser.runtime.sendMessage(TST_ID, {
   type: 'group-tabs',
   title: 'New Group', // optional, title of the created group tab (available on TST 3.9.13 and later)
-  tabs: [1, 2, 3] // required, array of tabs.Tab.id or alias
+  tabs: [1, 2, 3], // required, array of tabs.Tab.id or alias
+});
+```
+
+TST 4.0.19 and later supports `temporary` and `temporaryAggressive` boolean options, to control checkboxes in the group tab.
+
+```javascript
+// Close the group tab when there is no child tab
+let parentTab = await browser.runtime.sendMessage(TST_ID, {
+  type: 'group-tabs',
+  title: 'New Group',
+  tabs: [1, 2, 3],
+  temporary: true,
+});
+
+// Close the group tab when there is only one child tab is left
+let parentTab = await browser.runtime.sendMessage(TST_ID, {
+  type: 'group-tabs',
+  title: 'New Group',
+  tabs: [1, 2, 3],
+  temporaryAggressive: true,
+});
+
+// Never close the group tab even if there is no child tab
+let parentTab = await browser.runtime.sendMessage(TST_ID, {
+  type: 'group-tabs',
+  title: 'New Group',
+  tabs: [1, 2, 3],
+  temporary: false,
+  temporaryAggressive: false,
 });
 ```
 
