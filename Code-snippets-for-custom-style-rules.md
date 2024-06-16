@@ -519,7 +519,7 @@ tab-item:last-of-type {
 
 ## Tab numbering and counting
 
-**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there is a helper addon for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/).**
+**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there are helper addons for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) (adds numbers to every tab) and [tst-tab-count](https://addons.mozilla.org/en-US/firefox/addon/tst-tab-count/) (adds tab count to "new tab" button).**
 
 All of the options in this section need the raw count of tabs available. This is done using CSS counters:
 
