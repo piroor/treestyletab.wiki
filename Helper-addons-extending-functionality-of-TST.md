@@ -28,6 +28,7 @@ Some extend the behavior of TST's sidebar panel:
 * [Tree Style Tab Focus Preceding Tab on Close](https://addons.mozilla.org/firefox/addon/tst-focus-preceding-tab/) focuses the previous tab instead of the next tab when a tab is closed.
 * [Tree Style Tab in Separate Window](https://addons.mozilla.org/firefox/addon/tst-in-separate-window/) allows you to open the Tree Style Tab sidebar page in a new window.
 * [Tree Style Tab Mouse Wheel](https://addons.mozilla.org/firefox/addon/tree-style-tab-mouse-wheel/) allows you to switch active tab by wheel scrolling.
+* [TST Active and Total Tabs Counter](https://addons.mozilla.org/en-US/firefox/addon/tst-active-and-total-tabs-ctr/) tracks your active (non-discarded) and total tabs by window and in total and places the information on the TST new tab button.
 * [TST Change Close Tab Button Behavior](https://addons.mozilla.org/firefox/addon/tst-change-close-tab-button-be/) allows you to close the parent and its all descendants with a middle-click on the closebox of a parent tab, whether the tree is expanded or collapsed.
 * [TST Colored Tabs](https://addons.mozilla.org/firefox/addon/tst-colored-tabs/) gives custom background color for tabs based on their domain.
 * [TST Colorize Tabs](https://addons.mozilla.org/firefox/addon/tst-colorize-tabs/) allows to set individual color for each tab in order to highlight it.
