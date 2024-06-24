@@ -519,7 +519,7 @@ tab-item:last-of-type {
 
 ## Tab numbering and counting
 
-**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there are helper addons for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) (adds numbers to every tab), [tst-tab-count](https://addons.mozilla.org/en-US/firefox/addon/tst-tab-count/) and/or [[TST Active and Total Tabs Counter](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/)](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/) (adds tab count to "new tab" button).**
+**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there are helper addons for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) (adds numbers to every tab), [tst-tab-count](https://addons.mozilla.org/en-US/firefox/addon/tst-tab-count/) and/or [TST Active and Total Tabs Counter](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/) (adds tab count to "new tab" button).**
 
 All of the options in this section need the raw count of tabs available. This is done using CSS counters:
 
@@ -581,7 +581,7 @@ tab-item tab-item-substance:hover .extra-items-container.behind::after {
 
 ### Tab counts in new tab button [#1661](https://github.com/piroor/treestyletab/issues/1661) (Updated from [#3153](https://github.com/piroor/treestyletab/issues/3153))
 
-**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there are helper addons for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) (adds numbers to every tab), [tst-tab-count](https://addons.mozilla.org/en-US/firefox/addon/tst-tab-count/) and/or [[TST Active and Total Tabs Counter](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/)](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/) (adds tab count to "new tab" button).**
+**Important note: [CSS counter hack on this section is not available anymore on TST 4.0 and later](https://github.com/piroor/treestyletab/issues/3486). Instead there are helper addons for the purpose: [tst-tabcount](https://addons.mozilla.org/firefox/addon/tst-tabcount/) (adds numbers to every tab), [tst-tab-count](https://addons.mozilla.org/en-US/firefox/addon/tst-tab-count/) and/or [TST Active and Total Tabs Counter](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/) (adds tab count to "new tab" button).**
 
 Both of the options in this section use the following block of CSS to position some text in the New Tab button. The text that is displayed is specified in each option below.
 ```css
