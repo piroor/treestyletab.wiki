@@ -27,6 +27,7 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [Tree Style Tab Focus Preceding Tab on Close](https://addons.mozilla.org/firefox/addon/tst-focus-preceding-tab/) アクティブなタブを閉じたとき、次のタブではなく前のタブにフォーカスを移動するようにします。
 * [Tree Style Tab in Separate Window](https://addons.mozilla.org/firefox/addon/tst-in-separate-window/) TSTのサイドバーを別ウィンドウで表示します。
 * [Tree Style Tab Mouse Wheel](https://addons.mozilla.org/firefox/addon/tree-style-tab-mouse-wheel/) ホイールスクロールでアクティブなタブを切り替えられるようにします。
+* [TST Active and Total Tabs Counter](https://addons.mozilla.org/firefox/addon/tst-active-and-total-tabs-ctr/) ウィンドウ内および全体のアンロードされていないタブの数を「新しいタブ」ボタンの中に表示します。
 * [TST Change Close Tab Button Behavior（TSTのタブを閉じるボタンの挙動を変更）](https://addons.mozilla.org/firefox/addon/tst-change-close-tab-button-be/) ツリーの開閉状態にかかわらず、親タブのクローズボックスのミドルクリックでツリー全体を閉じられるようにします。
 * [TST Colored Tabs](https://addons.mozilla.org/firefox/addon/tst-colored-tabs/) タブのドメインに基づいてタブの背景色を変えます。
 * [TST Colorize Tabs](https://addons.mozilla.org/firefox/addon/tst-colorize-tabs/) タブを強調するために、個々のタブに色を設定できるようにします。
