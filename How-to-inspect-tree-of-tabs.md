@@ -57,6 +57,27 @@ Then please post the captured HTML (at the step 2) and JSON (at the step 3) as e
 
 On TST 2.4.22 or later, you can collect recent 1000 logs after things happened. It will help us to collect logs appearing only on the startup process of the browser itself. In the remote debugger's console, please run: `log.logs.join('\n')`
 
+# How to collect startup logs of TST?
+
+Startup logs will help us to understand what happened on your environment, when you see blank sidebar with failed initialization of TST.
+
+1. Start your Firefox with TST.
+2. Confirm that TST failed to initialize.
+3. Go to `about:debugging`
+4. Click "This Firefox" in the left sidebar.
+5. Click "Inspect" button of the Tree Style Tab item in the list of extensions.
+6. A debugger window is opened.
+7. Click iframe chooser icon and choose "/background/background.html".  
+   ![image](https://github.com/piroor/treestyletab/assets/70062/1ba3a96b-5b91-4665-8dd8-6afba9f55d5b)
+8. Choose "Console".
+9. Run a script: `import('/common/MetricsData.js').then(ns =>console.log(ns.default.toString()))`
+10. Collect the output.
+11. Click iframe chooser icon and choose "/sidebar/sidebar.html".
+12. Run a script: `import('/common/MetricsData.js').then(ns =>console.log(ns.default.toString()))`
+13. Collect the output.
+
+Collected logs may be shorter than [the one on the success case](https://github.com/piroor/treestyletab/issues/3576#issuecomment-2196004392), if something happens while TST's initialization, and it may help to understand where TST was failed at.
+
 # How to collect a performance profile?
 
 On recent versions Firefox, you need to use the browser toolbox of TST itself instead of debugger for TST.
