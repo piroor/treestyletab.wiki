@@ -68,7 +68,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [When the tab bar becomes scrollable or unscrollable](#when-the-tab-bar-becomes-scrollable-or-unscrollable)
   * [When tree structure is modified](#when-tree-structure-is-modified)
   * [When tree is collapsed or expanded](#when-tree-is-collapsed-or-expanded)
-  * [When a tab is sticked or unsticked to/from tab bar edges](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges)
+  * [When a tab is stuck or unstuck to/from tab bar edges](#when-a-tab-is-stuck-or-unstuck-tofrom-tab-bar-edges)
   * [When permissions for your addon are changed](#when-permissions-for-your-addon-are-changed)
   * [Suppress handling of new tabs by TST](#suppress-handling-of-new-tabs-by-tst)
   * [Suppress unintentional focus change by TST](#suppress-unintentional-focus-change-by-tst)
@@ -767,8 +767,8 @@ This API is available on TST 4.0 or later.
 
 You can control sticky state of tabs via messages with types `stick-tab`, `unstick-tab`, and `toggle-sticky-state`.
 
-* `stick-tab` marks specified tab to be sticked to tab bar edges.
-* `unstick-tab` unmarks specified tab to be sticked.
+* `stick-tab` marks specified tab to be stuck to tab bar edges.
+* `unstick-tab` unmarks specified tab to be stuck.
 * `toggle-sticky-state` toggles sticky state of tabs based on the first specified tab.
 
 For example:
@@ -780,9 +780,9 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 });
 ```
 
-Please note that this API just marks the tab as "to be sticked" or unmarks, so the tab won't be sticked to tab bar edges while it is in the viewport. The tab will be sticked when it is scrolled out, and unsticked when it moves into the viewport.
+Please note that this API just marks the tab as "to be stuck" or unmarks, so the tab won't be stuck to tab bar edges while it is in the viewport. The tab will be stuck when it is scrolled out, and unstuck when it moves into the viewport.
 
-See also [a notification type to know a tab is sticked or unsticked](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges).
+See also [a notification type to know a tab is stuck or unstuck](#when-a-tab-is-stuck-or-unstuck-tofrom-tab-bar-edges).
 
 And, there are more message types `register-auto-sticky-states` and `unregister-auto-sticky-states` to make tabs with something states sticky automatically.
 They accepts only one parameter:
@@ -1297,7 +1297,8 @@ Each tree item is presented as an object with following properties:
    * `from-external`: The tab is detected as a tab opened from any external application. (Available on TST 4.0 and later.)
    * `from-firefox-view`: The tab is detected as a tab opened from Firefox View. (Available on TST 4.0 and later.)
    * `opened-for-same-website`: The tab is detected as a tab opened with a URL which the domain is same to the active tab. (Available on TST 4.0 and later.)
-   * `sticky`: The tab is marked to be sticked to tab bar edges. (Available on TST 4.0 and later.)
+   * `sticky`: The tab is marked to be stuck to tab bar edges. (Available on TST 4.0 and later.)
+   * `stuck`: The tab is really stuck to one of tab bar edges. Note that this state is presented only when the information is given from the visible sidebar panel, e.g. a part of a `try-scroll-to-activated-tab` notification. (Available on TST 4.0.23 and later.)
  * `indent`: the indent level of the tab (integer). It is `0` for top level tabs. (Note: this property is available on Tree Style Tab 2.4.8 and later.)
  * `children`: an array of child tabs with same format (extended `tabs.Tab`) recursively.
  * `ancestorTabIds`: an array of ancestor tabs' `tabs.Tab.id` (integer). The first item is the direct parent of the tab, the last item is the root level parent. (Note: this property is available on Tree Style Tab 2.4.17 and later.)
@@ -1925,16 +1926,16 @@ When a tree is collapsed or expanded, a notification message with the type `tree
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
-### When a tab is sticked or unsticked to/from tab bar edges
+### When a tab is stuck or unstuck to/from tab bar edges
 
 This API is available on TST 4.0 or later.
 
-When a tab is marked to be sticked or unmarked, a notification message with the type `tab-sticky-state-changed` will be delivered to listeners. The message object will have properties:
+When a tab is marked to be stuck or unmarked, a notification message with the type `tab-sticky-state-changed` will be delivered to listeners. The message object will have properties:
 
  * `tab`: [A tree item](#data-format) corresponding to the tab which is changed its sticky state.
- * `sticky`: A boolean, indicating the tab is marked to be sticked (`true`) or not (`false`).
+ * `sticky`: A boolean, indicating the tab is marked to be stuck (`true`) or not (`false`).
 
-Please note that this notification will be delivered *when the user does something action to mark a tab to be sticked or unmarked*, not when the tab is moved away from the viewport and really sticked to a tab bar edge.
+Please note that this notification will be delivered *when the user does something action to mark a tab to be stuck or unmarked*, not when the tab is moved away from the viewport and really stuck to a tab bar edge.
 
 This notification won't be delivered if it happens on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
@@ -2348,7 +2349,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`tab-mouseout`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseover`](#when-the-pointer-is-moved-over-tabs)
 * [`tab-mouseup`](#when-a-tab-is-clicked)
-* [`tab-sticky-state-changed`](#when-a-tab-is-sticked-or-unsticked-tofrom-tab-bar-edges)
+* [`tab-sticky-state-changed`](#when-a-tab-is-stuck-or-unstuck-tofrom-tab-bar-edges)
 * [`tabs-rendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tabs-unrendered`](#when-one-or-more-tabs-are-renderedun-rendered)
 * [`tree-attached`](#when-tree-structure-is-modified)
