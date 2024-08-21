@@ -75,8 +75,9 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Suppress unintentional expansion of collapsed tree by TST](#suppress-unintentional-expansion-of-collapsed-tree-by-tst)
   * [Suppress unintentional collapsion of expanded tree by TST](#suppress-unintentional-collapsion-of-expanded-tree-by-tst)
   * [Suppress autofixing of tree structure for moved tabs](#suppress-autofixing-of-tree-structure-for-moved-tabs)
-* [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
-* [Suppress auto-grouping of newly opened tabs](#suppress-auto-grouping-of-newly-opened-tabs)
+  * [Suppress auto-scrolling to activated tabs](#suppress-auto-scrolling-to-activated-tabs)
+  * [Suppress the "Are you sure you want to continue?" for closing multiple tabs](#suppress-the-are-you-sure-you-want-to-continue-for-closing-multiple-tabs)
+  * [Suppress auto-grouping of newly opened tabs](#suppress-auto-grouping-of-newly-opened-tabs)
 * [Manipulate bookmarks](#manipulate-bookmarks)
   * [Open bookmarks with structure](#open-bookmarks-with-structure)
 * [Appendix: Index of message types](#appendix-index-of-message-types)
@@ -2177,7 +2178,42 @@ browser.runtime.onMessageExternal.addListener((message, sender) => {
 
 This notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
 
-## Suppress the "Are you sure you want to continue?" for closing multiple tabs
+
+### Suppress auto-scrolling to activated tabs
+
+This API is available on TST 4.0.23 or later.
+
+A message with the type `try-scroll-to-activated-tab` will be notified before TST tris to scroll the sidebar contents to the tab when the tab gets focus.
+Here is a list of properties the message object has:
+
+* `tab`: [A tree item](#data-format) corresponding to the moved tab.
+
+If any addon responds to the message with a boolean value `true`, TST won't scroll the sidebar to the tab.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  switch (sender.id) {
+    case TST_ID:
+      switch (message.type) {
+        ...
+        case 'try-scroll-to-activated-tab':
+          // Don't scroll the sidebar when the activated tab is stuck.
+          if (message.type.states.includes('stuck'))
+            return Promise.resolve(true);
+          return;
+        ...
+      }
+      break;
+  }
+});
+```
+
+This notifications won't be delivered if they happen on a private window and [your addon is not allowed for private windows](#information-in-private-windows).
+
+
+
+### Suppress the "Are you sure you want to continue?" for closing multiple tabs
 
 This API is available on TST 2.7.3 or later.
 
@@ -2192,7 +2228,7 @@ browser.runtime.sendMessage(TST_ID, {
 
 After that TST won't show the confirmation dialog for specified tabs.
 
-## Suppress auto-grouping of newly opened tabs
+### Suppress auto-grouping of newly opened tabs
 
 `block-grouping` type message disables the auto-grouping behavior for newly opened tabs.
 
@@ -2369,4 +2405,5 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`try-fixup-tree-on-tab-moved`](#suppress-autofixing-of-tree-structure-for-moved-tabs)
 * [`try-handle-newtab`](#suppress-handling-of-new-tabs-by-tst)
 * [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst)
+* [`try-scroll-to-activated-tab`](#suppress-auto-scrolling-to-activated-tabs)
 * [`try-move-focus-from-collapsing-tree`](#suppress-unintentional-focus-change-by-tst)
