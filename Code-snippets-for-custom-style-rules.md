@@ -808,7 +808,7 @@ This colors a tab based on its container's color.
 .contextual-identity-marker {
   margin: 0 !important;
   position: absolute !important;
-  pointer-events: none;Full Auto-show/hide Theme
+  pointer-events: none;
   z-index: 0;
   
   bottom: 0 !important;
@@ -844,7 +844,7 @@ This colors a tab based on its container's color.
 :root.sidebar .contextual-identity-marker {
   margin: 0 !important;
   position: absolute !important;
-  pointer-events: none;Full Auto-show/hide Theme
+  pointer-events: none;
   z-index: 0;
   
   bottom: 0 !important;
@@ -1449,6 +1449,7 @@ Note: this will also hide link title tooltips in web pages also.
     transition: all 100ms !important;
     min-width: var(--thin-tab-width) !important;
     max-width: var(--thin-tab-width) !important;
+    z-index: calc(var(--browser-area-z-index-tabbox, 2) + 1);
 }
 
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
