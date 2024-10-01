@@ -1449,7 +1449,7 @@ Note: this will also hide link title tooltips in web pages also.
     transition: all 100ms !important;
     min-width: var(--thin-tab-width) !important;
     max-width: var(--thin-tab-width) !important;
-    z-index: calc(var(--browser-area-z-index-tabbox, 2) + 1);
+    z-index: calc(var(--browser-area-z-index-tabbox, 10000) + 1) !important;
 }
 
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
@@ -1458,7 +1458,6 @@ Note: this will also hide link title tooltips in web pages also.
     min-width: var(--wide-tab-width) !important;
     max-width: var(--wide-tab-width) !important;
     margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
-    z-index: 1;
 }
 ```
 And the associated tab theme to put into TST Addon preferences "Extra style rules for sidebar contents":
