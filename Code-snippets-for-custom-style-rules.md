@@ -1392,14 +1392,15 @@ Note: this will also hide link title tooltips in web pages also.
   z-index: 2;
 }
 
-/*Expand to 260px on hover*/
+/* Expand to 260px on hover */
+/* As of Firefox 133.0b2, set a higher z-index so the hovered sidebar appears over the browser viewport */
 
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover,
 
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar {
   min-width: 260px !important;
   max-width: 260px !important;
-  z-index: 1;
+  z-index: 3;
 }
 ```
 
