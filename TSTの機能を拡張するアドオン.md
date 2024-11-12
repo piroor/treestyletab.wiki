@@ -22,6 +22,7 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [Auto Tab Discard](https://addons.mozilla.org/firefox/addon/auto-tab-discard/) TSTのサイドバー上のコンテキストメニューに対応しています。
 * [Bookmark Tree for Tree Style Tab](https://addons.mozilla.org/firefox/addon/bookmark-tree-for-tst/) ツリーをブックマークしたり復元したりできるようにします。（TST3.2.0以降のバージョンでは、似た機能がTSTに含まれています）
 * [Move unloaded tabs for Tree Style Tab](https://addons.mozilla.org/firefox/addon/move-unloaded-tabs-for-tst/) 読み込み待機状態のタブを、その状態のままでサイドバー上でドラッグ操作できるようにします。
+* [Parent Tab Switcher](https://addons.mozilla.org/firefox/addon/parent-tab-switcher/) 親レベルのタブの間でフォーカスを移動するためのキーボードショートカットを提供します。
 * [Tab flip for Tree Style Tab](https://addons.mozilla.org/firefox/addon/tab-flip-for-tree-style-tab/) アクティブなタブをクリックすると、その直前まで見ていたタブにフォーカスを戻すようになります。
 * [Tab Unloader for Tree Style Tab](https://addons.mozilla.org/firefox/addon/tab-unload-for-tree-style-tab/) サイドバー上のタブのクリック操作でタブをアンロードできるようにします。
 * [Toggle Native Tab Bar](https://addons.mozilla.org/firefox/addon/toggle-native-tab-bar/) [専用のuserChrome.cssの指定](https://github.com/irvinm/Toggle-Native-Tab-Bar/blob/main/README.md#required-entering-css-to-hide-or-show-the-native-tab-bar-into-userchromecss)と組み合わせて、水平タブバーの表示・非表示を簡単に切り替えられるようにします。
