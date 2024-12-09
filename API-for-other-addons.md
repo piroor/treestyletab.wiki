@@ -215,7 +215,7 @@ On TST 3.0.12 and later, the returned promise will be filled with an object with
 
 On TST 3.0.11 and older, the promise is filled with just a boolean value `true`.
 
-*Important note: please remind that options are sticky (on TST 4.0.25 or earlier treats some options sticky, TST 4.0.26 and later treats all sticky.)* If you call the `register-self` API again only with some options, other options will be inherited from the previous API call, including the case you reload the addon. Thus *you need to specify blank or false values for options explicitly if you want those options should become default state*. This behavior is designed mainly for cases that calling the API multiple times to update `style` option with omitted other options frequently. (See also the discussion at the issue #3666](https://github.com/piroor/treestyletab/issues/3666).)
+*Important note: please remind that options are sticky (on TST 4.0.25 or earlier treats some options sticky, TST 4.0.26 and later treats all sticky.)* If you call the `register-self` API again only with some options, other options will be inherited from the previous API call, including the case you reload the addon. Thus *you need to specify blank or false values for options explicitly if you want those options should become default state*. This behavior is designed mainly for cases that calling the API multiple times to update `style` option with omitted other options frequently. (See also the [discussion at the issue #3666](https://github.com/piroor/treestyletab/issues/3666).)
 
 #### Auto re-registering on the startup of TST
 
