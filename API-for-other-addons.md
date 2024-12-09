@@ -185,11 +185,11 @@ async function registerToTST() {
     name: browser.i18n.getMessage('extensionName'),
     // Icons (used for extra context menu items, works on TST 2.4.18 and later)
     icons: browser.runtime.getManifest().icons, // { '16': '/path/to/icon.png', 24: '...', ... }
-    // The list of listening message types (array of string)
+    // The list of listening message types (array of strings)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
-    // Accept bulk messages from TST (works on TST 4.0 and later)
+    // Accept bulk messages from TST (boolean, optional, default=false, works on TST 4.0 and later)
     allowBulkMessaging: true,
-    // Receive notified messages with light tree (works on TST 4.0 and later)
+    // Receive notified messages with light tree (boolean, optional, default=false, works on TST 4.0 and later)
     lightTree: true,
     // Extra style rules applied in the sidebar (string, optional)
     style: `
@@ -197,7 +197,7 @@ async function registerToTST() {
         color: red;
       }
     `,
-    // Extra permissions to receive tab information via TST's API (works on TST 3.0.12 and later)
+    // Extra permissions to receive tab information via TST's API (array of strings, works on TST 3.0.12 and later)
     permissions: ['tabs']
   });
   }
@@ -214,6 +214,8 @@ On TST 3.0.12 and later, the returned promise will be filled with an object with
  * `privateWindowAllowed`: A boolean, indicating [allowed (or not) to be notified messages from private windows](#information-in-private-windows).
 
 On TST 3.0.11 and older, the promise is filled with just a boolean value `true`.
+
+*Important note: please remind that options are sticky (on TST 4.0.25 or earlier treats some options sticky, TST 4.0.26 and later  treats all stcky.)*  If you call the `register-self` API again only with some options, other options will be inherited from the previous API call, including the case you reload the addon. This behavior is designed mainly for cases that calling the API multiple times to update `style` option with omitted other options frequently. (See also the discussion at the issue #3666](https://github.com/piroor/treestyletab/issues/3666).)
 
 #### Auto re-registering on the startup of TST
 
