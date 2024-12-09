@@ -663,6 +663,9 @@ tab-item {
 ```
 
 #### Change tab indentation [#3081](https://github.com/piroor/treestyletab/issues/3081)
+
+*Important note: the size of tab indentation is calculated based on a secret option `baseIndent` and it is strongly recommended that you just change it to increase/decrease the depth of indentation: TST options => "Development" => "All Configs" => "baseIndent".* CSS variables `--indent-size` is a mirror of the option, `--tab-indent` is a fixed value calculated from the option, and TST has some default style rules to determine margin-left/rigth of each tab. Thus simply changing these CSS variables and margins may break indentation of tabs.
+
 To change how far subtrees are indented, it is possible to override the indentation depth calculation. Eg. for half of the normal indentation, use this:
 ```css
 :root.left tab-item-substance {
