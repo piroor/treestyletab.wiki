@@ -181,17 +181,17 @@ async function registerToTST() {
   try {
   let result = await browser.runtime.sendMessage(TST_ID, {
     type: 'register-self',
-    // The name of your addon (string, optional)
+    // The name of your addon (string)
     name: browser.i18n.getMessage('extensionName'),
-    // Icons (used for extra context menu items, works on TST 2.4.18 and later)
+    // Icons (string, used for extra context menu items, works on TST 2.4.18 and later)
     icons: browser.runtime.getManifest().icons, // { '16': '/path/to/icon.png', 24: '...', ... }
     // The list of listening message types (array of strings)
     listeningTypes: ['tab-mousedown', 'tab-mouseup'],
-    // Accept bulk messages from TST (boolean, optional, default=false, works on TST 4.0 and later)
+    // Accept bulk messages from TST (boolean, works on TST 4.0 and later)
     allowBulkMessaging: true,
-    // Receive notified messages with light tree (boolean, optional, default=false, works on TST 4.0 and later)
+    // Receive notified messages with light tree (boolean, works on TST 4.0 and later)
     lightTree: true,
-    // Extra style rules applied in the sidebar (string, optional)
+    // Extra style rules applied in the sidebar (string)
     style: `
       .tab.unread {
         color: red;
@@ -215,7 +215,7 @@ On TST 3.0.12 and later, the returned promise will be filled with an object with
 
 On TST 3.0.11 and older, the promise is filled with just a boolean value `true`.
 
-*Important note: please remind that options are sticky (on TST 4.0.25 or earlier treats some options sticky, TST 4.0.26 and later  treats all stcky.)*  If you call the `register-self` API again only with some options, other options will be inherited from the previous API call, including the case you reload the addon. This behavior is designed mainly for cases that calling the API multiple times to update `style` option with omitted other options frequently. (See also the discussion at the issue #3666](https://github.com/piroor/treestyletab/issues/3666).)
+*Important note: please remind that options are sticky (on TST 4.0.25 or earlier treats some options sticky, TST 4.0.26 and later treats all sticky.)* If you call the `register-self` API again only with some options, other options will be inherited from the previous API call, including the case you reload the addon. Thus *you need to specify blank or false values for options explicitly if you want those options should become default state*. This behavior is designed mainly for cases that calling the API multiple times to update `style` option with omitted other options frequently. (See also the discussion at the issue #3666](https://github.com/piroor/treestyletab/issues/3666).)
 
 #### Auto re-registering on the startup of TST
 
@@ -276,6 +276,8 @@ registerToTST();
 Huge number tabs (ex. 3000 or more) with full tree format may eat too much RAM while messagings and it may trigger GC too frequently.
 Light tree format expects reducing such performance issues.
 
+*Important note: you need to specify `listeningTypes: []` explicitly if your addon listened some events in past versions and you want all events are unlistened at a new version of your addon.* TST memorize last state of the option `listeningTypes` and it will be applied to future API calls automatically, even if you opmit the option.
+
 #### Bulk messages from TST
 
 For better performance, TST 4.0 and later may send multiple messages with [some one-way notification types](https://github.com/piroor/treestyletab/blob/700fecef268e9ed5124a8a9c6b749b6d3d51f93c/webextensions/common/tst-api.js#L180-L204) in bulk, if you registered your addon with the flag `allowBulkMessaging: true`.
@@ -316,6 +318,7 @@ function onMessageExternal(message, sender) {
 browser.runtime.onMessageExternal.addListener(onMessageExternal);
 ```
 
+*Important note: you need to specify `allowBulkMessaging: false` explicitly if your addon accepted bulk messages in past versions and you want all messages are given separately for a new version of your addon.* TST memorize last state of the option `allowBulkMessaging: true` and it will be applied to future API calls automatically, even if you opmit the option.
 
 #### Unregister from TST
 
@@ -430,6 +433,7 @@ However, sometimes you may want to get event information and full tab informatio
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
+*Important note: you need to specify `permissions: []` explicitly if your addon requested some permissions in past versions and you want all permissions are revoked at a new version of your addon.* TST memorize last state of the option `permissions` and it will be applied to future API calls automatically, even if you opmit the option.
 
 ### Uninit special features for TST when TST is going to be disabled
 
