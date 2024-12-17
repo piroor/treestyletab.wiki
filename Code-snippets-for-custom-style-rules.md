@@ -304,14 +304,14 @@ It need to be controlled via [`scrollbar-width`](https://developer.mozilla.org/e
 Sadly it doesn't accept arbuitrary CSS length values, just some predefined keywords are available.
 ```css
 
-#normal-tabs-container { scrollbar-width: auto; }
+#pinned-tabs-container, #normal-tabs-container { scrollbar-width: auto; }
 ```
 
 ### Hide scrollbar [#1507](https://github.com/piroor/treestyletab/issues/1507)
 [TST 4.0.1](https://github.com/piroor/treestyletab/blob/b2d2ff3afb10a0663690dab331036c06f675364f/history.en.md) and later
 ```css
 
-#normal-tabs-container { scrollbar-width: none; }
+#pinned-tabs-container, #normal-tabs-container { scrollbar-width: none; }
 :root { --shift-tabs-for-scrollbar-distance: 0px; }
 ```
 [TST 3.0.15](https://github.com/piroor/treestyletab/blob/a96ba323d6cd4ee9849b84af3dc70eb6876ce9d9/history.en.md) and later
