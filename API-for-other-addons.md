@@ -1784,7 +1784,6 @@ Here is a list of properties the message object has:
  * `closebox`: A boolean, the event happens on the closebox or not.
  * `sharingState`: A boolean, the event happens on the sharing state icon or not. (This property is available on TST 4.0 or later.)
  * `soundButton`: A boolean, the event happens on the mute/unmute button or not. (This property is available on TST 2.5.3 or later.)
- * `targetType`: A string to indicate where the event happens at. One of `tab` (a visible tab) or `blank` (an indent area of a tab).
  * `twisty`: A boolean, the event happens on the twisty or not. (This property is available on TST 2.7.8 or later.)
  * ~~`originalTarget`~~ (deprecated): A string, indicate the operated extra tab contents inserted via [Extra Tab Contents API](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API). (This property is available on TST 3.3.7 or later and deprecated at TST 3.9.0. Currently it is left for backward compatibility.)
 
@@ -1815,7 +1814,8 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 This API is available on TST 3.8.2 or later.
 
 Messages with `new-tab-button-mousedown`, `new-tab-button-mouseup` and `new-tab-button-clicked` types will be notified, when the new tab button is clicked.
-*Please remind that clicking on an indent area of a tab will notify `tab-*` type messages instead of `tabbar-*`*.
+*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
+
 Here is a list of properties the message object has:
 
  * `window` (alias `windowId`): An integer, the owner window's ID.
@@ -1824,7 +1824,6 @@ Here is a list of properties the message object has:
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
- * `targetType`: A string to indicate where the event happens at. One of `newtabbutton`, `selector` (a down arrow on the new tab button), or `blank`.
  * ~~`originalTarget`~~ (deprecated): A string, indicate the operated extra tab contents inserted via [Extra Tab Contents API](https://github.com/piroor/treestyletab/wiki/Extra-Tab-Contents-API). (Deprecated at TST 3.9.0. Currently it is left for backward compatibility.)
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (open new tab) will be canceled.
@@ -1851,7 +1850,8 @@ This notification won't be delivered if it happens on a private window and [your
 ### When the non-tab area is clicked
 
 Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
-*Please remind that clicking on an indent area of a tab will notify `tab-*` type messages instead of `tabbar-*`*.
+*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
+
 Here is a list of properties the message object has:
 
  * `window` (alias `windowId`): An integer, the owner window's ID.
@@ -1861,7 +1861,6 @@ Here is a list of properties the message object has:
  * `shiftKey`: A boolean, the `Shift` modifier key is pressed or not.
  * `altKey`: A boolean, the `Alt` modifier key is pressed or not.
  * `metaKey`: A boolean, the `Meta` (`Command` on macOS) modifier key is pressed or not.
- * `targetType`: A string to indicate where the event happens at. One of `tabbar-top`, `tabbar-bottom`, or `blank`.
 
 If any addon responds to the message with a boolean value `true`, TST's default behavior (add new tab) will be canceled. (TST 2.0.5 or later)
 
