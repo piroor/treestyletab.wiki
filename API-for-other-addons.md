@@ -1772,6 +1772,8 @@ Here is a list of properties the message object has:
 ### When a tab is clicked
 
 Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be delivered to listeners, when any tab is clicked (or double-clicked).
+*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
+
 Here is a list of properties the message object has:
 
  * `tab`: [A tree item](#data-format) corresponding to the clicked tab.
@@ -1814,8 +1816,6 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 This API is available on TST 3.8.2 or later.
 
 Messages with `new-tab-button-mousedown`, `new-tab-button-mouseup` and `new-tab-button-clicked` types will be notified, when the new tab button is clicked.
-*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
-
 Here is a list of properties the message object has:
 
  * `window` (alias `windowId`): An integer, the owner window's ID.
