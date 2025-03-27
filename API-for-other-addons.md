@@ -1772,7 +1772,7 @@ Here is a list of properties the message object has:
 ### When a tab is clicked
 
 Messages with `tab-mousedown`, `tab-mouseup`, `tab-clicked` (and `tab-dblclicked`) types will be delivered to listeners, when any tab is clicked (or double-clicked).
-*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
+*(A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.)*
 
 Here is a list of properties the message object has:
 
@@ -1850,7 +1850,7 @@ This notification won't be delivered if it happens on a private window and [your
 ### When the non-tab area is clicked
 
 Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
-*A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.*
+*(A known issue on TST 4.1.4 and olders: clicking on the indent area of a tab notifies `tab-*` type messages instead of `tabbar-*`. Thus a `tab-*` type message with null `tab` means an indent area is clicked.)*
 
 Here is a list of properties the message object has:
 
