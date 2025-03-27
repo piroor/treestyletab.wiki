@@ -1815,6 +1815,7 @@ On TST 3.0.12 and later, this notification won't be delivered if it happens on a
 This API is available on TST 3.8.2 or later.
 
 Messages with `new-tab-button-mousedown`, `new-tab-button-mouseup` and `new-tab-button-clicked` types will be notified, when the new tab button is clicked.
+*Please remind that clicking on an indent area of a tab will notify `tab-*` type messages instead of `tabbar-*`*.
 Here is a list of properties the message object has:
 
  * `window` (alias `windowId`): An integer, the owner window's ID.
@@ -1850,6 +1851,7 @@ This notification won't be delivered if it happens on a private window and [your
 ### When the non-tab area is clicked
 
 Messages with `tabbar-mousedown`, `tabbar-mouseup` and `tabbar-clicked` types will be notified, when the non-tab area is clicked.
+*Please remind that clicking on an indent area of a tab will notify `tab-*` type messages instead of `tabbar-*`*.
 Here is a list of properties the message object has:
 
  * `window` (alias `windowId`): An integer, the owner window's ID.
