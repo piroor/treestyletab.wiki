@@ -46,3 +46,4 @@ TSTは[他の拡張機能向けのAPI](https://github.com/piroor/treestyletab/wi
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) よく訪れるタブをお気に入りに登録し、キーボードショートカットでそれらの間をフォーカス移動できるようにします。
 * [TST Tab Search](https://addons.mozilla.org/firefox/addon/tst-search/) サイドバー内のタブをフィルタリングして表示する検索窓を（サブパネルとして）追加します。
 * [UnloadTabs](https://addons.mozilla.org/firefox/addon/unload-tabs/) TSTのサイドバー上のコンテキストメニューに対応しています。
+* [TST New Tab On Double Click](https://addons.mozilla.org/en-US/firefox/addon/tst-new-tab-on-double-click/) 既存のタブをダブルクリックしたときに新しいタブを開く。
