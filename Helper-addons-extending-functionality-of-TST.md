@@ -48,3 +48,4 @@ Some extend the behavior of TST's sidebar panel:
 * [TST Tab Favorites](https://addons.mozilla.org/firefox/addon/tst-tab-favorites/) marks frequently visited tabs as favorites and quickly navigate between them using hotkeys.
 * [TST Tab Search](https://addons.mozilla.org/firefox/addon/tst-search/) provides a search field (as a subpanel) to filter opened tabs in the sidebar.
 * [UnloadTabs](https://addons.mozilla.org/firefox/addon/unload-tabs/) supports the fake context menu in the Tree Style Tab sidebar.
+* [TST New Tab On Double Click](https://addons.mozilla.org/en-US/firefox/addon/tst-new-tab-on-double-click/) Open a new tab when double clicking on an existing tab
