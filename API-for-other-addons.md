@@ -1290,8 +1290,9 @@ Extra tabs or structure information are cut off if the number of tabs and the le
 TST API provides ability to get tree information.
 Each tree item is presented as an object with following properties:
 
- * `id`: an integer, the `id` of the tab.
+ * `id`: an integer, the `id` of the tab or group.
  * `windowId`: an integer, the `windowId` of the tab.
+ * `type`: a string indicating the type of the item. One of `tab` (corresponding Firefox's tab) or `group` (Firefox's tab group). (Available on TST 4.2 and later.)
  * `states`: an array of TST-specific states applied to the tab. Possible values are:
    * `collapsed`: The tab is in a collapsed subtree. The tab is invisible.
    * `subtree-collapsed`: The tab has any child, and its subtree is collapsed. All child tabs are invisible.
