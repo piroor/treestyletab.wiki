@@ -1122,6 +1122,15 @@ There are three forms of its usage:
    ```
    
    Note that this does nothing if the specified tab is already visible.
+ * Scrolling to a native tab group. (available on TST 4.2.1 and later)
+   In this form, you must specify an ID of a tab group, like:
+   
+   ```javascript
+   let success = await browser.runtime.sendMessage(TST_ID, {
+     type: 'scroll',
+     group: 451141392 // integer, an ID of a tab group
+   });
+   ```
  * Scrolling to absolute position.
    In this form, you must specify an ID of a window and absolute position, like:
    
