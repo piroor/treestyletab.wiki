@@ -25,6 +25,7 @@ Some extend the behavior of TST's sidebar panel:
 * [Move unloaded tabs for Tree Style Tab](https://addons.mozilla.org/firefox/addon/move-unloaded-tabs-for-tst/) allows you to move tabs in the sidebar without them becoming active.
 * [Parent Tab Switcher](https://addons.mozilla.org/firefox/addon/parent-tab-switcher/) allows you to move focus between parent level tabs with keyboard shortcuts.
 * [Tab flip for Tree Style Tab](https://addons.mozilla.org/firefox/addon/tab-flip-for-tree-style-tab/) allows you to move focus to the tab previously focused, by clicking on the active tab.
+* [Tab Search](https://addons.mozilla.org/firefox/addon/tab-search/) provides ability to search and filter tabs in the TST sidebar.
 * [Tab Unloader for Tree Style Tab](https://addons.mozilla.org/firefox/addon/tab-unload-for-tree-style-tab/) allows you to unload tabs by clicking on them in the sidebar.
 * [Toggle Native Tab Bar](https://addons.mozilla.org/firefox/addon/toggle-native-tab-bar/) provides ability to toggle visibility of the horizontal tab bar, with [a userChrome.css rule specially for the addon](https://github.com/irvinm/Toggle-Native-Tab-Bar/blob/main/README.md#required-entering-css-to-hide-or-show-the-native-tab-bar-into-userchromecss).
 * [Tree Style Tab Focus Preceding Tab on Close](https://addons.mozilla.org/firefox/addon/tst-focus-preceding-tab/) focuses the previous tab instead of the next tab when a tab is closed.
