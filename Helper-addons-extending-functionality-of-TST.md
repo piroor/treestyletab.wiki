@@ -50,3 +50,4 @@ Some extend the behavior of TST's sidebar panel:
 * [TST Tab Search](https://addons.mozilla.org/firefox/addon/tst-search/) provides a search field (as a subpanel) to filter opened tabs in the sidebar.
 * [UnloadTabs](https://addons.mozilla.org/firefox/addon/unload-tabs/) supports the fake context menu in the Tree Style Tab sidebar.
 * [TST New Tab On Double Click](https://addons.mozilla.org/en-US/firefox/addon/tst-new-tab-on-double-click/) Open a new tab when double clicking on an existing tab
+* [TST Relative Tab Count](https://addons.mozilla.org/en-US/firefox/addon/tst-relative-tab-count/) Labels tabs by their distance from the active one, making Vim-style navigation easier.
