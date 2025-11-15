@@ -1252,16 +1252,16 @@ visibility: collapse !important;
 min-height: 0 !important;
 }
 
-tab{
-display:none!important;
+tab {
+display:none !important;
 }
 ```
 
 ### Show title of current tab at the top of the window instead
 
-In about:config, set ``browser.tabs.drawInTitlebar`` to ``false``.
+In about:config, set ``browser.tabs.inTitlebar`` to ``0``.
 
-or: hamburger menu -> Customize, check "Title Bar" at the bottom.
+or: hamburger menu -> More tools -> Customize toolbar, check "Title Bar" at the bottom.
 
 ### Move Minimize/Restore/Close window buttons to the right of Hamburger menu (after hiding horizontal tabs)
 
