@@ -90,6 +90,7 @@ CSS customization is split between customizing [within the sidebar](#for-version
   * [Hide the "Tree Style Tab" header at the top of the sidebar](#hide-the-tree-style-tab-header-at-the-top-of-the-sidebar)
     * [For only Tree Style Tab sidebar #1397](#for-only-tree-style-tab-sidebar-1397)
     * [For all sidebars #1373](#for-all-sidebars-1373)
+    * [For revamped sidebar #3762](#for-revamped-sidebar-3762)
   * [Reduce minimum width of the sidebar #1373](#reduce-minimum-width-of-the-sidebar-1373)
   * [Move sidebar to right side of browser](#move-sidebar-to-right-side-of-browser)
   * [Don't display tab title pop-up tooltips when hovering over tab](#dont-display-tab-title-pop-up-tooltips-when-hovering-over-tab)
@@ -1351,6 +1352,61 @@ After Firefox updated to 89, if using Userchrome customizations to hide horizont
 
 #sidebar-header {
   display: none;
+}
+```
+
+### For revamped sidebar [#3762](https://github.com/piroor/treestyletab/discussions/3762)
+
+For all sidebars:
+```css
+#sidebar-panel-header {
+  display: none;
+}
+```
+
+For only webextension sidebars:
+```css
+#webextpanels-window #sidebar-panel-header {
+  display: none;
+}
+```
+
+It's not possible to hide title only for Tree Style Tab in the new revamped sidebar. To preserve titles of other addons, you can auto-show/hide the title:
+```css
+#webextpanels-window #sidebar-panel-header {
+  /**
+   * Height = 21px + 4 * var(--space-large)
+   * Reserve a small strip to show the header on hover
+   */
+  --sidebar-content-separator-color: color-mix(in srgb, currentColor 10%, transparent);
+  --sidebar-header-hide-margin: calc((21px + 4 * var(--space-large) - var(--space-xsmall)) * -1);
+  transition: all 0.3s;
+  z-index: 1;
+
+  /**
+   * Avoid the initial transition caused by shadow DOM style propagation delay:
+   * - The padding of #sidebar-panel-header is 0 upon sidebar panel creation.
+   * - It then becomes var(--space-large) when the `:host` style from shadow DOM
+   *   is applied to #sidebar-panel-header.
+   * - This will be treated as a transition and be animated, which is not desired.
+   */
+  padding-block: var(--space-large);
+
+  /**
+   * Actually, each element has a default invisible outline. It becomes visible
+   * in transition though. So it's necessary to explicitly set width to zero.
+   */
+  outline: 0px none;
+
+  margin-block-start: var(--sidebar-header-hide-margin) !important;
+  margin-block-end: 0;
+
+  &:hover {
+    background-color: -moz-dialog;
+    outline: 0.01px solid var(--sidebar-content-separator-color);
+    margin-block-start: calc(var(--space-large) * -1) !important;
+    margin-block-end: calc(var(--sidebar-header-hide-margin) + var(--space-large));
+  }
 }
 ```
 
