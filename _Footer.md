@@ -1,1 +1,1 @@
-This content is made by contributors.
+This content is made by awesome contributors.
