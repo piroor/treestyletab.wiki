@@ -116,23 +116,101 @@ TST's options page has a text field "Extra style rules for contents provided by 
 * There is a limitation about the maximum size of sync-able user style rules if you use Firefox Sync, it looks 16KB. See also [#2623](https://github.com/piroor/treestyletab/issues/2623) for more details.
 * *On TST 3.5.5 and later user styles are applied to both the sidebar and group tab contents.* If you want your styles to be applied only for the sidebar or group tabs, you can use special classes of the root HTML element: `sidebar` or `group-tab`. For example: `:root.sidebar tab-item { ... }`, `:root.group-tab li { ... }`, and also.
 * [DOM tree inspection](https://github.com/piroor/treestyletab/wiki/How-to-inspect-tree-of-tabs#how-to-inspect-the-sidebar) will help you to write new style rules not covered in this code snippets.
-  For example [DOM structure of each tab on TST 3.8.5 and later](https://github.com/piroor/treestyletab/discussions/2960#discussioncomment-972745) is:
+  For example DOM structure of each tab on TST 4.2.12 and later is:
   ```html
   <tab-item id="tab-17"
             data-level="0"
             class="tab discarded private-browsing unread"
             ...>
+    <span class="native-tab-group-line"></span>
     <span class="extra-items-container indent"></span>
-    <tab-item-substance draggable="true">
-      <span class="background"></span>
+    <tab-item-substance draggable="true"
+      data-tab-id="17"
+      class="discarded private-browsing unread">
+      <span class="background base"></span>
+      <span class="background">
+        <span class="burster"></span>
+      </span>
       <tab-twisty class="twisty" role="button"></tab-twisty>
-      <tab-favicon class="favicon" src="...">...</tab-favicon>
-      <tab-label role="button" class="label" value="New Tab">...</tab-label>
-      <tab-counter class="counter">0</tab-counter>
-      <tab-sound-button class="sound-button" role="button"></tab-sound-button>
-      <tab-closebox class="closebox" role="button" draggable="true"></tab-closebox>
-      ...
-      </tab-item-substance>
+      <span class="ui">
+        <span class="extra-items-container above"></span>
+        <span class="caption">
+          <tab-favicon class="favicon" src="...">...</tab-favicon>
+          <tab-sound-button class="sound-button" role="button"></tab-sound-button>
+          <tab-label role="button" class="label" value="New Tab">...</tab-label>
+          <tab-counter class="counter">0</tab-counter>
+          <tab-closebox class="closebox" role="button" draggable="true"></tab-closebox>
+        </span>
+        <span class="extra-items-container below"></span>
+        <span class="extra-items-container behind"></span>
+        <span class="extra-items-container front"></span>
+      </span>
+      <span class="highlighter"></span>
+      <span class="contextual-identity-marker"></span>
+    </tab-item-substance>
+  </tab-item>
+  ```
+  A tab with split view (on Firefox 149 and later) will contain multiple `tab-item-substance` elements, like:
+  ```html
+  <tab-item id="tab-17"
+            data-level="0"
+            class="tab discarded private-browsing unread split-view"
+            ...>
+    <span class="native-tab-group-line"></span>
+    <span class="extra-items-container indent"></span>
+    <tab-item-substance draggable="true"
+      data-tab-id="17"
+      class="discarded private-browsing unread split-view-main">
+      <span class="background base"></span>
+      <span class="background">
+        <span class="burster"></span>
+      </span>
+      <tab-twisty class="twisty" role="button"></tab-twisty>
+      <span class="ui">
+        <span class="extra-items-container above"></span>
+        <span class="caption">
+          <tab-favicon class="favicon" src="...">...</tab-favicon>
+          <tab-sound-button class="sound-button" role="button"></tab-sound-button>
+          <tab-label role="button" class="label" value="New Tab">...</tab-label>
+          <tab-counter class="counter">0</tab-counter>
+          <tab-closebox class="closebox" role="button" draggable="true"></tab-closebox>
+        </span>
+        <span class="extra-items-container below"></span>
+        <span class="extra-items-container behind"></span>
+        <span class="extra-items-container front"></span>
+      </span>
+      <span class="highlighter"></span>
+      <span class="contextual-identity-marker"></span>
+    </tab-item-substance>
+    <span class="split-tab-separator"></span>
+    <tab-item-substance draggable="true"
+      data-tab-id="41"
+      class="discarded private-browsing unread split-view-sub">
+      <span class="background base"></span>
+      <span class="background">
+        <span class="burster"></span>
+      </span>
+      <tab-twisty class="twisty" role="button"></tab-twisty>
+      <span class="ui">
+        <span class="extra-items-container above"></span>
+        <span class="caption">
+          <tab-favicon class="favicon" src="...">...</tab-favicon>
+          <tab-sound-button class="sound-button" role="button"></tab-sound-button>
+          <tab-label role="button" class="label" value="Another Tab">...</tab-label>
+          <tab-counter class="counter"></tab-counter>
+          <tab-closebox class="closebox" role="button" draggable="true"></tab-closebox>
+        </span>
+        <span class="extra-items-container below"></span>
+        <span class="extra-items-container behind"></span>
+        <span class="extra-items-container front"></span>
+      </span>
+      <span class="highlighter"></span>
+      <span class="contextual-identity-marker"></span>
+    </tab-item-substance>
+    <tab-item-substance class="split-substances-container">
+      <span class="background base"></span>
+      <span class="background"></span>
+    </tab-item-substance>
   </tab-item>
   ```
   * Properties `border`, `padding`, and other basic appearances are applied to the `tab-item-substance` instead of `tab-item`.
