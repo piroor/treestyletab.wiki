@@ -37,6 +37,7 @@ See also [old documentation about Legacy TST 0.19.x](http://piro.sakura.ne.jp/xu
   * [Reopen tabs in a container](#reopen-tabs-in-a-container)
   * [Create new group from given tabs](#create-new-group-from-given-tabs)
   * [Close whole tree](#close-whole-tree)
+  * [Close only parent tabs keeping their children](#close-only-parent-tabs-keeping-their-children)
   * [Scroll the tab bar](#scroll-the-tab-bar)
   * [Take a tree structure snapshot of tabs](#take-a-tree-structure-snapshot-of-tabs)
   * [Apply a tree structure to tabs](#apply-a-tree-structure-to-tabs)
@@ -1095,6 +1096,45 @@ Please use `browser.tabs.remove()` simply to close tree of tabs.
  * When a closing parent tab has collapsed children, all descendants are also closed together automatically.
  * When a closing parent tab has expanded children, the first child tab is promoted as the new parent.
    In this case, if you hope that a whole expanded tree is closed, then you need to collapse the tree at first or close all descendant tabs manually.
+
+If you want to close a whole tree under a parent tab consistently, you should grab the tree information with the `get-light-tree` API like as:
+
+```javascript
+const tab = await browser.runtime.sendMessage(TST_ID, {
+  type: 'get-light-tree',
+  tab:  10,
+});
+const tabIds = (function collectDescendantIds(tab) {
+  return [tab.id, ...(tab.children || []).map(collectDescendantIds)].flat();
+})(tab);
+browser.tabs.remove(tabIds);
+```
+
+And see the next section if you want to close only a parent tab keeping its children whether the tree is collapsed.
+
+### Close only parent tabs keeping their children
+
+This API is available on TST 4.4.0 and later.
+
+`remove-tab-keeping-children` message closes specified tabs keeping their children, whether their trees are collapsed.
+
+```javascript
+let success = await browser.runtime.sendMessage(TST_ID, {
+  type:   'remove-tab-keeping-children',
+  tabs:   [1, 2, 3], // or single tab like as `tab: 3,`
+  method: 'promote-all',
+});
+```
+
+It accepts some parameters:
+
+* `tab`/`tabs` (required): A `tabs.Tab.id`, an [alias](#basics-to-specify-tabs), or an array of `tabs.Tab.id` of tabs to be closed.
+* `method` (optional, default=`promote-intelligently`): A string to specify how child tabs to be kept as. Available values:
+  * `promote-all`: Attachs children to the grand parent tab, if possible. Otherwise children will become root level tabs.
+  * `promote-first`: Promotes the first left child as the new parent of rest children. But works same as `promote-all` if the user configured to activate special behavior for a last child tab which has no sibling tabs.
+  * `promote-intelligently`: Same as `promote-first` if the closed tab has any siblign tabs or closed tab is a root level tab. Otherwise works same as `promote-all`.
+  * `detach-all`: Detaches all left children from tree structure, so they will become root level tabs. (But their own trees will be kept.)
+
 
 ### Scroll the tab bar
 
@@ -2343,6 +2383,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`register-self`](#basics) ([for unregistration](#unregister-from-tst))
 * [`register-auto-sticky-states`](#control-sticky-state-of-tabs-at-tab-bar-edges)
 * [`remove-tab-state`](#remove-states)
+* [`remove-tab-keeping-children`](#close-only-parent-tabs-keeping-their-children)
 * [`reopen-in-container`](#reopen-tabs-in-a-container)
 * [`set-tooltip-text`](#set-custom-tooltip-text-to-tabs)
 * [`scroll`](#scroll-the-tab-bar)
