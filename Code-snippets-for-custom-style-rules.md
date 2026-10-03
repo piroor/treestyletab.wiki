@@ -1307,7 +1307,6 @@ If you still see a single, fine white line where the tabs used to be, you can re
 Displays the horizontal tab bar if, for example, no sidebar or the history sidebar is displayed instead of TST.
 
 ```css
-/* Only works in Firefox if layout.css.has-selector.enabled is set to true in about:config . */
 html#main-window body:has(#sidebar-box[sidebarcommand=treestyletab_piro_sakura_ne_jp-sidebar-action][checked=true]:not([hidden=true])) #TabsToolbar {
   visibility: collapse !important;
 }
