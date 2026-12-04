@@ -380,7 +380,7 @@ For more details: the returned promise can be resolved or rejected manually if y
 * If the promise is resolved with a `true` value or rejected with an error, then TST will unregister your extension automatically.
 * If the promise is resolved with a `false` value, then TST will not unregister your extension, so this way will effective for reloading or other cases.
 * The promise is rejected by Firefox itself automatically, when your addon is unloaded. (The example above aspects this case.)
-* *A completely blank promise like `new Promise(() => {})` won't work as you expected due to something "timeout" mechanism of FIrefox itself*.
+* *A completely blank promise like `new Promise(() => {})` won't work as you expected due to something "timeout" mechanism of Firefox itself*.
   If the returned promise doesn't do anything then there seems to be a timeout by Firefox, so it only works if tracked your extension  is disabled within about 10 seconds after this promise is used as a response to a message. After that it will not throw an error for the waiting extension.
   Thus *you should put something code to call the resolver function, even if the code may not be performed*.
 
@@ -434,7 +434,7 @@ However, sometimes you may want to get event information and full tab informatio
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
-*Important note: you need to specify `permissions: []` explicitly if your addon requested some permissions in past versions and you want all permissions are revoked at a new version of your addon.* TST memorize last state of the option `permissions` and it will be applied to future API calls automatically, even if you opmit the option.
+*Important note: on TST 4.4.11 and later, permissions not listed in the option `permissions` are revoked, and the user needs to grant them again if you request them later.* TST memorizes the last state of the option `permissions` and applies it to future API calls automatically, even if you omit the option. So you need to specify `permissions: []` explicitly if your addon requested some permissions in past versions and you want all of them to be revoked at a new version of your addon.
 
 ### Uninit special features for TST when TST is going to be disabled
 
@@ -449,7 +449,7 @@ There are two APIs available for such a case:
 
 This is available on TST 2.7.17 or later.
 
-If you send a message with the type `wait-for-shutdown`, TST simply returns a promised value it will be resolved after TST is disabled. However, please note that *the promise is never been resolved*. The promise will be *rejected* when TST becomes disabled or uninstalled. So you can do uninitialize your addon when the promise is rejected. For example:
+If you send a message with the type `wait-for-shutdown`, TST simply returns a promise which is not settled while TST is working. It is settled when TST is disabled, reloaded or uninstalled. Current versions of Firefox resolve it with `undefined` instead of rejecting it, so you should uninitialize your addon in both cases of resolution and rejection. If you send the message while TST is not available, it is rejected with an error "Could not establish connection. Receiving end does not exist." For example:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' })
@@ -461,11 +461,9 @@ More rich example:
 ```javascript
 async function waitForTSTShutdown() {
   try {
-    // This message should always throw an error:
+    // This is resolved when TST becomes unavailable while we are waiting.
     await browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' });
-
-    // Will happen if message is not supported (TST 2.7.16 and earlier):
-    return false;
+    return true;
   } catch (error) {
     // Extension was disabled before message was sent:
     if (error.message.startsWith("Could not establish connection. Receiving end does not exist."))
@@ -994,12 +992,12 @@ let success = await browser.runtime.sendMessage(TST_ID, {
 
 Here is the list of available value for the `as` option:
 
- * `sibling`: duplicated tab will be placed just next to the source tab.
+ * `sibling`: duplicated tab will be placed as the last sibling of the source tab. A duplicated root level tab will be placed at the end of the tab bar.
  * `nextSibling`: duplicated tab will be placed as the next sibling of the source tab.
- * `first-child` (available on TST 3.9.20 or later): duplicated tab will be placed as the fist child of the source tab.
+ * `first-child` (available on TST 3.9.20 or later): duplicated tab will be placed as the first child of the source tab.
  * `last-child` (available on TST 3.9.20 or later): duplicated tab will be placed as the last child of the source tab.
  * `child`: duplicated tab will be placed as a child of the source tab. On TST 3.9.20 or later, this respects TST's configuration for duplicated tabs if it is configured as "first child" or "last child".
- * `orphan` (default on TST 2.6.8 or olders): duplicated tab will be placed at the end of the tab bar.
+ * `orphan` (default on TST 2.6.8 or older): duplicated tab will be placed at the end of the tab bar.
 
 On TST 2.6.9 or later, the default behavior of the `as` option respects TST's configuration for duplicated tabs.
 
@@ -1130,9 +1128,9 @@ It accepts some parameters:
 
 * `tab`/`tabs` (required): A `tabs.Tab.id`, an [alias](#basics-to-specify-tabs), or an array of `tabs.Tab.id` of tabs to be closed.
 * `method` (optional, default=`promote-intelligently`): A string to specify how child tabs to be kept as. Available values:
-  * `promote-all`: Attachs children to the grand parent tab, if possible. Otherwise children will become root level tabs.
+  * `promote-all`: Attaches children to the grand parent tab, if possible. Otherwise children will become root level tabs.
   * `promote-first`: Promotes the first left child as the new parent of rest children. But works same as `promote-all` if the user configured to activate special behavior for a last child tab which has no sibling tabs.
-  * `promote-intelligently`: Same as `promote-first` if the closed tab has any siblign tabs or closed tab is a root level tab. Otherwise works same as `promote-all`.
+  * `promote-intelligently`: Same as `promote-first` if the closed tab is a root level tab. Otherwise works same as `promote-all`.
   * `detach-all`: Detaches all left children from tree structure, so they will become root level tabs. (But their own trees will be kept.)
 
 
