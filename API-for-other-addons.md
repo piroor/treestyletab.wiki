@@ -420,6 +420,8 @@ On TST 3.0.12 and later, [tree item information](#data-format) and [notification
 * TST itself is not granted to be activated on private windows.
 * Notifying of messages from private windows is not allowed for the addon, on TST's options.
 
+On TST versions newer than 4.4.10, in those cases your addon also cannot operate anything in private windows. Private windows and tabs in them are treated as not existing: for example `create` with an ID of a private window fails, and `contextMenu-open` for it returns `false`.
+
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) accessing to information in private windows for your addon.
 
 
@@ -2358,6 +2360,7 @@ Please note that TST tries to open all bookmarks in its parent folder, if you sp
 * [`contextMenu-update`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#update-existing-item)
 * [`contextMenu-remove`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-existing-item)
 * [`contextMenu-remove-all`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#remove-all-existing-items)
+* [`contextMenu-open`](https://github.com/piroor/treestyletab/wiki/Fake-Context-Menu-API#open-the-context-menu)
 * [`create`](#open-new-tab-bypassing-tsts-tab-control-behavior)
 * [`demote`](#indent-demote-tab)
 * [`detach`](#detach-existing-child-tab-from-its-parent)
