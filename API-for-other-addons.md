@@ -450,7 +450,7 @@ There are two APIs available for such a case:
 
 This is available on TST 2.7.17 or later.
 
-If you send a message with the type `wait-for-shutdown`, TST simply returns a promise which is not settled while TST is working. It is settled when TST is disabled, reloaded or uninstalled, but how it is settled by Firefox depends on whether pages of TST (like its sidebar) are open at that time: it is rejected with an error "Could not establish connection. Receiving end does not exist." if there is no such page, otherwise it is resolved with `undefined`. So you should uninitialize your addon in both cases. If you send the message while TST is not available, it is rejected with an error "Could not establish connection. Receiving end does not exist." For example:
+If you send a message with the type `wait-for-shutdown`, TST simply returns a promise which is not settled while TST is working. It is rejected with an error "Could not establish connection. Receiving end does not exist." when TST is disabled, reloaded or uninstalled, on TST 4.4.11 and later. On older versions it may be resolved with `undefined` instead, if pages of TST (like its sidebar) are open at that time, so you should uninitialize your addon in both cases to support them. If you send the message while TST is not available, it is rejected with an error "Could not establish connection. Receiving end does not exist." For example:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' })
