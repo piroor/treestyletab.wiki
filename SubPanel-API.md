@@ -93,6 +93,14 @@ Please note that the sent message has an extra parameter `subPanel`. It should b
 
 When these parameter exist, TST automatically loads the URL into an inline frame embedded in TST's sidebar panel.
 
+The page is loaded into a frame of another extension (TST), so you need to list it in [`web_accessible_resources`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/manifest.json/web_accessible_resources) of your `manifest.json`, otherwise it is not loaded. For example:
+
+```json
+{
+  "web_accessible_resources": ["path/to/panel.html"]
+}
+```
+
 And, [listening of `wait-for-shutdown` type notification](https://github.com/piroor/treestyletab/wiki/API-for-other-addons#unregister-from-TST) is required for uninstallation.
 
 

@@ -185,6 +185,8 @@ function FocusToInputField() {
 }
 ```
 
+*Note: the focus moves only when the sidebar already has the focus. Your addon cannot move the focus from a web page or other UI to the sidebar with this message.*
+
 Parameters are:
 
 * `place`: [same to `set-extra-contents`](#how-to-insert-extra-contents).
@@ -298,7 +300,7 @@ Notification messages with following types are are available to listen events on
   * `extra-contents-keyup`
 * UI events
   * `extra-contents-input`
-  * `extra-contents-change`
+  * `extra-contents-change` (on TST 4.4.10 and older this may never be notified)
   * `extra-contents-focus`
   * `extra-contents-blur`
 * Text composition events
@@ -329,6 +331,30 @@ Here is the full list of properties:
   * `repeat` (keyboard events)
   * `data` (composition events and `extra-contents-input`)
   * `inputType` (`extra-contents-input`)
+
+### Values of input fields in mouse event notifications
+
+In `extra-contents-mousedown`, `extra-contents-mouseup` and `extra-contents-clicked` notifications, `fieldValue` and `fieldChecked` are values **at the time when the mouse button is pressed**. They don't reflect changes caused by the click itself.
+
+For example, when the user clicks an unchecked checkbox like `<input type="checkbox" part="option">`, it becomes checked but all of these notifications have `fieldChecked: false`. (This is different from `click` events on web pages, which see the new state.)
+
+If you need the value after the change certainly, listen `extra-contents-change` notifications. For the example above, it has `fieldChecked: true`.
+
+```javascript
+browser.runtime.onMessageExternal.addListener((message, sender) => {
+  if (sender.id != TST_ID)
+    return;
+
+  if (message.type == 'extra-contents-change' &&
+      message.originalTargetPart == 'option') {
+    console.log(message.fieldChecked); // the new state
+  }
+});
+```
+
+(Don't forget to list `extra-contents-change` in `listeningTypes` of the `register-self` message.)
+
+### Canceling TST's reaction
 
 You can cancel TST's built-in reaction for the event, with returning a boolean value `true` by the listener.
 Here is an example to listen events:

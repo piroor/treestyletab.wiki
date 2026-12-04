@@ -435,7 +435,13 @@ However, sometimes you may want to get event information and full tab informatio
 
 A [`permissions-changed` notification message](#when-permissions-for-your-addon-are-changed) will be delivered after the user grants (or deprives) requested permissions for your addon. The user may not allow these permissions for your addon, so please remind that you should make your addon compatible for environments without permissions.
 
-*Important note: on TST 4.4.11 and later, permissions not listed in the option `permissions` are revoked, and the user needs to grant them again if you request them later.* TST memorizes the last state of the option `permissions` and applies it to future API calls automatically, even if you omit the option. So you need to specify `permissions: []` explicitly if your addon requested some permissions in past versions and you want all of them to be revoked at a new version of your addon.
+*Important notes: on TST 4.4.11 and later,*
+
+* *only permissions listed in the option `permissions` of your current registration are effective. So you should specify the option on every registration, including ones after your addon sends `unregister-self` or TST is restarted.* While your addon is registered, you can omit the option on later `register-self` messages and the last one is applied.
+* *permissions not listed in the specified `permissions` are revoked, and the user needs to grant them again if you request them later.* You need to specify `permissions: []` explicitly if your addon requested some permissions in past versions and you want all of them to be revoked at a new version of your addon.
+* *permissions granted by the user are remembered even after `unregister-self` or a restart of TST. They become effective again without confirmation, when your addon requests them again.*
+
+On TST 4.4.10 and older, permissions granted once could be effective even if your addon didn't request them.
 
 ### Uninit special features for TST when TST is going to be disabled
 
@@ -2130,6 +2136,9 @@ TST automatically expands existing collapsed trees by default on some situations
   * On TST 3.4.5 and later, a corresponding [`try-redirect-focus-from-collaped-tab`](#suppress-unintentional-focus-change-by-tst) notification will be sent after this notification.
 * A message with the type `try-expand-tree-from-long-press-ctrl-key` will be notified, when the Ctrl (Control) key is pressed for a while when you are switching tabs with Ctrl-Tab/Ctrl-Shift-Tab.
 * A message with the type `try-expand-tree-from-end-tab-switch` will be notified, when the Ctrl (Control) key is released after tab switching with Ctrl-Tab/Ctrl-Shift-Tab.
+  * This is notified only when the user enables the option to skip collapsed tabs for tab switching shortcuts.
+  * TST detects the key only on its sidebar and on web pages where it is allowed to run scripts (the user needs to allow TST to access all sites). Switching tabs usually moves the focus to the web page, so this is not notified if the key is released on a page where TST cannot run scripts.
+  * On TST 4.4.10 and older, this is not notified if the switching is started on the sidebar.
 * A message with the type `try-expand-tree-from-expand-command` will be notified when "Expand this Tree recursively" context menu (or shortcut) command is invoked. (on TST 3.9.13 and later)
 * A message with the type `try-expand-tree-from-expand-all-command` will be notified when "Expand All" context menu (or shortcut) command is invoked. (on TST 3.9.13 and later)
 
