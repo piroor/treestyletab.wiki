@@ -362,7 +362,7 @@ function onMessageExternal(message, sender) {
       switch (message.type) {
         ...
         case 'wait-for-shutdown': // IMPORTANT!
-          return new Promise(() => { // Yes, this may not be resolved never.
+          return new Promise(resolve => { // Yes, this may not be resolved never.
             window.addEventListener('beforeunload', () => resolve(true)); // IMPORTANT!
           });
         ...
@@ -379,7 +379,8 @@ For more details: the returned promise can be resolved or rejected manually if y
 
 * If the promise is resolved with a `true` value or rejected with an error, then TST will unregister your extension automatically.
 * If the promise is resolved with a `false` value, then TST will not unregister your extension, so this way will effective for reloading or other cases.
-* The promise is rejected by Firefox itself automatically, when your addon is unloaded. (The example above aspects this case.)
+* The promise is rejected by Firefox itself automatically, when your addon is unloaded. (The example above expects this case.)
+  However, if another page of your addon listening `runtime.onMessageExternal` is open at that time, the promise is resolved with `undefined` instead, and TST keeps the registration of your addon.
 * *A completely blank promise like `new Promise(() => {})` won't work as you expected due to something "timeout" mechanism of Firefox itself*.
   If the returned promise doesn't do anything then there seems to be a timeout by Firefox, so it only works if tracked your extension  is disabled within about 10 seconds after this promise is used as a response to a message. After that it will not throw an error for the waiting extension.
   Thus *you should put something code to call the resolver function, even if the code may not be performed*.
@@ -449,7 +450,7 @@ There are two APIs available for such a case:
 
 This is available on TST 2.7.17 or later.
 
-If you send a message with the type `wait-for-shutdown`, TST simply returns a promise which is not settled while TST is working. It is settled when TST is disabled, reloaded or uninstalled. Current versions of Firefox resolve it with `undefined` instead of rejecting it, so you should uninitialize your addon in both cases of resolution and rejection. If you send the message while TST is not available, it is rejected with an error "Could not establish connection. Receiving end does not exist." For example:
+If you send a message with the type `wait-for-shutdown`, TST simply returns a promise which is not settled while TST is working. It is settled when TST is disabled, reloaded or uninstalled, but how it is settled by Firefox depends on whether pages of TST (like its sidebar) are open at that time: it is rejected with an error "Could not establish connection. Receiving end does not exist." if there is no such page, otherwise it is resolved with `undefined`. So you should uninitialize your addon in both cases. If you send the message while TST is not available, it is rejected with an error "Could not establish connection. Receiving end does not exist." For example:
 
 ```javascript
 browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' })
@@ -461,7 +462,7 @@ More rich example:
 ```javascript
 async function waitForTSTShutdown() {
   try {
-    // This is resolved when TST becomes unavailable while we are waiting.
+    // This is resolved or rejected when TST becomes unavailable.
     await browser.runtime.sendMessage(TST_ID, { type: 'wait-for-shutdown' });
     return true;
   } catch (error) {
